@@ -1,0 +1,73 @@
+/* ==========================================================================
+   Ansh Studio — Design System Tokens
+   Derived from Apex3D Studio Design System
+   ========================================================================== */
+
+:root {
+  /* Colors — Primary: Navy & Cream | Secondary: Coral */
+  --primary: #FFF6E3;
+  --on-primary: #091326;
+  --primary-container: #EFE0C2;
+  --on-primary-container: #091326;
+
+  --secondary: #FF8474;
+  --on-secondary: #091326;
+  --secondary-container: #FF7262;
+  --on-secondary-container: #091326;
+
+  --tertiary: #D4DCF0;
+  --on-tertiary: #152548;
+
+  --error: #FFB4AB;
+  --on-error: #690005;
+  --error-container: #93000A;
+  --on-error-container: #FFDAD6;
+
+  --surface: #0B152C;
+  --surface-dim: #0B152C;
+  --surface-bright: #2B4680;
+  --surface-container-lowest: #070E1F;
+  --surface-container-low: #101D3B;
+  --surface-container: #152548;
+  --surface-container-high: #1C305B;
+  --surface-container-highest: #243C70;
+
+  --on-surface: #F5EFE2;
+  --on-surface-variant: #C8C3B8;
+  --outline: #8E9BB8;
+  --outline-variant: #243966;
+  --inverse-surface: #F5EFE2;
+  --inverse-on-surface: #101D3B;
+
+  /* Typography */
+  --font-display: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+  --font-body: 'Ubuntu', system-ui, -apple-system, sans-serif;
+  --font-label: 'Space Mono', ui-monospace, SFMono-Regular, monospace;
+
+  /* Spacing (8px base unit, 4px half-step) */
+  --gutter-xs: 4px;
+  --gutter-sm: 8px;
+  --gutter-md: 16px;
+  --gutter-lg: 24px;
+  --gutter-xl: 32px;
+  --section: 64px;
+  --section-lg: 80px;
+  --page-margin: 24px;
+
+  /* Radii */
+  --radius-sm: 4px;
+  --radius-default: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --radius-full: 9999px;
+
+  /* Motion */
+  --dur-state: 150ms;
+  --dur-enter: 300ms;
+  --ease-state: cubic-bezier(0.2, 0, 0, 1);
+  --ease-enter: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* Layout */
+  --container-max: 1280px;
+}
