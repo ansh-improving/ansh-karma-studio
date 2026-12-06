@@ -4,9 +4,23 @@
  */
 
 import { hydrateBrandAndSocials, hydrateLegalMetadata, initMobileNav } from './ui.js';
+import {
+  hidePageLoader,
+  setLoaderProgress,
+  waitForDomReady,
+  waitForPageReady,
+} from './loader.js';
 
-document.addEventListener('DOMContentLoaded', () => {
+async function bootstrapLegalPage() {
+  await waitForDomReady();
+  setLoaderProgress(55, 'HYDRATING POLICY...');
   hydrateBrandAndSocials();
   hydrateLegalMetadata();
   initMobileNav();
-});
+
+  setLoaderProgress(78, 'LOADING FONTS...');
+  await waitForPageReady({ minDurationMs: 180, maxWaitMs: 2500 });
+  hidePageLoader();
+}
+
+bootstrapLegalPage();

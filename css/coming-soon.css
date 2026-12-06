@@ -1,0 +1,216 @@
+/* ==========================================================================
+   Ansh Studio — Minimal Coming Soon & WhatsApp Pre-Order Form
+   ========================================================================== */
+
+.cs-main {
+  display: flex;
+  align-items: center;
+  padding-block: var(--gutter-xl);
+  background:
+    radial-gradient(circle at 18% 20%, rgba(255, 132, 116, 0.1) 0%, transparent 45%),
+    radial-gradient(circle at 82% 75%, rgba(43, 70, 128, 0.28) 0%, transparent 50%);
+}
+
+@media (min-width: 1024px) {
+  .cs-main {
+    padding-block: var(--section);
+  }
+}
+
+.cs-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--gutter-xl);
+  align-items: center;
+}
+
+@media (min-width: 1024px) {
+  .cs-grid {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: var(--gutter-xl);
+  }
+
+  .cs-copy-col {
+    grid-column: span 6 / span 6;
+  }
+
+  .cs-form-col {
+    grid-column: span 6 / span 6;
+  }
+}
+
+.cs-copy-col {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gutter-lg);
+}
+
+.cs-eyebrow-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: var(--radius-full);
+  background-color: var(--secondary);
+  box-shadow: 0 0 0 0 rgba(255, 132, 116, 0.55);
+  animation: csPulse 2.2s infinite;
+  flex-shrink: 0;
+}
+
+@keyframes csPulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(255, 132, 116, 0.55);
+  }
+  70% {
+    box-shadow: 0 0 0 8px rgba(255, 132, 116, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(255, 132, 116, 0);
+  }
+}
+
+.cs-desc {
+  color: var(--on-surface-variant);
+  max-width: 46ch;
+}
+
+/* Compact Countdown */
+.cs-countdown-panel {
+  border-radius: var(--radius-lg);
+  background-color: var(--surface-container-low);
+  border: 1px solid var(--outline-variant);
+  padding: var(--gutter-md);
+  display: flex;
+  flex-direction: column;
+  gap: var(--gutter-sm);
+  max-width: 480px;
+}
+
+.cs-countdown-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--gutter-xs);
+}
+
+.cs-countdown-kicker {
+  color: var(--secondary);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.cs-countdown-target {
+  color: var(--on-surface-variant);
+}
+
+.cs-countdown-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--gutter-sm);
+}
+
+.cs-time-box {
+  border-radius: var(--radius-default);
+  background-color: var(--surface-container);
+  border: 1px solid var(--outline-variant);
+  padding: 10px 6px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  text-align: center;
+}
+
+.cs-time-val {
+  color: var(--primary);
+}
+
+.cs-time-unit {
+  color: var(--on-surface-variant);
+}
+
+/* Direct WhatsApp Fallback Link */
+.cs-direct-link-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  color: var(--on-surface-variant);
+}
+
+.cs-direct-wa-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--primary);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  transition: color var(--dur-state) var(--ease-state);
+}
+
+.cs-direct-wa-link:hover {
+  color: var(--secondary);
+}
+
+.cs-wa-icon {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+
+/* Compact Pre-Order Form Card */
+.cs-form-panel {
+  border-radius: var(--radius-xl);
+  background-color: var(--surface-container);
+  border: 1px solid var(--outline-variant);
+  padding: var(--gutter-lg);
+  box-shadow: inset 0 1px 0 rgba(255, 246, 227, 0.06);
+}
+
+@media (min-width: 768px) {
+  .cs-form-panel {
+    padding: var(--gutter-xl);
+  }
+}
+
+.cs-form-head {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-bottom: var(--gutter-lg);
+}
+
+.cs-form-sub {
+  color: var(--on-surface-variant);
+}
+
+.cs-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gutter-md);
+}
+
+.cs-textarea {
+  resize: vertical;
+  min-height: 76px;
+}
+
+.cs-consent-compact {
+  padding: 12px var(--gutter-md);
+}
+
+.cs-submit-btn {
+  width: 100%;
+}
+
+.cs-header-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: var(--radius-full);
+  background-color: var(--surface-container-high);
+  border: 1px solid var(--outline-variant);
+  color: var(--on-surface-variant);
+}

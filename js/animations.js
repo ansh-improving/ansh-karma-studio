@@ -88,4 +88,6 @@ export function initAnimations() {
     },
     clearProps: 'transform,opacity',
   });
+
+  ScrollTrigger.refresh();
 }

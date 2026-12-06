@@ -6,6 +6,11 @@
 
 import { STUDIO_CONFIG } from './config.js';
 
+export function buildWhatsAppUrl(message) {
+  const waDigits = STUDIO_CONFIG.contact.whatsappNumber.replace(/\D/g, '');
+  return `https://wa.me/${waDigits}?text=${encodeURIComponent(message)}`;
+}
+
 function createCheckIcon() {
   const icon = document.createElement('span');
   icon.className = 'material-symbols-outlined gig-feature-icon';
@@ -235,7 +240,7 @@ function initGigSelector() {
   };
 }
 
-function initServiceChips() {
+export function initServiceChips() {
   document.querySelectorAll('.service-chip').forEach((chip) => {
     chip.addEventListener('click', () => {
       const next = chip.getAttribute('aria-pressed') !== 'true';
@@ -459,8 +464,7 @@ function initBriefForm() {
     lines.push('', 'Policy Consent: Accepted Privacy Policy, Terms & Conditions, and Refund Policy');
 
     const briefText = lines.join('\n');
-    const waDigits = STUDIO_CONFIG.contact.whatsappNumber.replace(/\D/g, '');
-    const waUrl = `https://wa.me/${waDigits}?text=${encodeURIComponent(briefText)}`;
+    const waUrl = buildWhatsAppUrl(briefText);
     const subject = `${STUDIO_CONFIG.contact.emailSubjectPrefix} ${pkg} — ${name}`;
     const mailUrl = `mailto:${STUDIO_CONFIG.contact.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(briefText)}`;
 

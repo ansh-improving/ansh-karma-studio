@@ -11,9 +11,21 @@ export const STUDIO_CONFIG = {
 
   // Replace these placeholders with your live contact details before publishing
   contact: {
-    email: 'studio@ansh.design',
-    whatsappNumber: '919876543210', // Digits only with country code (no +, spaces, or dashes)
+    email: 'ansh.studio@gmail.com',
+    whatsappNumber: '917838618799', // Digits only with country code (no +, spaces, or dashes)
     emailSubjectPrefix: '[Project Brief]',
+  },
+
+  comingSoon: {
+    launchDate: '2026-12-11T10:00:00+05:30', // ISO 8601 target launch timestamp
+    eyebrow: 'COMING SOON · PRE-ORDER OPEN',
+    headline: '3D motion & commercial edits. Launching soon.',
+    description:
+      'Reserve an early-access slot in seconds. Share your basic details below and continue the rest directly on WhatsApp.',
+    serviceOptions: ['3D Animation', 'Automotive CGI', 'Video Editing', '3D + Video'],
+    recipientName: 'Ansh Kumar',
+    directWhatsAppMessage:
+      'Hi Ansh Kumar, I want to claim an Early-Access Pre-Order slot!',
   },
 
   legal: {
@@ -23,10 +35,10 @@ export const STUDIO_CONFIG = {
 
   // Replace '#' or placeholder handles with your actual profile URLs
   socials: [
-    { label: 'Instagram', url: 'https://instagram.com/anshstudio', handle: '@anshstudio' },
-    { label: 'YouTube', url: 'https://youtube.com/@anshstudio', handle: 'YouTube' },
-    { label: 'Behance', url: 'https://behance.net/anshstudio', handle: 'Behance' },
-    { label: 'ArtStation', url: 'https://artstation.com/anshstudio', handle: 'ArtStation' },
+    { label: 'Instagram', url: 'https://instagram.com/', handle: '' },
+    { label: 'YouTube', url: 'https://youtube.com/', handle: 'YouTube' },
+    { label: 'Facebook', url: 'https://facebook.com/', handle: 'Facebook' },
+    { label: 'Instagram', url: 'https://instagram.com/', handle: 'ArtStation' },
   ],
 
   projects: {

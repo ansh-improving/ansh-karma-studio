@@ -1,0 +1,32 @@
+# Prevent Apache MultiViews from interfering with extensionless .html rewrites
+# (Remove this line if your hosting provider restricts Options directives in .htaccess)
+Options -MultiViews
+
+<IfModule mod_dir.c>
+  DirectoryIndex index.html
+</IfModule>
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # 1. Redirect /index.html (and /subdir/index.html) to directory root / (or /subdir/)
+  RewriteCond %{THE_REQUEST} \s/+([^/\s?][^?\s]*/)?index\.html[\s?] [NC]
+  RewriteCond %{REQUEST_FILENAME} -f
+  RewriteRule ^ /%1 [R=301,NE,L]
+
+  # 2. Externally redirect explicit .html requests (e.g. /privacy-policy.html -> /privacy-policy)
+  RewriteCond %{THE_REQUEST} \s/+([^/\s?][^?\s]*?)\.html[\s?] [NC]
+  RewriteCond %{REQUEST_FILENAME} -f
+  RewriteRule ^ /%1 [R=301,NE,L]
+
+  # 3. Strip trailing slash on non-directory URLs so relative assets (./css, ./js) resolve cleanly
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteCond %{THE_REQUEST} \s/+([^/\s?][^?\s]*?)/+[\s?]
+  RewriteRule ^ /%1 [R=301,NE,L]
+
+  # 4. Internally rewrite extensionless URLs to matching .html files when they exist
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME}.html -f
+  RewriteRule ^(.+)$ $1.html [L]
+</IfModule>
