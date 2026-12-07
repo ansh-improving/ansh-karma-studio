@@ -4,6 +4,8 @@
  * then reveals the page cleanly with bfcache and timeout fail-safes.
  */
 
+import { t } from './i18n.js';
+
 const rootEl = document.documentElement;
 const loaderEl = document.getElementById('page-loader');
 const barEl = document.getElementById('page-loader-bar');
@@ -13,6 +15,22 @@ const statusEl = document.getElementById('page-loader-status');
 const prefersReducedMotion =
   typeof window !== 'undefined' &&
   window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+
+const navEntry =
+  typeof performance !== 'undefined' ? performance.getEntriesByType?.('navigation')?.[0] : null;
+const isReloadNav = navEntry?.type === 'reload';
+
+if (typeof window !== 'undefined') {
+  if ('scrollRestoration' in window.history) {
+    window.history.scrollRestoration = 'manual';
+  }
+  if (isReloadNav && window.location.hash) {
+    window.history.replaceState(null, '', window.location.pathname + window.location.search);
+  }
+  if (!window.location.hash || isReloadNav) {
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+  }
+}
 
 let currentProgress = 14;
 let isDismissed = false;
@@ -89,7 +107,10 @@ function forceCleanupImmediately() {
 
 function scrollToInitialHashIfNeeded() {
   const hash = window.location.hash;
-  if (!hash || hash.length < 2 || window.scrollY > 0) return;
+  if (!hash || hash.length < 2 || isReloadNav) {
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+    return;
+  }
   try {
     const targetId = decodeURIComponent(hash.slice(1));
     const target = document.getElementById(targetId);
@@ -101,7 +122,7 @@ function scrollToInitialHashIfNeeded() {
   }
 }
 
-export function holdLoaderForRedirect(statusText = 'REDIRECTING TO LAUNCH PAGE...') {
+export function holdLoaderForRedirect(statusText = t('loader.openingLaunch')) {
   isRedirecting = true;
   setLoaderProgress(78, statusText);
   // Backup timeout in case navigation is interrupted by the user/browser
@@ -117,13 +138,13 @@ export function waitForDomReady() {
   });
 }
 
-export function waitForPageReady({ minDurationMs = 260, maxWaitMs = 3400 } = {}) {
+export function waitForPageReady({ minDurationMs = 140, maxWaitMs = 3000 } = {}) {
   const windowLoadPromise =
     document.readyState === 'complete'
       ? Promise.resolve()
       : new Promise((resolve) => {
-          window.addEventListener('load', () => resolve(), { once: true });
-        });
+        window.addEventListener('load', () => resolve(), { once: true });
+      });
 
   const fontsPromise =
     document.fonts?.ready && typeof document.fonts.ready.then === 'function'
@@ -156,9 +177,9 @@ export function hidePageLoader({ onReveal } = {}) {
 
   currentProgress = 100;
   renderProgress();
-  if (statusEl) statusEl.textContent = 'STUDIO READY';
+  if (statusEl) statusEl.textContent = t('loader.ready');
 
-  const revealDelay = prefersReducedMotion || !loaderEl ? 0 : 120;
+  const revealDelay = prefersReducedMotion || !loaderEl ? 0 : 60;
 
   window.setTimeout(() => {
     rootEl.classList.remove('is-page-loading');
@@ -197,7 +218,7 @@ export function hidePageLoader({ onReveal } = {}) {
           loaderEl.removeEventListener('transitionend', onEnd);
           finalizeRemoval();
         }
-      }, 520);
+      }, 360);
     }
   }, revealDelay);
 }

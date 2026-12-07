@@ -3,6 +3,7 @@
  */
 
 import { STUDIO_CONFIG } from './config.js';
+import { initLanguageToggle, t } from './i18n.js';
 import { initUI } from './ui.js';
 import {
   hidePageLoader,
@@ -13,47 +14,83 @@ import {
 } from './loader.js';
 
 function activateStaticViewportFallback() {
+  const stage = document.getElementById('hero-viewport-stage');
   const canvas = document.getElementById('hero-webgl-canvas');
   const loaderEl = document.getElementById('viewport-loader');
   const fallbackEl = document.getElementById('viewport-fallback');
   const fallbackWireImg = document.getElementById('fallback-wire-img');
-  const renderBtn = document.getElementById('mode-render-btn');
-  const wireBtn = document.getElementById('mode-wireframe-btn');
-  const captionEl = document.getElementById('viewport-caption');
 
   loaderEl?.classList.add('is-done');
   canvas?.classList.add('hidden');
   fallbackEl?.classList.remove('hidden');
-  if (captionEl) captionEl.textContent = 'CYCLES PATH TRACED · 2048 SAMPLES';
 
-  const setFallbackMode = (mode) => {
-    const isWire = mode === 'wireframe';
-    renderBtn?.classList.toggle('is-active', !isWire);
-    renderBtn?.setAttribute('aria-pressed', String(!isWire));
-    wireBtn?.classList.toggle('is-active', isWire);
-    wireBtn?.setAttribute('aria-pressed', String(isWire));
-    fallbackWireImg?.classList.toggle('is-visible', isWire);
-    if (captionEl) {
-      captionEl.textContent = isWire
-        ? 'BLENDER VIEWPORT · TOPOLOGY & CAMERA RIG'
-        : 'CYCLES PATH TRACED · 2048 SAMPLES';
-    }
+  let isWireBase = true;
+  let hovering = false;
+
+  const sync = () => {
+    const radiusPx = Math.round(Math.min(Math.max((stage?.clientHeight || 400) * 0.44, 120), 210));
+    fallbackEl?.style.setProperty('--spot-r', `${radiusPx}px`);
+    fallbackEl?.classList.toggle('is-wire-base', isWireBase);
+    fallbackEl?.classList.toggle('has-spotlight', hovering);
+    fallbackWireImg?.classList.toggle('is-visible', isWireBase);
   };
 
-  renderBtn?.addEventListener('click', () => setFallbackMode('render'));
-  wireBtn?.addEventListener('click', () => setFallbackMode('wireframe'));
+  sync();
+
+  stage?.addEventListener('pointermove', (e) => {
+    if (e.pointerType === 'touch') return;
+    const rect = stage.getBoundingClientRect();
+    const x = Math.max(0, Math.min(rect.width, e.clientX - rect.left));
+    const y = Math.max(0, Math.min(rect.height, e.clientY - rect.top));
+    hovering = true;
+    fallbackEl?.style.setProperty('--spot-x', `${x}px`);
+    fallbackEl?.style.setProperty('--spot-y', `${y}px`);
+    sync();
+  });
+
+  stage?.addEventListener('pointerleave', () => {
+    hovering = false;
+    sync();
+  });
+
+  stage?.addEventListener('dblclick', () => {
+    isWireBase = !isWireBase;
+    sync();
+  });
 }
 
 async function bootstrapMainSite() {
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const viewportModulePromise = import('./viewport3d.js').catch(() => null);
+  const hero3dTitlePromise = import('./hero3dText.js').catch(() => null);
+  const topoBgPromise = import('./topoBackground.js').catch(() => null);
   const animationsModulePromise = prefersReducedMotion
     ? Promise.resolve(null)
     : import('./animations.js').catch(() => null);
 
   await waitForDomReady();
-  setLoaderProgress(40, 'INITIALIZING INTERFACE...');
+  initLanguageToggle();
+  setLoaderProgress(40, t('loader.preparingPage'));
   initUI();
+
+  topoBgPromise.then((topoMod) => {
+    topoMod?.initTopoBackground?.('.hero-section', {
+      canvasSelector: '#hero-topo-canvas',
+      interval: 0.07,
+      speed: 1,
+      interactive: true,
+      seed: 26,
+      labels: true,
+    });
+  });
+
+  hero3dTitlePromise.then((hero3dMod) => {
+    if (hero3dMod?.initHeroTitle3D) {
+      hero3dMod.initHeroTitle3D();
+    } else {
+      document.getElementById('hero-3d-word')?.classList.add('is-fallback');
+    }
+  });
 
   viewportModulePromise.then((viewportMod) => {
     if (viewportMod?.initHeroViewport) {
@@ -63,7 +100,7 @@ async function bootstrapMainSite() {
     }
   });
 
-  setLoaderProgress(68, 'LOADING ASSETS & FONTS...');
+  setLoaderProgress(68, t('loader.loadingVisuals'));
 
   const boundedAnimationsPromise = Promise.race([
     animationsModulePromise,
@@ -71,13 +108,14 @@ async function bootstrapMainSite() {
   ]);
 
   const [, animMod] = await Promise.all([
-    waitForPageReady({ minDurationMs: 280, maxWaitMs: 3400 }),
+    waitForPageReady({ minDurationMs: 140, maxWaitMs: 3000 }),
     boundedAnimationsPromise,
   ]);
 
   hidePageLoader({
     onReveal: () => {
       animMod?.initAnimations?.();
+      window.dispatchEvent(new CustomEvent('ansh:studio-ready'));
     },
   });
 }
@@ -85,7 +123,7 @@ async function bootstrapMainSite() {
 const launchTime = new Date(STUDIO_CONFIG.comingSoon?.launchDate || 0).getTime();
 
 if (Number.isFinite(launchTime) && launchTime > Date.now()) {
-  holdLoaderForRedirect('REDIRECTING TO LAUNCH PAGE...');
+  holdLoaderForRedirect(t('loader.openingLaunch'));
   window.location.replace('./coming-soon.html');
 } else {
   bootstrapMainSite();

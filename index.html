@@ -5,9 +5,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#0B152C">
-  <title>Ansh Studio — 3D Animation, Automotive CGI &amp; Video Editing</title>
+  <title>Ansh Studio — 3D Animation, Car Visuals &amp; Video Editing</title>
   <meta name="description"
-    content="Photorealistic Blender 3D animation, automotive lookdev, and commercial video editing by Ansh Studio. Explore interactive 3D work and submit your project brief.">
+    content="Realistic 3D animation, car visuals, and crisp video editing by Ansh Studio. Explore interactive 3D work and tell us about your project.">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -21,8 +21,12 @@
   <link rel="stylesheet" href="./css/base.css">
   <link rel="stylesheet" href="./css/components.css">
 
+  <script src="./js/themeInit.js"></script>
   <style id="page-loader-critical-css">
-    html.is-page-loading { overflow: hidden; }
+    html.is-page-loading {
+      overflow: hidden;
+    }
+
     #page-loader {
       position: fixed;
       inset: 0;
@@ -33,13 +37,31 @@
       background-color: #0B152C;
       color: #FFF6E3;
     }
-    #page-loader.is-loaded { opacity: 0; visibility: hidden; pointer-events: none; }
-    #page-loader.is-gone { display: none; }
+
+    html[data-theme="light"] #page-loader {
+      background-color: #F4EFE4;
+      color: #0B152C;
+    }
+
+    #page-loader.is-loaded {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    #page-loader.is-gone {
+      display: none;
+    }
   </style>
   <noscript>
     <style>
-      html.is-page-loading { overflow: auto !important; }
-      #page-loader { display: none !important; }
+      html.is-page-loading {
+        overflow: auto !important;
+      }
+
+      #page-loader {
+        display: none !important;
+      }
     </style>
   </noscript>
 
@@ -50,12 +72,22 @@
         "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.174.0/examples/jsm/",
         "gsap": "https://cdn.jsdelivr.net/npm/gsap@3.12.7/index.js",
         "gsap/ScrollTrigger": "https://cdn.jsdelivr.net/npm/gsap@3.12.7/ScrollTrigger.js"
+      },
+      "integrity": {
+        "https://cdn.jsdelivr.net/npm/three@0.174.0/build/three.module.js": "sha384-XYnXNAOuPDbehWj5Esz4dUjqxDbdgiQMzzHwBk3u+S8hIT06xorwCCqxT2/levx+",
+        "https://cdn.jsdelivr.net/npm/three@0.174.0/examples/jsm/controls/OrbitControls.js": "sha384-c9YLmewZHOfGIW5NdQaKmSG/Usm1hVeJrvQBagK3ye/U76jh7/1HAse4iFmmi+HK",
+        "https://cdn.jsdelivr.net/npm/three@0.174.0/examples/jsm/loaders/GLTFLoader.js": "sha384-MSfNS8ClqZbbsWhUafGhL7EEz7WnjsnjAJEV4vxSeT1a9ej47RBAi843qA2g2kTy",
+        "https://cdn.jsdelivr.net/npm/three@0.174.0/examples/jsm/loaders/DRACOLoader.js": "sha384-JXQZO/R0iwDZEGdxk3JbWoAzs35LfUvP7bmWw71AII5McToVZHJhsRVwOzYs54th",
+        "https://cdn.jsdelivr.net/npm/three@0.174.0/examples/jsm/environments/RoomEnvironment.js": "sha384-9ItPPH2vgKbkvgrqTKq7ptGYe+WuAnqlZtlqleJW4/CJjnM5R7C+efD6iS7ADPJ9",
+        "https://cdn.jsdelivr.net/npm/three@0.174.0/examples/jsm/utils/BufferGeometryUtils.js": "sha384-zBrfko7TRwA0UsCHyeC8o5JpykMNE0WNKIJ2jG7P9Qs5IGgnED16SeDbGikR/LN5",
+        "https://cdn.jsdelivr.net/npm/gsap@3.12.7/index.js": "sha384-CXonANN5Q5Pae0kOCXGnbY2891Skh1oEA3KdyFrgl5A+9HbgTfL39dJzkIbDN/y8",
+        "https://cdn.jsdelivr.net/npm/gsap@3.12.7/ScrollTrigger.js": "sha384-CJBQph2xQkrHAo/niray1OK9wxN+0l8hHz6CVx+WYbrjI++Le0/gyqOHAGJ5cU2Q"
       }
     }
   </script>
 </head>
 
-<body>
+<body data-i18n-title="meta.indexTitle">
   <div id="page-loader" class="page-loader" role="status" aria-live="polite" aria-label="Loading Ansh Studio">
     <div class="page-loader-card">
       <div class="page-loader-emblem" aria-hidden="true">
@@ -71,7 +103,8 @@
       </div>
       <div class="page-loader-meta">
         <span class="page-loader-brand">ANSH STUDIO</span>
-        <span id="page-loader-status" class="page-loader-status">INITIALIZING STUDIO SCENE...</span>
+        <span id="page-loader-status" class="page-loader-status" data-i18n="loader.openingStudio">OPENING
+          STUDIO...</span>
       </div>
       <div class="page-loader-progress-wrap">
         <div class="page-loader-track" aria-hidden="true">
@@ -82,7 +115,7 @@
     </div>
   </div>
 
-  <div class="site-shell">
+  <div id="top" class="site-shell">
 
     <!-- Top Navigation -->
     <header class="site-header">
@@ -95,101 +128,113 @@
         </a>
 
         <nav aria-label="Primary" class="nav-desktop">
-          <a href="#work" class="nav-link">Selected Work</a>
-          <a href="#gig" class="nav-link">The Gig</a>
-          <a href="#request" class="nav-link">Project Brief</a>
+          <span class="nav-pill nav-pill-hover" aria-hidden="true"></span>
+          <span class="nav-pill nav-pill-active" aria-hidden="true"></span>
+          <a href="#work" class="nav-link" data-i18n="nav.work">Our Work</a>
+          <a href="#gig" class="nav-link" data-i18n="nav.packages">Packages</a>
+          <a href="#request" class="nav-link" data-i18n="nav.details">Project Details</a>
         </nav>
 
         <div class="header-actions">
-          <a href="#request" class="btn btn-primary header-cta">Start a Project</a>
-          <button id="mobile-menu-btn" type="button" class="btn-icon mobile-menu-toggle"
+          <a href="#request" class="btn btn-primary header-cta" data-i18n="nav.startProject">Start a Project</a>
+          <button id="mobile-menu-btn" type="button" class="btn-icon mobile-menu-toggle" data-i18n-aria="nav.toggleMenu"
             aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-menu">
             <span class="material-symbols-outlined" aria-hidden="true">menu</span>
+          </button>
+        </div>
+
+        <div id="theme-cord" class="theme-cord-mount">
+          <button id="theme-cord-btn" type="button" class="theme-cord-btn" role="switch" aria-checked="false"
+            aria-label="Dark mode active. Pull, hold, or click to switch to light mode"
+            title="Pull, hold, or click to toggle dark and light mode">
+            <span class="theme-cord-grommet" aria-hidden="true"></span>
+            <svg class="theme-cord-svg" width="64" height="140" viewBox="-32 0 64 140" aria-hidden="true">
+              <path class="theme-cord-wire-shadow" d="M 0 1 Q 0 17 0 32" />
+              <path class="theme-cord-wire" d="M 0 1 Q 0 17 0 32" />
+            </svg>
+            <span class="theme-cord-bob" aria-hidden="true">
+              <svg class="theme-cord-hold-svg" viewBox="0 0 34 34">
+                <circle class="theme-cord-hold-track" cx="17" cy="17" r="14" />
+                <circle class="theme-cord-hold-fill" cx="17" cy="17" r="14" />
+              </svg>
+              <span class="theme-cord-spark"></span>
+              <span class="theme-cord-collar"></span>
+              <span class="theme-cord-core"></span>
+              <span class="theme-cord-tooltip">PULL · LIGHT</span>
+            </span>
           </button>
         </div>
       </div>
 
       <div id="mobile-menu" class="mobile-drawer hidden">
         <nav aria-label="Mobile" class="mobile-drawer-nav">
-          <a href="#work" class="mobile-nav-link">Selected Work</a>
-          <a href="#gig" class="mobile-nav-link">The Gig</a>
-          <a href="#request" class="mobile-nav-link">Project Brief</a>
-          <a href="#request" class="btn btn-primary mobile-nav-link">Start a Project</a>
+          <a href="#work" class="mobile-nav-link" data-i18n="nav.work">Our Work</a>
+          <a href="#gig" class="mobile-nav-link" data-i18n="nav.packages">Packages</a>
+          <a href="#request" class="mobile-nav-link" data-i18n="nav.details">Project Details</a>
+          <a href="#request" class="btn btn-primary mobile-nav-link" data-i18n="nav.startProject">Start a Project</a>
         </nav>
       </div>
     </header>
 
-    <main id="top" class="site-main">
+    <main class="site-main">
 
       <!-- Hero Section with Live Three.js WebGL Viewport -->
       <section class="hero-section">
+        <div class="hero-topo-wrap" aria-hidden="true">
+          <canvas id="hero-topo-canvas" class="hero-topo-canvas"></canvas>
+        </div>
         <div class="container hero-grid">
 
           <div class="hero-copy">
-            <div class="eyebrow-pill gsap-hero">
-              <span class="material-symbols-outlined" style="font-size: 16px;" aria-hidden="true">view_in_ar</span>
-              <span class="t-label-md">ANSH STUDIO · 3D &amp; VIDEO EDITING</span>
-            </div>
-
-            <h1 class="t-display-lg gsap-hero">
-              3D motion &amp; commercial edits built for impact.
+            <h1 class="t-display-lg gsap-hero hero-headline">
+              <span id="hero-3d-word" class="hero-3d-word">
+                <span class="hero-3d-sizer" aria-hidden="true">3D</span>
+                <span class="sr-only">3D</span>
+                <canvas id="hero-title-3d-canvas" class="hero-3d-canvas" aria-hidden="true"></canvas>
+                <span class="hero-3d-fallback" aria-hidden="true">3D</span>
+              </span>
+              <span data-i18n="hero.headlineTail">motion &amp; video edits that stand out.</span>
             </h1>
 
-            <p class="t-body-lg hero-desc gsap-hero">
-              Photorealistic Blender Cycles animation, automotive lookdev, and frame-accurate video editing crafted by
-              Ansh—delivered ready for launch across every screen.
+            <p class="t-body-lg hero-desc gsap-hero" data-i18n="hero.desc">
+              Realistic 3D animation, sharp car visuals, and crisp video editing by Ansh—ready to post on any screen.
             </p>
 
             <div class="hero-cta-row gsap-hero">
               <a href="#request" class="btn btn-primary">
                 <span class="material-symbols-outlined" style="font-size: 18px;" aria-hidden="true">deployed_code</span>
-                <span>Request This Gig</span>
+                <span data-i18n="hero.ctaPrimary">Start a Project</span>
               </a>
               <a href="#gig" class="btn btn-secondary">
-                <span>View Gig Packages</span>
+                <span data-i18n="hero.ctaSecondary">See Packages</span>
               </a>
             </div>
 
             <div class="hero-metrics gsap-hero">
               <div class="metric-item">
-                <span class="t-headline-md tabular-nums">4K 60fps</span>
-                <span class="t-label-md metric-label">Master Delivery</span>
+                <span class="t-headline-md tabular-nums" data-i18n="hero.metric1Val">HD (1080p)</span>
+                <span class="t-label-md metric-label" data-i18n="hero.metric1">Sharp Video Ready</span>
               </div>
               <div class="metric-item">
-                <span class="t-headline-md tabular-nums">3–14d</span>
-                <span class="t-label-md metric-label">Turnaround</span>
+                <span class="t-headline-md tabular-nums" data-i18n="hero.metric2Val">2–12 Days</span>
+                <span class="t-label-md metric-label" data-i18n="hero.metric2">Fast Delivery</span>
               </div>
               <div class="metric-item">
-                <span class="t-headline-md tabular-nums">100%</span>
-                <span class="t-label-md metric-label">Custom Rigging</span>
+                <span class="t-headline-md tabular-nums" data-i18n="hero.metric3Val">100% Custom</span>
+                <span class="t-label-md metric-label" data-i18n="hero.metric3">Built From Scratch</span>
               </div>
             </div>
           </div>
 
           <div class="hero-viewport-col gsap-viewport">
-            <div class="viewport-card">
-              <div class="viewport-topbar">
-                <div class="viewport-title">
-                  <span class="material-symbols-outlined viewport-title-icon" aria-hidden="true">3d_rotation</span>
-                  <span class="t-label-md">LIVE WEBGL VIEWPORT · MCLAREN P1 GTR</span>
-                </div>
-
-                <div class="segmented-control" role="group" aria-label="Viewport pass mode">
-                  <button id="mode-render-btn" type="button" aria-pressed="true" class="seg-btn is-active">
-                    Final Render
-                  </button>
-                  <button id="mode-wireframe-btn" type="button" aria-pressed="false" class="seg-btn">
-                    Wireframe Mesh
-                  </button>
-                </div>
-              </div>
-
-              <div id="hero-viewport-stage" class="viewport-stage">
+            <div class="viewport-minimal">
+              <div id="hero-viewport-stage" class="viewport-stage"
+                aria-label="Interactive 3D McLaren car model. Starts as a wireframe; hover to preview the finished car, double-click to switch modes, or drag to rotate.">
                 <canvas id="hero-webgl-canvas" class="viewport-canvas"
-                  aria-label="Interactive 3D McLaren P1 GTR WebGL model"></canvas>
+                  aria-label="Interactive 3D McLaren car model"></canvas>
 
                 <div id="viewport-loader" class="viewport-loader">
-                  <span class="t-label-md">LOADING 3D CHASSIS (.GLB)...</span>
+                  <span class="t-label-md" data-i18n="hero.loadingCar">LOADING 3D CAR...</span>
                   <div class="loader-bar-track">
                     <div id="viewport-loader-bar" class="loader-bar-fill"></div>
                   </div>
@@ -197,58 +242,34 @@
 
                 <div id="viewport-fallback" class="viewport-fallback hidden">
                   <img id="fallback-render-img" src="./assets/images/mclaren-render.png"
-                    alt="3D studio render of a Gulf-livery McLaren P1 GTR on a reflective floor"
-                    class="viewport-fallback-img">
+                    alt="3D studio render of a McLaren P1 GTR car on a glossy floor" class="viewport-fallback-img">
                   <img id="fallback-wire-img" src="./assets/images/mclaren-wireframe.png"
-                    alt="Blender 3D viewport wireframe mesh of the McLaren P1 GTR scene" class="viewport-fallback-wire">
+                    alt="3D wireframe view of the McLaren P1 GTR car" class="viewport-fallback-wire is-visible">
                 </div>
 
                 <div class="viewport-hud">
-                  <span id="viewport-caption" class="hud-badge t-label-md">
-                    WEBGL PBR · REALTIME STUDIO RIG
-                  </span>
-                  <span class="hud-badge hud-badge-coral t-label-md">
+                  <span class="hud-badge hud-badge-hint t-label-md">
                     <span class="material-symbols-outlined" style="font-size: 14px;" aria-hidden="true">drag_pan</span>
-                    DRAG TO ORBIT · SCROLL TO ZOOM
+                    <span data-i18n="hero.viewportHint">DRAG TO ROTATE · DOUBLE-CLICK FOR WIREFRAME</span>
                   </span>
                 </div>
               </div>
 
               <div class="viewport-presets">
-                <div class="preset-group" role="group" aria-label="Camera angle presets">
-                  <button type="button" class="preset-btn is-active" data-cam-preset="hero" aria-pressed="true">Hero
-                    3/4</button>
-                  <button type="button" class="preset-btn" data-cam-preset="front" aria-pressed="false">Front
-                    Low</button>
-                  <button type="button" class="preset-btn" data-cam-preset="side" aria-pressed="false">Side
-                    Aero</button>
-                  <button type="button" class="preset-btn" data-cam-preset="rear" aria-pressed="false">Rear
-                    Wing</button>
+                <div class="preset-group" role="group" aria-label="Camera angles">
+                  <button type="button" class="preset-btn is-active" data-cam-preset="hero" aria-pressed="true"
+                    data-i18n="hero.presetMain">Main</button>
+                  <button type="button" class="preset-btn" data-cam-preset="front" aria-pressed="false"
+                    data-i18n="hero.presetFront">Front</button>
+                  <button type="button" class="preset-btn" data-cam-preset="side" aria-pressed="false"
+                    data-i18n="hero.presetSide">Side</button>
+                  <button type="button" class="preset-btn" data-cam-preset="rear" aria-pressed="false"
+                    data-i18n="hero.presetRear">Rear</button>
                 </div>
-                <span id="viewport-fps-note" class="t-label-sm viewport-status-note">BLENDER 5.3 EXPORT · 213K
-                  TRIS</span>
               </div>
             </div>
           </div>
 
-        </div>
-      </section>
-
-      <!-- Compact Tools & Pipeline Strip -->
-      <section class="pipeline-strip gsap-pipeline" aria-label="Production tools and pipeline">
-        <div class="container pipeline-inner">
-          <span class="t-label-sm pipeline-label">PRODUCTION PIPELINE</span>
-          <ul class="pipeline-items">
-            <li class="pipeline-tag t-label-md"><span class="pipeline-dot pipeline-dot-cream"
-                aria-hidden="true"></span>BLENDER CYCLES</li>
-            <li class="pipeline-tag t-label-md"><span class="pipeline-dot" aria-hidden="true"></span>THREE.JS WEBGL</li>
-            <li class="pipeline-tag t-label-md"><span class="pipeline-dot pipeline-dot-cream"
-                aria-hidden="true"></span>DAVINCI RESOLVE</li>
-            <li class="pipeline-tag t-label-md"><span class="pipeline-dot" aria-hidden="true"></span>ACES COLOR GRADE
-            </li>
-            <li class="pipeline-tag t-label-md"><span class="pipeline-dot pipeline-dot-cream"
-                aria-hidden="true"></span>CUSTOM CAMERA RIGS</li>
-          </ul>
         </div>
       </section>
 
@@ -257,12 +278,12 @@
         <div class="container section-stack">
           <div class="section-header-row">
             <div class="section-title-block">
-              <span class="t-label-md section-kicker">SELECTED WORK</span>
-              <h2 class="t-display-md">Recent 3D renders &amp; edits</h2>
+              <span class="t-label-md section-kicker" data-i18n="work.kicker">OUR WORK</span>
+              <h2 class="t-display-md" data-i18n="work.heading">Recent 3D renders &amp; edits</h2>
             </div>
-            <p class="t-body-md section-subcopy">
-              Every project pairs custom 3D scene lighting and camera animation with tight editorial pacing and color
-              grading. Click any card to inspect the wireframe pass.
+            <p class="t-body-md section-subcopy" data-i18n="work.subcopy">
+              Every project pairs realistic 3D lighting and smooth animation with clean video editing. Click any card
+              to compare the final look with its 3D wireframe.
             </p>
           </div>
 
@@ -270,20 +291,22 @@
             <!-- Populated cleanly via js/ui.js from STUDIO_CONFIG.projects (with semantic static fallback below) -->
             <button type="button" class="work-card gsap-work-card" data-project-id="mclaren">
               <div class="work-thumb-wrap">
-                <img src="./assets/images/mclaren-render.png" alt="McLaren P1 GTR 3D automotive lookdev render"
-                  class="work-thumb work-thumb-car" loading="lazy">
+                <img src="./assets/images/mclaren-render.png"
+                  alt="McLaren P1 GTR 3D studio render on a glossy dark floor" class="work-thumb work-thumb-car"
+                  loading="lazy">
                 <span class="work-inspect-chip t-label-sm">
                   <span class="material-symbols-outlined" style="font-size: 14px;" aria-hidden="true">layers</span>
-                  <span>Inspect Pass</span>
+                  <span data-i18n="work.badge">See Wireframe</span>
                 </span>
               </div>
               <div class="work-body">
-                <span class="t-label-md work-meta">AUTOMOTIVE CGI · BLENDER</span>
-                <h3 class="t-title-lg">McLaren P1 GTR Lookdev</h3>
-                <p class="t-body-md work-desc">Custom studio cyclorama, wet-asphalt specular shaders, and rolling-shot
-                  camera rig.</p>
+                <span class="t-label-md work-meta" data-i18n="proj.mclaren.meta">CAR 3D · STUDIO LIGHTING</span>
+                <h3 class="t-title-lg" data-i18n="proj.mclaren.title">McLaren P1 GTR Studio Car</h3>
+                <p class="t-body-md work-desc" data-i18n="proj.mclaren.desc">Dark studio backdrop, realistic wet-floor
+                  reflections, and smooth
+                  rolling camera shots.</p>
                 <span class="t-label-lg work-action-hint">
-                  <span>View Render &amp; Wireframe</span>
+                  <span data-i18n="work.action">Compare Final &amp; Wireframe</span>
                   <span class="material-symbols-outlined" style="font-size: 16px;"
                     aria-hidden="true">arrow_forward</span>
                 </span>
@@ -293,20 +316,22 @@
             <button type="button" class="work-card gsap-work-card" data-project-id="headphones">
               <div class="work-thumb-wrap">
                 <img src="./assets/images/headphones-render.png"
-                  alt="3D render of matte carbon headphones with warm amber and blue rim lighting" class="work-thumb"
+                  alt="3D render of matte carbon headphones with warm orange and blue lighting" class="work-thumb"
                   loading="lazy">
                 <span class="work-inspect-chip t-label-sm">
                   <span class="material-symbols-outlined" style="font-size: 14px;" aria-hidden="true">layers</span>
-                  <span>Inspect Pass</span>
+                  <span data-i18n="work.badge">See Wireframe</span>
                 </span>
               </div>
               <div class="work-body">
-                <span class="t-label-md work-meta">PRODUCT REVEAL · 3D + EDIT</span>
-                <h3 class="t-title-lg">Carbon Acoustic Launch</h3>
-                <p class="t-body-md work-desc">Zero-gravity macro reveal cut to 128 BPM electronic stems for social and
-                  web hero loops.</p>
+                <span class="t-label-md work-meta" data-i18n="proj.headphones.meta">PRODUCT LAUNCH · 3D + VIDEO
+                  EDIT</span>
+                <h3 class="t-title-lg" data-i18n="proj.headphones.title">Carbon Headphones Launch</h3>
+                <p class="t-body-md work-desc" data-i18n="proj.headphones.desc">Floating close-up reveal timed to an
+                  upbeat track for social ads and
+                  website headers.</p>
                 <span class="t-label-lg work-action-hint">
-                  <span>View Render &amp; Wireframe</span>
+                  <span data-i18n="work.action">Compare Final &amp; Wireframe</span>
                   <span class="material-symbols-outlined" style="font-size: 16px;"
                     aria-hidden="true">arrow_forward</span>
                 </span>
@@ -315,26 +340,109 @@
 
             <button type="button" class="work-card gsap-work-card" data-project-id="chrono">
               <div class="work-thumb-wrap">
-                <img src="./assets/images/chrono-render.png" alt="Exploded 3D mechanical watch calibre assembly render"
+                <img src="./assets/images/chrono-render.png" alt="3D render of mechanical watch parts and gears"
                   class="work-thumb" loading="lazy">
                 <span class="work-inspect-chip t-label-sm">
                   <span class="material-symbols-outlined" style="font-size: 14px;" aria-hidden="true">layers</span>
-                  <span>Inspect Pass</span>
+                  <span data-i18n="work.badge">See Wireframe</span>
                 </span>
               </div>
               <div class="work-body">
-                <span class="t-label-md work-meta">EXPLODED MOTION · RESOLVE</span>
-                <h3 class="t-title-lg">Chrono Calibre Breakdown</h3>
-                <p class="t-body-md work-desc">Precision mechanical assembly animation paired with wireframe callouts
-                  and ACES color grade.</p>
+                <span class="t-label-md work-meta" data-i18n="proj.chrono.meta">INSIDE VIEW · 3D + VIDEO EDIT</span>
+                <h3 class="t-title-lg" data-i18n="proj.chrono.title">Mechanical Watch Breakdown</h3>
+                <p class="t-body-md work-desc" data-i18n="proj.chrono.desc">Animated step-by-step look inside watch
+                  gears paired with wireframe
+                  views and rich colors.</p>
                 <span class="t-label-lg work-action-hint">
-                  <span>View Render &amp; Wireframe</span>
+                  <span data-i18n="work.action">Compare Final &amp; Wireframe</span>
                   <span class="material-symbols-outlined" style="font-size: 16px;"
                     aria-hidden="true">arrow_forward</span>
                 </span>
               </div>
             </button>
           </div>
+
+          <!-- Original YouTube Channel Spotlight -->
+          <article class="yt-spotlight-card gsap-yt-spotlight" aria-label="Brutal Town Stories YouTube Channel">
+            <div class="yt-info-col">
+              <div class="yt-live-pill">
+                <span class="yt-live-dot" aria-hidden="true"></span>
+                <span id="yt-channel-kicker" class="t-label-md">ORIGINAL YOUTUBE CHANNEL · STORYTELLING &amp;
+                  SHORTS</span>
+              </div>
+
+              <div class="yt-channel-head">
+                <span class="yt-brand-badge" aria-hidden="true">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                    <path
+                      d="M23.5 6.19a3.02 3.02 0 0 0-2.12-2.14C19.5 3.55 12 3.55 12 3.55s-7.5 0-9.38.5A3.02 3.02 0 0 0 .5 6.19C0 8.08 0 12 0 12s0 3.92.5 5.81a3.02 3.02 0 0 0 2.12 2.14c1.88.5 9.38.5 9.38.5s7.5 0 9.38-.5a3.02 3.02 0 0 0 2.12-2.14C24 15.92 24 12 24 12s0-3.92-.5-5.81ZM9.55 15.57V8.43L15.82 12l-6.27 3.57Z" />
+                  </svg>
+                </span>
+                <div class="yt-channel-titles">
+                  <h3 id="yt-channel-name" class="t-headline-md">Brutal Town Stories</h3>
+                  <span id="yt-channel-handle" class="yt-handle-pill t-label-md">@Brutal_Town_Stories</span>
+                </div>
+              </div>
+
+              <p id="yt-channel-desc" class="t-body-md yt-channel-desc">
+                Stylized 3D mystery shorts and eerie town tales—built with tense pacing, atmospheric lighting, and
+                cinematic twists.
+              </p>
+
+              <div id="yt-channel-tags" class="yt-tags-row">
+                <span class="yt-tag-pill t-label-sm">3D Storytelling</span>
+                <span class="yt-tag-pill t-label-sm">Suspense Shorts</span>
+                <span class="yt-tag-pill t-label-sm">Sound &amp; Pacing</span>
+              </div>
+
+              <div class="yt-actions-row">
+                <a id="yt-channel-cta" data-yt-channel-link href="https://www.youtube.com/@Brutal_Town_Stories"
+                  target="_blank" rel="noopener noreferrer" class="btn btn-yt">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M8 5v14l11-7z" />
+                  </svg>
+                  <span id="yt-channel-cta-label">Watch @Brutal_Town_Stories</span>
+                  <span class="material-symbols-outlined" style="font-size: 17px;" aria-hidden="true">open_in_new</span>
+                </a>
+                <span class="t-label-sm" style="color: var(--outline);" data-i18n="yt.subnote">NEW STORIES ON
+                  YOUTUBE</span>
+              </div>
+            </div>
+
+            <a data-yt-channel-link href="https://www.youtube.com/@Brutal_Town_Stories" target="_blank"
+              rel="noopener noreferrer" class="yt-stage-preview"
+              aria-label="Open Brutal Town Stories on YouTube (@Brutal_Town_Stories)">
+              <div class="yt-stage-topbar">
+                <span class="yt-stage-chip t-label-sm">
+                  <span class="yt-rec-dot" aria-hidden="true"></span>
+                  <span data-i18n="yt.stagePill">YOUTUBE SHORTS · 3D</span>
+                </span>
+                <span id="yt-stage-handle" class="yt-stage-chip t-label-sm">@BRUTAL_TOWN_STORIES</span>
+              </div>
+
+              <div class="yt-stage-center">
+                <span class="yt-play-orb" aria-hidden="true">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" style="margin-left: 2px;">
+                    <path d="M8 5v14l11-7z" />
+                  </svg>
+                </span>
+                <span class="yt-stage-chip t-label-sm" data-i18n="yt.watchChannel">WATCH CHANNEL</span>
+              </div>
+
+              <div class="yt-stage-bottom">
+                <span id="yt-stage-caption" class="yt-stage-caption t-label-sm">
+                  IN THIS TOWN, EVERY SHADOW HAS A STORY...
+                </span>
+                <span class="yt-eq-bars" aria-hidden="true">
+                  <span class="yt-eq-bar"></span>
+                  <span class="yt-eq-bar"></span>
+                  <span class="yt-eq-bar"></span>
+                  <span class="yt-eq-bar"></span>
+                  <span class="yt-eq-bar"></span>
+                </span>
+              </div>
+            </a>
+          </article>
         </div>
       </section>
 
@@ -343,101 +451,79 @@
         <div class="container section-stack">
           <div class="gig-header-row">
             <div class="section-title-block" style="max-width: 640px;">
-              <span class="t-label-md section-kicker-cream">FEATURED GIG</span>
-              <h2 class="t-display-md">3D Animation &amp; Video Editing Packages</h2>
-              <p class="t-body-md" style="color: var(--on-surface-variant);">
-                Choose a service track, turnaround pace, and production tier to pre-fill your custom project requirement
-                brief.
+              <span class="t-label-md section-kicker-cream" data-i18n="gig.kicker">PACKAGES</span>
+              <h2 class="t-display-md" data-i18n="gig.heading">3D Animation &amp; Video Editing Packages</h2>
+              <p class="t-body-md" style="color: var(--on-surface-variant);" data-i18n="gig.subcopy">
+                Pick a service, choose standard or rush delivery, and select a package to fill in your form below.
               </p>
             </div>
 
             <div class="gig-controls">
-              <div class="segmented-control" role="group" aria-label="Service track">
+              <div class="segmented-control" role="group" aria-label="Service type">
                 <button type="button" data-service-track="bundle" aria-pressed="true"
-                  class="seg-btn gig-track-btn is-active">
+                  class="seg-btn gig-track-btn is-active" data-i18n="gig.track.bundle">
                   3D + Video
                 </button>
-                <button type="button" data-service-track="3d" aria-pressed="false" class="seg-btn gig-track-btn">
+                <button type="button" data-service-track="3d" aria-pressed="false" class="seg-btn gig-track-btn"
+                  data-i18n="gig.track.3d">
                   3D Only
                 </button>
-                <button type="button" data-service-track="edit" aria-pressed="false" class="seg-btn gig-track-btn">
-                  Video Edit
+                <button type="button" data-service-track="edit" aria-pressed="false" class="seg-btn gig-track-btn"
+                  data-i18n="gig.track.edit">
+                  Video Edit Only
                 </button>
               </div>
 
               <button id="rush-toggle-btn" type="button" aria-pressed="false" class="rush-btn t-label-md">
                 <span class="material-symbols-outlined" style="font-size: 16px;" aria-hidden="true">bolt</span>
-                <span>Rush Turnaround</span>
+                <span data-i18n="gig.rush">Rush Delivery</span>
               </button>
             </div>
           </div>
 
           <div class="gig-grid" id="gig-cards-grid">
-            <!-- Card 0 -->
-            <article class="gig-card gsap-gig-card" data-tier-index="0" tabindex="0" role="button" aria-pressed="false">
+            <!-- Card 0: Basic Plan -->
+            <article class="gig-card gsap-gig-card" data-tier-index="0">
               <div class="gig-card-top">
                 <header class="gig-card-head">
                   <div class="gig-meta-row">
-                    <span class="t-label-md gig-tier-meta">STARTER GIG · 3 DAYS</span>
+                    <span class="t-label-md gig-tier-meta">BASIC · 4 DAYS</span>
                   </div>
-                  <h3 class="t-title-lg gig-tier-title">Social Loop &amp; Cut</h3>
-                  <p class="t-body-sm gig-tier-desc">Ideal for short product teasers, Reels, and fast-paced channel
-                    edits.</p>
+                  <h3 class="t-title-lg gig-tier-title">Basic Plan</h3>
+                  <p class="t-body-sm gig-tier-desc">Custom 3D model or product shots with a clean short edited HD
+                    video.</p>
                 </header>
                 <ul class="gig-features gig-tier-list"></ul>
               </div>
               <footer class="gig-card-footer">
                 <div class="gig-quote-wrap">
-                  <span class="t-label-sm gig-quote-kicker">STARTING SCOPE</span>
-                  <span class="t-title-md gig-quote-label tabular-nums">Custom Quote</span>
+                  <span class="t-label-sm gig-quote-kicker">FLEXIBLE · OPEN TO OFFERS</span>
+                  <span class="t-title-md gig-quote-label tabular-nums">From ₹4,000</span>
                 </div>
-                <button type="button" class="btn btn-secondary select-gig-btn">Select Scope</button>
+                <button type="button" class="btn btn-secondary select-gig-btn" aria-pressed="false">Choose Plan</button>
               </footer>
             </article>
 
-            <!-- Card 1 (Default Selected) -->
-            <article class="gig-card is-selected gsap-gig-card" data-tier-index="1" tabindex="0" role="button"
-              aria-pressed="true">
+            <!-- Card 1: Advanced Plan (Default Selected) -->
+            <article class="gig-card is-selected gsap-gig-card" data-tier-index="1">
               <div class="gig-card-top">
                 <header class="gig-card-head">
                   <div class="gig-meta-row">
-                    <span class="t-label-md gig-tier-meta">MOST BOOKED · 7 DAYS</span>
-                    <span class="t-label-sm gig-badge-featured">Featured</span>
+                    <span class="t-label-md gig-tier-meta">ADVANCED · 12 DAYS</span>
+                    <span class="t-label-sm gig-badge-featured" data-i18n="gig.badgePopular">Popular</span>
                   </div>
-                  <h3 class="t-title-lg gig-tier-title">Product Launch 3D Reel</h3>
-                  <p class="t-body-sm gig-tier-desc">Complete 3D modeling, studio lighting, and commercial video edit.
-                  </p>
+                  <h3 class="t-title-lg gig-tier-title">Advanced Plan</h3>
+                  <p class="t-body-sm gig-tier-desc">Full 3D scene rendered plus a longer edited video with color
+                    grading and graphics.</p>
                 </header>
                 <ul class="gig-features gig-tier-list"></ul>
               </div>
               <footer class="gig-card-footer">
                 <div class="gig-quote-wrap">
-                  <span class="t-label-sm gig-quote-kicker">PRODUCTION TIER</span>
-                  <span class="t-title-md gig-quote-label tabular-nums">Custom Quote</span>
+                  <span class="t-label-sm gig-quote-kicker">FLEXIBLE · OPEN TO OFFERS</span>
+                  <span class="t-title-md gig-quote-label tabular-nums">From ₹8,000</span>
                 </div>
-                <button type="button" class="btn btn-primary select-gig-btn">Selected</button>
-              </footer>
-            </article>
-
-            <!-- Card 2 -->
-            <article class="gig-card gsap-gig-card" data-tier-index="2" tabindex="0" role="button" aria-pressed="false">
-              <div class="gig-card-top">
-                <header class="gig-card-head">
-                  <div class="gig-meta-row">
-                    <span class="t-label-md gig-tier-meta">STUDIO PRODUCTION · 14 DAYS</span>
-                  </div>
-                  <h3 class="t-title-lg gig-tier-title">Full Automotive / CGI Film</h3>
-                  <p class="t-body-sm gig-tier-desc">Multi-shot 3D environment, vehicle or product animation, and full
-                    post.</p>
-                </header>
-                <ul class="gig-features gig-tier-list"></ul>
-              </div>
-              <footer class="gig-card-footer">
-                <div class="gig-quote-wrap">
-                  <span class="t-label-sm gig-quote-kicker">FULL CAMPAIGN</span>
-                  <span class="t-title-md gig-quote-label tabular-nums">Custom Quote</span>
-                </div>
-                <button type="button" class="btn btn-secondary select-gig-btn">Select Scope</button>
+                <button type="button" class="btn btn-primary select-gig-btn" aria-pressed="true">Selected</button>
               </footer>
             </article>
           </div>
@@ -446,12 +532,13 @@
           <div class="gig-summary-bar">
             <div class="gig-summary-left">
               <span class="material-symbols-outlined gig-summary-icon" aria-hidden="true">tune</span>
-              <span class="t-label-md" style="color: var(--on-surface-variant);">SELECTED SCOPE:</span>
-              <span id="selected-tier-summary" class="t-title-md tabular-nums">Product Launch 3D Reel — Custom Quote · 7
-                Days · 3D + Video</span>
+              <span class="t-label-md" style="color: var(--on-surface-variant);" data-i18n="gig.summaryKicker">CHOSEN
+                PACKAGE:</span>
+              <span id="selected-tier-summary" class="t-title-md tabular-nums">3D + Video · Advanced Plan — From ₹8,000
+                · 12 Days</span>
             </div>
             <a href="#request" class="btn btn-coral">
-              <span>Continue to Brief</span>
+              <span data-i18n="gig.continueBtn">Continue to Form</span>
               <span class="material-symbols-outlined" style="font-size: 18px;" aria-hidden="true">arrow_downward</span>
             </a>
           </div>
@@ -464,29 +551,33 @@
 
           <div class="brief-info-col gsap-brief-col">
             <div class="section-title-block">
-              <span class="t-label-md section-kicker">PROJECT BRIEF</span>
-              <h2 class="t-display-md">Submit your project requirements</h2>
+              <span class="t-label-md section-kicker" data-i18n="form.kicker">GET A FREE QUOTE</span>
+              <h2 class="t-display-md" data-i18n="form.heading">Tell us about your project</h2>
             </div>
 
-            <p class="t-body-md" style="color: var(--on-surface-variant); text-wrap: pretty;">
-              Share your scope, target deadline, and reference links. Every inquiry goes straight to Ansh with a custom
-              production schedule, milestone breakdown, and quote within 24 hours.
+            <p class="t-body-md" style="color: var(--on-surface-variant); text-wrap: pretty;" data-i18n="form.subcopy">
+              Share what you want to create, when you need it, and any example links. Ansh replies within 24 hours with
+              a
+              clear schedule and custom price quote.
             </p>
 
             <div class="brief-guidance-card">
-              <h3 class="t-title-md">What happens after you send</h3>
+              <h3 class="t-title-md" data-i18n="form.nextTitle">What happens next</h3>
               <div class="guidance-list t-body-sm">
                 <div class="guidance-item">
                   <span class="material-symbols-outlined guidance-icon" aria-hidden="true">schedule</span>
-                  <span>24-hour response with timeline, quote &amp; asset checklist</span>
+                  <span data-i18n="form.next1">Reply within 24 hours with a simple plan, price quote &amp; file
+                    list</span>
                 </div>
                 <div class="guidance-item">
                   <span class="material-symbols-outlined guidance-icon" aria-hidden="true">movie_edit</span>
-                  <span>Wireframe &amp; animatic preview before final Cycles render</span>
+                  <span data-i18n="form.next2">Early 3D wireframe preview so you can approve motion before final 4K
+                    rendering</span>
                 </div>
                 <div class="guidance-item">
                   <span class="material-symbols-outlined guidance-icon" aria-hidden="true">high_quality</span>
-                  <span>Delivered in ProRes, MP4, and all requested aspect ratios</span>
+                  <span data-i18n="form.next3">Finished in sharp 4K video ready for wide screens, Reels &amp;
+                    Shorts</span>
                 </div>
               </div>
             </div>
@@ -495,111 +586,144 @@
           <div class="brief-form-col gsap-brief-col">
             <div class="form-panel">
               <form id="project-requirement-form" class="brief-form" novalidate>
-                <div class="form-row-2">
-                  <label class="field-group">
-                    <span class="t-label-lg">Full name *</span>
-                    <input id="client-name" name="name" type="text" required placeholder="Alex Mercer"
-                      class="field-control t-body-md">
-                  </label>
+                <div class="brief-step-block">
+                  <div class="brief-step-header">
+                    <span class="t-label-md brief-step-kicker" data-i18n="form.step1">01 · YOUR DETAILS &amp;
+                      SERVICE</span>
+                    <span class="t-label-sm brief-step-note" data-i18n="form.requiredNote">* Required</span>
+                  </div>
 
-                  <label class="field-group">
-                    <span class="t-label-lg">Work email *</span>
-                    <div class="input-icon-wrap">
-                      <span class="material-symbols-outlined input-leading-icon" aria-hidden="true">mail</span>
-                      <input id="client-email" name="email" type="email" required inputmode="email"
-                        placeholder="alex@brand.com" class="field-control field-control-icon t-body-md">
+                  <div class="form-row-2">
+                    <label class="field-group">
+                      <span class="t-label-lg" data-i18n="form.nameLabel">Full name *</span>
+                      <input id="client-name" name="name" type="text" required autocomplete="name" maxlength="100"
+                        aria-describedby="client-name-hint" data-i18n-placeholder="form.namePh"
+                        placeholder="Alex Mercer" class="field-control t-body-md">
+                      <span id="client-name-hint" class="t-label-sm field-hint" aria-live="polite">Letters only — no
+                        numbers or special symbols.</span>
+                    </label>
+
+                    <label class="field-group">
+                      <span class="t-label-lg" data-i18n="form.emailLabel">Work email *</span>
+                      <div class="input-icon-wrap">
+                        <span class="material-symbols-outlined input-leading-icon" aria-hidden="true">mail</span>
+                        <input id="client-email" name="email" type="email" required autocomplete="email"
+                          inputmode="email" maxlength="120" aria-describedby="client-email-hint"
+                          data-i18n-placeholder="form.emailPh" placeholder="alex@brand.com"
+                          class="field-control field-control-icon t-body-md">
+                      </div>
+                      <span id="client-email-hint" class="t-label-sm field-hint" aria-live="polite">Use a valid email
+                        format (e.g., alex@brand.com).</span>
+                    </label>
+                  </div>
+
+                  <div class="field-group">
+                    <span class="t-label-lg" data-i18n="form.serviceLabel">Service needed</span>
+                    <div class="chips-row" role="group" aria-label="Service needed">
+                      <button type="button" class="service-chip is-active t-label-md" aria-pressed="true"
+                        data-service-chip="3D Animation" data-i18n="form.chip3d">3D Animation</button>
+                      <button type="button" class="service-chip t-label-md" aria-pressed="false"
+                        data-service-chip="Video Editing" data-i18n="form.chipEdit">Video Editing</button>
+                      <button type="button" class="service-chip t-label-md" aria-pressed="false"
+                        data-service-chip="3D + Video Bundle" data-i18n="form.chipBundle">3D + Video Bundle</button>
+                      <button type="button" class="service-chip t-label-md" aria-pressed="false"
+                        data-service-chip="Car 3D Video" data-i18n="form.chipCar">Car 3D Video</button>
                     </div>
-                  </label>
-                </div>
-
-                <div class="field-group">
-                  <span class="t-label-lg">Service needed</span>
-                  <div class="chips-row" role="group" aria-label="Service needed">
-                    <button type="button" class="service-chip is-active t-label-md" aria-pressed="true"
-                      data-service-chip="3D Animation">3D Animation</button>
-                    <button type="button" class="service-chip t-label-md" aria-pressed="false"
-                      data-service-chip="Video Editing">Video Editing</button>
-                    <button type="button" class="service-chip t-label-md" aria-pressed="false"
-                      data-service-chip="3D + Video Bundle">3D + Video Bundle</button>
-                    <button type="button" class="service-chip t-label-md" aria-pressed="false"
-                      data-service-chip="Automotive CGI">Automotive CGI</button>
                   </div>
                 </div>
 
-                <div class="form-row-2">
+                <div class="brief-step-block">
+                  <div class="brief-step-header">
+                    <span class="t-label-md brief-step-kicker" data-i18n="form.step2">02 · PACKAGE &amp; PROJECT
+                      DETAILS</span>
+                  </div>
+
+                  <div class="form-row-2">
+                    <label class="field-group">
+                      <span class="t-label-lg" data-i18n="form.packageLabel">Chosen package</span>
+                      <select id="gig-package" name="package" class="field-control t-body-md">
+                        <option value="3D + Video — Advanced Plan (12 Days · From ₹8,000)">3D + Video — Advanced Plan
+                          (12 Days · From ₹8,000)</option>
+                        <option value="3D + Video — Basic Plan (4 Days · From ₹4,000)">3D + Video — Basic Plan (4 Days ·
+                          From ₹4,000)</option>
+                        <option value="3D Only — Basic Plan (3 Days · From ₹1,000)">3D Only — Basic Plan (3 Days · From
+                          ₹1,000)</option>
+                        <option value="3D Only — Advanced Plan (10 Days · From ₹5,000)">3D Only — Advanced Plan (10 Days
+                          · From ₹5,000)</option>
+                        <option value="Video Edit Only — Basic Plan (2 Days · From ₹1,000)">Video Edit Only — Basic Plan
+                          (2 Days · From ₹1,000)</option>
+                        <option value="Video Edit Only — Advanced Plan (5 Days · From ₹3,000)">Video Edit Only —
+                          Advanced Plan (5 Days · From ₹3,000)</option>
+                        <option value="Not Sure / Custom Request">Not Sure / Custom Request</option>
+                      </select>
+                    </label>
+
+                    <label class="field-group">
+                      <span class="t-label-lg" data-i18n="form.timelineLabel">Target timeline</span>
+                      <select id="project-timeline" name="timeline" class="field-control t-body-md">
+                        <option value="1–2 weeks" data-i18n="form.timeline1">1–2 weeks</option>
+                        <option value="Under 7 days (Rush)" data-i18n="form.timeline2">Under 7 days (Rush)</option>
+                        <option value="2–4 weeks" data-i18n="form.timeline3">2–4 weeks</option>
+                        <option value="Flexible / No rush" data-i18n="form.timeline4">Flexible / No rush</option>
+                      </select>
+                    </label>
+                  </div>
+
                   <label class="field-group">
-                    <span class="t-label-lg">Gig scope</span>
-                    <select id="gig-package" name="package" class="field-control t-body-md">
-                      <option value="Product Launch 3D Reel (7 Days · Custom Quote)">Product Launch 3D Reel (7 Days ·
-                        Custom Quote)</option>
-                      <option value="Social Loop & Cut (3 Days · Custom Quote)">Social Loop &amp; Cut (3 Days · Custom
-                        Quote)</option>
-                      <option value="Full Automotive / CGI Film (14 Days · Custom Quote)">Full Automotive / CGI Film (14
-                        Days · Custom Quote)</option>
-                      <option value="Custom Project Scope">Custom Project Scope</option>
-                    </select>
+                    <span class="t-label-lg" data-i18n="form.refLabel">Example video or files link (optional)</span>
+                    <input id="reference-url" name="reference" type="url" inputmode="url" maxlength="500"
+                      aria-describedby="reference-url-hint" data-i18n-placeholder="form.refPh"
+                      placeholder="https://drive.google.com/... or YouTube / example link"
+                      class="field-control t-body-md">
+                    <span id="reference-url-hint" class="t-label-sm field-hint" aria-live="polite"></span>
                   </label>
 
                   <label class="field-group">
-                    <span class="t-label-lg">Target timeline</span>
-                    <select id="project-timeline" name="timeline" class="field-control t-body-md">
-                      <option value="1–2 weeks">1–2 weeks</option>
-                      <option value="Under 7 days (Rush)">Under 7 days (Rush)</option>
-                      <option value="2–4 weeks">2–4 weeks</option>
-                      <option value="Flexible">Flexible</option>
-                    </select>
+                    <span class="t-label-lg" data-i18n="form.briefLabel">Project details *</span>
+                    <textarea id="project-brief" name="brief" rows="4" required maxlength="1200"
+                      aria-describedby="project-brief-hint" data-i18n-placeholder="form.briefPh"
+                      placeholder="Tell us about your product or video, ideal length, screen format (wide 16:9 or vertical 9:16), and any 3D files or clips you already have."
+                      class="field-control t-body-md"></textarea>
+                    <span id="project-brief-hint" class="t-label-sm field-hint" aria-live="polite">Share key details
+                      &amp; goals (min 10 characters).</span>
                   </label>
                 </div>
-
-                <label class="field-group">
-                  <span class="t-label-lg">Reference or footage link (optional)</span>
-                  <input id="reference-url" name="reference" type="url"
-                    placeholder="https://drive.google.com/... or YouTube / Behance reference"
-                    class="field-control t-body-md">
-                </label>
-
-                <label class="field-group">
-                  <span class="t-label-lg">Project requirements *</span>
-                  <textarea id="project-brief" name="brief" rows="4" required
-                    placeholder="Describe your product or scene, desired duration, aspect ratios (16:9, 9:16), and any 3D assets you already have."
-                    class="field-control t-body-md"></textarea>
-                </label>
 
                 <div id="consent-field" class="consent-field">
                   <div class="consent-row">
                     <input id="policy-consent" name="policyConsent" type="checkbox" required
                       aria-describedby="consent-hint" class="consent-checkbox">
                     <label for="policy-consent" class="consent-label t-body-sm">
-                      I have read and accept the
-                      <a href="./privacy-policy.html" target="_blank" rel="noopener noreferrer"
-                        class="consent-link">Privacy Policy</a>,
+                      <span data-i18n="form.consentPre">I have read and accept the</span>
+                      <a href="./privacy-policy.html" target="_blank" rel="noopener noreferrer" class="consent-link"
+                        data-i18n="form.privacyLink">Privacy Policy</a>,
                       <a href="./terms-and-conditions.html" target="_blank" rel="noopener noreferrer"
-                        class="consent-link">Terms &amp; Conditions</a>,
-                      and
-                      <a href="./refund-policy.html" target="_blank" rel="noopener noreferrer"
-                        class="consent-link">Refund Policy</a>.
+                        class="consent-link" data-i18n="form.termsLink">Terms &amp; Conditions</a><span
+                        data-i18n="form.consentAnd">, and</span>
+                      <a href="./refund-policy.html" target="_blank" rel="noopener noreferrer" class="consent-link"
+                        data-i18n="form.refundLink">Refund Policy</a>.
                       <span class="consent-required" aria-hidden="true">*</span>
                     </label>
                   </div>
-                  <p id="consent-hint" class="t-label-sm consent-hint">
-                    Required to submit your project brief via WhatsApp or Email. Policy links open in a new tab.
+                  <p id="consent-hint" class="t-label-sm consent-hint" data-i18n="form.consentHint">
+                    Required before preparing your message for WhatsApp or Email. Links open in a new tab.
                   </p>
                 </div>
 
-                <div id="form-error" role="alert" class="form-error-banner t-body-sm hidden">
-                  Please enter your name, a valid email address, your project requirements, and accept our policies
-                  before sending.
+                <div id="form-error" role="alert" class="form-error-banner t-body-sm hidden"
+                  data-i18n="form.errorDefault">
+                  Please check the highlighted fields and accept our policies before sending.
                 </div>
 
                 <div class="form-actions-bar">
                   <div class="handoff-btn-group">
                     <button id="submit-email-btn" type="button" data-handoff-mode="email" class="btn btn-secondary">
                       <span class="material-symbols-outlined" style="font-size: 18px;" aria-hidden="true">mail</span>
-                      <span>Draft Email</span>
+                      <span data-i18n="form.sendEmail">Send via Email</span>
                     </button>
                     <button id="submit-whatsapp-btn" type="submit" data-handoff-mode="whatsapp"
                       class="btn btn-whatsapp">
-                      <span>Send via WhatsApp</span>
+                      <span data-i18n="form.sendWa">Send on WhatsApp</span>
                       <span class="material-symbols-outlined" style="font-size: 18px;"
                         aria-hidden="true">arrow_forward</span>
                     </button>
@@ -611,24 +735,27 @@
                 <div class="success-badge-icon">
                   <span class="material-symbols-outlined" aria-hidden="true">check_circle</span>
                 </div>
-                <h3 class="t-headline-md">Project brief ready to send</h3>
-                <p id="success-summary" class="t-body-md" style="color: var(--on-surface-variant);">
-                  Your project summary has been prepared.
+                <h3 class="t-headline-md" data-i18n="form.successTitle">Your message is ready to send</h3>
+                <p id="success-summary" class="t-body-md" style="color: var(--on-surface-variant);"
+                  data-i18n="form.successSummaryFallback">
+                  Your project details are formatted below.
                 </p>
                 <pre id="success-brief-preview" class="success-preview-box t-label-sm"></pre>
                 <div class="handoff-btn-group">
                   <a id="handoff-whatsapp-link" href="#" target="_blank" rel="noopener noreferrer"
                     class="btn btn-primary">
-                    <span>Open WhatsApp Chat</span>
+                    <span data-i18n="form.openWa">Open WhatsApp Chat</span>
                     <span class="material-symbols-outlined" style="font-size: 18px;"
                       aria-hidden="true">open_in_new</span>
                   </a>
                   <a id="handoff-email-link" href="#" class="btn btn-coral">
-                    <span>Open Email App</span>
+                    <span data-i18n="form.openEmail">Open Email App</span>
                     <span class="material-symbols-outlined" style="font-size: 18px;" aria-hidden="true">mail</span>
                   </a>
-                  <button id="copy-brief-btn" type="button" class="btn btn-secondary">Copy Summary</button>
-                  <button id="reset-form-btn" type="button" class="btn btn-secondary">Edit Brief</button>
+                  <button id="copy-brief-btn" type="button" class="btn btn-secondary" data-i18n="form.copyBtn">Copy
+                    Message</button>
+                  <button id="reset-form-btn" type="button" class="btn btn-secondary" data-i18n="form.editBtn">Edit
+                    Details</button>
                 </div>
               </div>
             </div>
@@ -649,8 +776,8 @@
             <span class="t-title-md" id="brand-footer-name">Ansh Studio</span>
           </div>
 
-          <p class="t-body-sm" style="color: var(--on-surface-variant);">
-            3D Animation, Automotive CGI &amp; Commercial Video Editing
+          <p class="t-body-sm" style="color: var(--on-surface-variant);" data-i18n="footer.tagline">
+            3D Animation, Car Visuals &amp; Video Editing
           </p>
 
           <nav aria-label="Social links" id="footer-socials" class="footer-socials"></nav>
@@ -658,13 +785,16 @@
 
         <div class="footer-legal-bar">
           <p class="t-label-sm footer-copyright">
-            &copy; <span id="footer-copyright-year">2026</span> <span data-brand-name>Ansh Studio</span>. All rights
-            reserved.
+            &copy; <span id="footer-copyright-year">2026</span> <span data-brand-name>Ansh Studio</span>. <span
+              data-i18n="footer.rights">All rights reserved.</span>
           </p>
           <nav aria-label="Legal policies" class="footer-legal-links">
-            <a href="./privacy-policy.html" class="footer-legal-link t-label-md">Privacy Policy</a>
-            <a href="./terms-and-conditions.html" class="footer-legal-link t-label-md">Terms &amp; Conditions</a>
-            <a href="./refund-policy.html" class="footer-legal-link t-label-md">Refund Policy</a>
+            <a href="./privacy-policy.html" class="footer-legal-link t-label-md" data-i18n="footer.privacy">Privacy
+              Policy</a>
+            <a href="./terms-and-conditions.html" class="footer-legal-link t-label-md" data-i18n="footer.terms">Terms
+              &amp; Conditions</a>
+            <a href="./refund-policy.html" class="footer-legal-link t-label-md" data-i18n="footer.refund">Refund
+              Policy</a>
           </nav>
         </div>
       </div>
@@ -682,12 +812,14 @@
           <h3 id="modal-project-title" class="t-headline-md"></h3>
         </div>
         <div class="header-actions">
-          <div class="segmented-control" role="group" aria-label="Modal pass mode">
-            <button id="modal-pass-render" type="button" class="seg-btn is-active" aria-pressed="true">Final
-              Render</button>
-            <button id="modal-pass-wire" type="button" class="seg-btn" aria-pressed="false">Wireframe Pass</button>
+          <div class="segmented-control" role="group" aria-label="View mode">
+            <button id="modal-pass-render" type="button" class="seg-btn is-active" aria-pressed="true"
+              data-i18n="modal.finalLook">Final Look</button>
+            <button id="modal-pass-wire" type="button" class="seg-btn" aria-pressed="false"
+              data-i18n="modal.wireframe">Wireframe</button>
           </div>
-          <button id="modal-close-btn" type="button" class="btn-icon" aria-label="Close inspection modal">
+          <button id="modal-close-btn" type="button" class="btn-icon" data-i18n-aria="modal.closeLabel"
+            aria-label="Close project preview">
             <span class="material-symbols-outlined" aria-hidden="true">close</span>
           </button>
         </div>
@@ -703,7 +835,7 @@
           <span id="modal-project-specs" class="t-label-md" style="color: var(--on-surface-variant);"></span>
         </div>
         <button id="modal-brief-btn" type="button" class="btn btn-primary">
-          <span>Brief Similar Project</span>
+          <span data-i18n="modal.requestSimilar">Request Similar Project</span>
           <span class="material-symbols-outlined" style="font-size: 18px;" aria-hidden="true">arrow_forward</span>
         </button>
       </div>

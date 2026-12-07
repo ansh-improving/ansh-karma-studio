@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#0B152C">
   <title>Privacy Policy — Ansh Studio</title>
-  <meta name="description" content="Privacy Policy for Ansh Studio explaining how project brief details, client assets, cookies, and contact information are handled.">
+  <meta name="description" content="Privacy Policy for Ansh Studio explaining in plain English how we handle your project details, files, and privacy.">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -16,6 +16,7 @@
   <link rel="stylesheet" href="./css/base.css">
   <link rel="stylesheet" href="./css/components.css">
 
+  <script src="./js/themeInit.js"></script>
   <style id="page-loader-critical-css">
     html.is-page-loading { overflow: hidden; }
     #page-loader {
@@ -28,6 +29,10 @@
       background-color: #0B152C;
       color: #FFF6E3;
     }
+    html[data-theme="light"] #page-loader {
+      background-color: #F4EFE4;
+      color: #0B152C;
+    }
     #page-loader.is-loaded { opacity: 0; visibility: hidden; pointer-events: none; }
     #page-loader.is-gone { display: none; }
   </style>
@@ -38,7 +43,7 @@
     </style>
   </noscript>
 </head>
-<body>
+<body data-i18n-title="meta.privacyTitle">
   <div id="page-loader" class="page-loader" role="status" aria-live="polite" aria-label="Loading Ansh Studio">
     <div class="page-loader-card">
       <div class="page-loader-emblem" aria-hidden="true">
@@ -54,7 +59,7 @@
       </div>
       <div class="page-loader-meta">
         <span class="page-loader-brand">ANSH STUDIO</span>
-        <span id="page-loader-status" class="page-loader-status">LOADING STUDIO POLICY...</span>
+        <span id="page-loader-status" class="page-loader-status" data-i18n="loader.loadingPolicy">LOADING POLICY...</span>
       </div>
       <div class="page-loader-progress-wrap">
         <div class="page-loader-track" aria-hidden="true">
@@ -65,7 +70,7 @@
     </div>
   </div>
 
-  <div class="site-shell">
+  <div id="top" class="site-shell">
 
     <!-- Top Navigation -->
     <header class="site-header">
@@ -78,17 +83,20 @@
         </a>
 
         <nav aria-label="Primary" class="nav-desktop">
-          <a href="./index.html#work" class="nav-link">Selected Work</a>
-          <a href="./index.html#gig" class="nav-link">The Gig</a>
-          <a href="./index.html#request" class="nav-link">Project Brief</a>
+          <span class="nav-pill nav-pill-hover" aria-hidden="true"></span>
+          <span class="nav-pill nav-pill-active" aria-hidden="true"></span>
+          <a href="./index.html#work" class="nav-link" data-i18n="nav.work">Our Work</a>
+          <a href="./index.html#gig" class="nav-link" data-i18n="nav.packages">Packages</a>
+          <a href="./index.html#request" class="nav-link" data-i18n="nav.details">Project Details</a>
         </nav>
 
         <div class="header-actions">
-          <a href="./index.html#request" class="btn btn-primary header-cta">Start a Project</a>
+          <a href="./index.html#request" class="btn btn-primary header-cta" data-i18n="nav.startProject">Start a Project</a>
           <button
             id="mobile-menu-btn"
             type="button"
             class="btn-icon mobile-menu-toggle"
+            data-i18n-aria="nav.toggleMenu"
             aria-label="Toggle navigation menu"
             aria-expanded="false"
             aria-controls="mobile-menu"
@@ -96,49 +104,77 @@
             <span class="material-symbols-outlined" aria-hidden="true">menu</span>
           </button>
         </div>
+
+        <div id="theme-cord" class="theme-cord-mount">
+          <button
+            id="theme-cord-btn"
+            type="button"
+            class="theme-cord-btn"
+            role="switch"
+            aria-checked="false"
+            aria-label="Dark mode active. Pull, hold, or click to switch to light mode"
+            title="Pull, hold, or click to toggle dark and light mode"
+          >
+            <span class="theme-cord-grommet" aria-hidden="true"></span>
+            <svg class="theme-cord-svg" width="64" height="140" viewBox="-32 0 64 140" aria-hidden="true">
+              <path class="theme-cord-wire-shadow" d="M 0 1 Q 0 17 0 32" />
+              <path class="theme-cord-wire" d="M 0 1 Q 0 17 0 32" />
+            </svg>
+            <span class="theme-cord-bob" aria-hidden="true">
+              <svg class="theme-cord-hold-svg" viewBox="0 0 34 34">
+                <circle class="theme-cord-hold-track" cx="17" cy="17" r="14" />
+                <circle class="theme-cord-hold-fill" cx="17" cy="17" r="14" />
+              </svg>
+              <span class="theme-cord-spark"></span>
+              <span class="theme-cord-collar"></span>
+              <span class="theme-cord-core"></span>
+              <span class="theme-cord-tooltip">PULL · LIGHT</span>
+            </span>
+          </button>
+        </div>
       </div>
 
       <div id="mobile-menu" class="mobile-drawer hidden">
         <nav aria-label="Mobile" class="mobile-drawer-nav">
-          <a href="./index.html#work" class="mobile-nav-link">Selected Work</a>
-          <a href="./index.html#gig" class="mobile-nav-link">The Gig</a>
-          <a href="./index.html#request" class="mobile-nav-link">Project Brief</a>
-          <a href="./index.html#request" class="btn btn-primary mobile-nav-link">Start a Project</a>
+          <a href="./index.html#work" class="mobile-nav-link" data-i18n="nav.work">Our Work</a>
+          <a href="./index.html#gig" class="mobile-nav-link" data-i18n="nav.packages">Packages</a>
+          <a href="./index.html#request" class="mobile-nav-link" data-i18n="nav.details">Project Details</a>
+          <a href="./index.html#request" class="btn btn-primary mobile-nav-link" data-i18n="nav.startProject">Start a Project</a>
         </nav>
       </div>
     </header>
 
-    <main id="top" class="site-main">
+    <main class="site-main">
 
       <!-- Legal Document Header -->
       <section class="legal-hero">
         <div class="container legal-hero-inner">
           <a href="./index.html" class="legal-back-link t-label-md">
             <span class="material-symbols-outlined" style="font-size: 16px;" aria-hidden="true">arrow_back</span>
-            <span>Back to Ansh Studio</span>
+            <span data-i18n="legal.backHome">Back to Ansh Studio</span>
           </a>
 
           <div class="eyebrow-pill">
             <span class="material-symbols-outlined" style="font-size: 16px;" aria-hidden="true">verified_user</span>
-            <span class="t-label-md">LEGAL &amp; STUDIO POLICIES</span>
+            <span class="t-label-md" data-i18n="legal.eyebrow">LEGAL &amp; STUDIO POLICIES</span>
           </div>
 
-          <h1 class="t-display-md">Privacy Policy</h1>
+          <h1 class="t-display-md" data-i18n="priv.heading">Privacy Policy</h1>
 
-          <p class="t-body-md legal-lead">
-            How <span data-brand-name>Ansh Studio</span> handles project brief details, client files, third-party services, and privacy rights across our 3D animation, automotive CGI, and video editing engagements.
+          <p class="t-body-md legal-lead" data-i18n="priv.lead">
+            A clear explanation of how Ansh Studio handles your contact details, project files, and privacy when you reach out for 3D animation, car visuals, or video editing.
           </p>
 
           <div class="legal-meta-row t-label-md">
-            <span>Last Updated: <strong data-legal-updated>December 6, 2026</strong></span>
+            <span><span data-i18n="legal.lastUpdatedLabel">Last Updated:</span> <strong data-legal-updated>December 6, 2026</strong></span>
             <span aria-hidden="true">&middot;</span>
-            <span>Contact: <a href="mailto:studio@ansh.design" data-contact-email class="legal-inline-link">studio@ansh.design</a></span>
+            <span><span data-i18n="legal.contactLabel">Contact:</span> <a href="mailto:ansh.studio@gmail.com" data-contact-email class="legal-inline-link">ansh.studio@gmail.com</a></span>
           </div>
 
           <nav aria-label="Policy documents" class="legal-tabs">
-            <a href="./privacy-policy.html" class="legal-tab is-active t-label-md" aria-current="page">Privacy Policy</a>
-            <a href="./terms-and-conditions.html" class="legal-tab t-label-md">Terms &amp; Conditions</a>
-            <a href="./refund-policy.html" class="legal-tab t-label-md">Refund Policy</a>
+            <a href="./privacy-policy.html" class="legal-tab is-active t-label-md" aria-current="page" data-i18n="legal.tabPrivacy">Privacy Policy</a>
+            <a href="./terms-and-conditions.html" class="legal-tab t-label-md" data-i18n="legal.tabTerms">Terms &amp; Conditions</a>
+            <a href="./refund-policy.html" class="legal-tab t-label-md" data-i18n="legal.tabRefund">Refund Policy</a>
           </nav>
         </div>
       </section>
@@ -149,105 +185,106 @@
 
           <aside class="legal-sidebar" aria-label="Table of contents">
             <div class="legal-toc-card">
-              <span class="t-label-md section-kicker">ON THIS PAGE</span>
+              <span class="t-label-md section-kicker" data-i18n="legal.onThisPage">ON THIS PAGE</span>
               <nav aria-label="Privacy Policy sections" class="legal-toc-list">
-                <a href="#privacy-overview" class="legal-toc-link t-body-sm">1. Overview &amp; Scope</a>
-                <a href="#privacy-data" class="legal-toc-link t-body-sm">2. Information You Share</a>
-                <a href="#privacy-handoff" class="legal-toc-link t-body-sm">3. Brief Handoff &amp; Third Parties</a>
-                <a href="#privacy-use" class="legal-toc-link t-body-sm">4. How We Use Information</a>
-                <a href="#privacy-assets" class="legal-toc-link t-body-sm">5. Client Files &amp; Confidentiality</a>
-                <a href="#privacy-retention" class="legal-toc-link t-body-sm">6. Retention &amp; Security</a>
-                <a href="#privacy-rights" class="legal-toc-link t-body-sm">7. Your Privacy Rights</a>
-                <a href="#privacy-contact" class="legal-toc-link t-body-sm">8. Updates &amp; Contact</a>
+                <a href="#privacy-overview" class="legal-toc-link t-body-sm" data-i18n="priv.toc1">1. What This Covers</a>
+                <a href="#privacy-data" class="legal-toc-link t-body-sm" data-i18n="priv.toc2">2. Information You Share</a>
+                <a href="#privacy-handoff" class="legal-toc-link t-body-sm" data-i18n="priv.toc3">3. How the Form &amp; Site Work</a>
+                <a href="#privacy-use" class="legal-toc-link t-body-sm" data-i18n="priv.toc4">4. How We Use Your Info</a>
+                <a href="#privacy-assets" class="legal-toc-link t-body-sm" data-i18n="priv.toc5">5. Keeping Your Files Secret</a>
+                <a href="#privacy-retention" class="legal-toc-link t-body-sm" data-i18n="priv.toc6">6. Storage &amp; Security</a>
+                <a href="#privacy-rights" class="legal-toc-link t-body-sm" data-i18n="priv.toc7">7. Your Choices &amp; Rights</a>
+                <a href="#privacy-contact" class="legal-toc-link t-body-sm" data-i18n="priv.toc8">8. Updates &amp; Contact</a>
               </nav>
             </div>
 
             <div class="legal-cta-card">
-              <h2 class="t-title-md">Questions about your data?</h2>
-              <p class="t-body-sm" style="color: var(--on-surface-variant);">
-                Reach out directly if you need an NDA before sharing product CAD files or footage, or want past project inquiries deleted.
+              <h2 class="t-title-md" data-i18n="priv.ctaTitle">Questions about your privacy?</h2>
+              <p class="t-body-sm" style="color: var(--on-surface-variant);" data-i18n="priv.ctaDesc">
+                Email us anytime if you want an NDA signed before sending product models or raw clips, or if you want past messages deleted.
               </p>
-              <a href="mailto:studio@ansh.design" data-contact-email class="btn btn-secondary">studio@ansh.design</a>
+              <a href="mailto:ansh.studio@gmail.com" data-contact-email class="btn btn-secondary">ansh.studio@gmail.com</a>
             </div>
           </aside>
 
           <article class="legal-article-card">
             <section id="privacy-overview" class="legal-section">
-              <h2 class="t-headline-md">1. Overview &amp; Scope</h2>
-              <p class="t-body-md">
-                <span data-brand-name>Ansh Studio</span> respects your privacy and keeps data collection minimal. This Privacy Policy explains what information is processed when you browse our website, inspect our 3D WebGL showcase, or submit a project requirement brief for 3D animation, automotive CGI, or commercial video editing services.
+              <h2 class="t-headline-md" data-i18n="priv.s1h">1. What This Policy Covers</h2>
+              <p class="t-body-md" data-i18n="priv.s1p">
+                Ansh Studio respects your privacy and collects only what is needed. This page explains what happens to your info when you browse our website, try the 3D car preview, or contact us for 3D animation, car visuals, or video editing.
               </p>
             </section>
 
             <section id="privacy-data" class="legal-section">
-              <h2 class="t-headline-md">2. Information You Share</h2>
-              <p class="t-body-md">
-                When you complete the Project Brief form on our website, you voluntarily provide:
+              <h2 class="t-headline-md" data-i18n="priv.s2h">2. Information You Share</h2>
+              <p class="t-body-md" data-i18n="priv.s2p1">
+                When you fill out the project form on our site, you choose to share:
               </p>
               <ul class="legal-list t-body-md">
-                <li><strong>Contact details:</strong> Full name and work email address.</li>
-                <li><strong>Project scope details:</strong> Selected service chips, gig tier, target timeline, and written project requirements.</li>
-                <li><strong>Reference links:</strong> Optional URLs to shared drives, footage folders, or creative references.</li>
-                <li><strong>Policy consent confirmation:</strong> Confirmation that you accept this Privacy Policy, our Terms &amp; Conditions, and our Refund Policy.</li>
+                <li><strong data-i18n="priv.s2l1b">Contact info:</strong> <span data-i18n="priv.s2l1t">Your name and email address.</span></li>
+                <li><strong data-i18n="priv.s2l2b">Project details:</strong> <span data-i18n="priv.s2l2t">Which services and package you picked, your deadline, and your written notes.</span></li>
+                <li><strong data-i18n="priv.s2l3b">Example links:</strong> <span data-i18n="priv.s2l3t">Any Google Drive, YouTube, or example links you add.</span></li>
+                <li><strong data-i18n="priv.s2l4b">Policy agreement:</strong> <span data-i18n="priv.s2l4t">Confirmation that you agree to this Privacy Policy, our Terms &amp; Conditions, and our Refund Policy.</span></li>
               </ul>
-              <p class="t-body-md">
-                Once a project moves into production, we may also receive billing details, invoicing information, and brand or product assets shared directly over email, WhatsApp, or cloud storage.
+              <p class="t-body-md" data-i18n="priv.s2p2">
+                Once a project begins, we may also receive payment/invoice info and product photos, 3D files, or video clips that you send directly via email, WhatsApp, or cloud storage.
               </p>
             </section>
 
             <section id="privacy-handoff" class="legal-section">
-              <h2 class="t-headline-md">3. Browser Brief Handoff &amp; Third-Party Services</h2>
-              <p class="t-body-md">
-                Our website does not store your form submissions in an on-site database or place advertising or behavioral tracking cookies on your device. Instead:
+              <h2 class="t-headline-md" data-i18n="priv.s3h">3. How the Form &amp; Website Work</h2>
+              <p class="t-body-md" data-i18n="priv.s3p1">
+                We do not save your form entries in a website database, and we do not use tracking or ad cookies. Instead:
               </p>
               <ul class="legal-list t-body-md">
-                <li><strong>Direct Inquiry Handoff:</strong> Submitting the brief formats your inquiry locally in your browser so you can send it directly via WhatsApp (Meta) or your default email application, or copy the summary manually.</li>
-                <li><strong>Essential Front-End Assets:</strong> The website loads fonts from Google Fonts and 3D/animation libraries (Three.js and GSAP) from jsDelivr CDN, which receive standard technical request headers (such as IP address and browser user agent) to serve those files.</li>
-                <li><strong>External Links:</strong> If you visit our social profiles or open WhatsApp/email links, those third-party platforms govern data under their own privacy policies.</li>
+                <li><strong data-i18n="priv.s3l1b">Direct message formatting:</strong> <span data-i18n="priv.s3l1t">Submitting the form simply writes your message right inside your browser so you can send it via WhatsApp, your own email app, or copy and paste it.</span></li>
+                <li><strong data-i18n="priv.s3l2b">Theme &amp; language memory only:</strong> <span data-i18n="priv.s3l2t">When you flip the light/dark cord switch or Hinglish toggle, your browser saves functional settings (ansh_theme and ansh_lang in localStorage) on your device just to remember your look and language preferences—with zero tracking or ads.</span></li>
+                <li><strong data-i18n="priv.s3l3b">Website fonts &amp; 3D tools:</strong> <span data-i18n="priv.s3l3t">Our pages load fonts from Google Fonts and 3D tools from jsDelivr CDN so everything renders properly. Those servers see normal technical web info (like your IP address) to send those files.</span></li>
+                <li><strong data-i18n="priv.s3l4b">Outside apps:</strong> <span data-i18n="priv.s3l4t">If you open WhatsApp, YouTube, or social links, their own privacy rules apply once you leave our site.</span></li>
               </ul>
             </section>
 
             <section id="privacy-use" class="legal-section">
-              <h2 class="t-headline-md">4. How We Use Information</h2>
-              <p class="t-body-md">
-                We use the information you provide solely for legitimate studio operations, including:
+              <h2 class="t-headline-md" data-i18n="priv.s4h">4. How We Use Your Information</h2>
+              <p class="t-body-md" data-i18n="priv.s4p1">
+                We only use your information to run our studio and deliver your work:
               </p>
               <ul class="legal-list t-body-md">
-                <li>Reviewing your brief and preparing a tailored production timeline, asset checklist, and custom quote.</li>
-                <li>Communicating during pre-production, wireframe/animatic previews, revisions, and final file delivery.</li>
-                <li>Issuing invoices, verifying milestone payments, and handling refund or support requests.</li>
-                <li>Meeting applicable accounting, tax, or legal obligations.</li>
+                <li data-i18n="priv.s4l1">Reviewing your request and replying with a schedule, file list, and custom price quote.</li>
+                <li data-i18n="priv.s4l2">Sharing early wireframe previews, changes, and final 4K video downloads during work.</li>
+                <li data-i18n="priv.s4l3">Sending invoices, checking payments, and handling support or refund requests.</li>
+                <li data-i18n="priv.s4l4">Meeting normal tax and accounting records required by law.</li>
               </ul>
-              <p class="t-body-md">
-                We never sell, rent, or trade your personal information or project briefs to third-party marketers or data brokers.
+              <p class="t-body-md" data-i18n="priv.s4p2">
+                We never sell, rent, or share your contact details or project notes with marketers or data brokers.
               </p>
             </section>
 
             <section id="privacy-assets" class="legal-section">
-              <h2 class="t-headline-md">5. Client Files &amp; Pre-Launch Confidentiality</h2>
-              <p class="t-body-md">
-                We recognize that 3D CAD models, unreleased product renders, raw camera footage, and campaign briefs are often commercially sensitive. Client-provided source assets and work-in-progress renders are accessed strictly for executing your project and are never published publicly before product launch or where confidentiality/NDA terms apply.
+              <h2 class="t-headline-md" data-i18n="priv.s5h">5. Keeping Unreleased Products &amp; Files Secret</h2>
+              <p class="t-body-md" data-i18n="priv.s5p">
+                We know unreleased product models, raw footage, and launch plans are sensitive. Files you send us are used strictly to finish your project and are never shown publicly before launch—or ever, if we have a non-disclosure agreement (NDA).
               </p>
             </section>
 
             <section id="privacy-retention" class="legal-section">
-              <h2 class="t-headline-md">6. Data Retention &amp; Security</h2>
-              <p class="t-body-md">
-                We retain project correspondence, invoices, and active production files only for as long as needed to deliver your project, manage warranty/technical fixes, and satisfy financial recordkeeping laws. We use reputable encrypted email, messaging, and cloud transfer services and limit access to project files to authorized studio personnel working on your deliverable.
+              <h2 class="t-headline-md" data-i18n="priv.s6h">6. How Long We Keep Data &amp; Security</h2>
+              <p class="t-body-md" data-i18n="priv.s6p">
+                We keep messages, invoices, and active work files only as long as needed to finish your video, fix any technical issues, and follow financial record laws. We use trusted email, messaging, and cloud transfer services and keep file access limited to people directly working on your project.
               </p>
             </section>
 
             <section id="privacy-rights" class="legal-section">
-              <h2 class="t-headline-md">7. Your Privacy Rights</h2>
-              <p class="t-body-md">
-                Depending on your jurisdiction, you have the right to request access to the personal information we hold from your inquiries, ask us to correct inaccurate contact details, withdraw consent for future communications, or request deletion of inquiry emails and working files (subject to legal invoice-retention requirements).
+              <h2 class="t-headline-md" data-i18n="priv.s7h">7. Your Privacy Rights</h2>
+              <p class="t-body-md" data-i18n="priv.s7p">
+                Depending on where you live, you can ask to see what details we hold from your messages, fix wrong contact info, stop future messages, or ask us to delete your inquiry emails and project files (except invoices we must keep for tax records).
               </p>
             </section>
 
             <section id="privacy-contact" class="legal-section">
-              <h2 class="t-headline-md">8. Updates &amp; Contact</h2>
+              <h2 class="t-headline-md" data-i18n="priv.s8h">8. Updates &amp; Contact</h2>
               <p class="t-body-md">
-                We may update this Privacy Policy from time to time to reflect changes in studio workflows or applicable regulations. The "Last Updated" date at the top of this page indicates the current version. For privacy inquiries or deletion requests, email <a href="mailto:studio@ansh.design" data-contact-email class="legal-inline-link">studio@ansh.design</a>.
+                <span data-i18n="priv.s8pPre">We may update this Privacy Policy occasionally if our tools or legal rules change. The "Last Updated" date at the top shows the newest version. For any privacy or deletion request, email</span> <a href="mailto:ansh.studio@gmail.com" data-contact-email class="legal-inline-link">ansh.studio@gmail.com</a>.
               </p>
             </section>
           </article>
@@ -266,8 +303,8 @@
             <span class="t-title-md" id="brand-footer-name">Ansh Studio</span>
           </div>
 
-          <p class="t-body-sm" style="color: var(--on-surface-variant);">
-            3D Animation, Automotive CGI &amp; Commercial Video Editing
+          <p class="t-body-sm" style="color: var(--on-surface-variant);" data-i18n="footer.tagline">
+            3D Animation, Car Visuals &amp; Video Editing
           </p>
 
           <nav aria-label="Social links" id="footer-socials" class="footer-socials"></nav>
@@ -275,12 +312,12 @@
 
         <div class="footer-legal-bar">
           <p class="t-label-sm footer-copyright">
-            &copy; <span id="footer-copyright-year">2026</span> <span data-brand-name>Ansh Studio</span>. All rights reserved.
+            &copy; <span id="footer-copyright-year">2026</span> <span data-brand-name>Ansh Studio</span>. <span data-i18n="footer.rights">All rights reserved.</span>
           </p>
           <nav aria-label="Legal policies" class="footer-legal-links">
-            <a href="./privacy-policy.html" class="footer-legal-link is-active t-label-md" aria-current="page">Privacy Policy</a>
-            <a href="./terms-and-conditions.html" class="footer-legal-link t-label-md">Terms &amp; Conditions</a>
-            <a href="./refund-policy.html" class="footer-legal-link t-label-md">Refund Policy</a>
+            <a href="./privacy-policy.html" class="footer-legal-link is-active t-label-md" aria-current="page" data-i18n="footer.privacy">Privacy Policy</a>
+            <a href="./terms-and-conditions.html" class="footer-legal-link t-label-md" data-i18n="footer.terms">Terms &amp; Conditions</a>
+            <a href="./refund-policy.html" class="footer-legal-link t-label-md" data-i18n="footer.refund">Refund Policy</a>
           </nav>
         </div>
       </div>
