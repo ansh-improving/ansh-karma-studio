@@ -6,6 +6,17 @@ Options -MultiViews
   DirectoryIndex index.html
 </IfModule>
 
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+
+  # Importmap SHA-256 hashes below cover index.html and coming-soon.html without script-src 'unsafe-inline'.
+  # Recompute Base64 SHA-256 of the inner <script type="importmap"> body if dependencies change.
+  Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'wasm-unsafe-eval' 'sha256-fMM3pIhTyvsUJM/GMqm19NmxSUU3Huuuc4LQ2aPOF4I=' 'sha256-xNFlbz9wFNeSNZK3zS8WaC7h4puyRGQZAx9qNZNheAs=' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://cdn.jsdelivr.net; worker-src 'self' blob:; child-src 'self' blob:; object-src 'none'; base-uri 'self'; frame-ancestors 'self'; form-action 'self'"
+</IfModule>
+
 <IfModule mod_rewrite.c>
   RewriteEngine On
 

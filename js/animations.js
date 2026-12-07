@@ -14,42 +14,29 @@ export function initAnimations() {
 
   // Above-the-fold Hero stagger
   gsap.from('.gsap-hero', {
-    y: 20,
+    y: 16,
     opacity: 0,
-    duration: 0.65,
-    stagger: 0.08,
+    duration: 0.45,
+    stagger: 0.06,
     ease: 'power3.out',
     clearProps: 'transform,opacity',
   });
 
   gsap.from('.gsap-viewport', {
-    y: 24,
+    y: 20,
     opacity: 0,
-    duration: 0.75,
-    delay: 0.15,
+    duration: 0.52,
+    delay: 0.08,
     ease: 'power3.out',
     clearProps: 'transform,opacity',
   });
 
-  // Pipeline strip entrance
-  gsap.from('.gsap-pipeline', {
-    opacity: 0,
-    duration: 0.5,
-    ease: 'power2.out',
-    scrollTrigger: {
-      trigger: '.gsap-pipeline',
-      start: 'top 92%',
-      once: true,
-    },
-    clearProps: 'opacity',
-  });
-
   // Selected Work cards stagger
   gsap.from('.gsap-work-card', {
-    y: 28,
+    y: 22,
     opacity: 0,
-    duration: 0.6,
-    stagger: 0.1,
+    duration: 0.45,
+    stagger: 0.07,
     ease: 'power3.out',
     scrollTrigger: {
       trigger: '#work-grid',
@@ -59,12 +46,28 @@ export function initAnimations() {
     clearProps: 'transform,opacity',
   });
 
+  // YouTube Channel Spotlight entrance
+  if (document.querySelector('.gsap-yt-spotlight')) {
+    gsap.from('.gsap-yt-spotlight', {
+      y: 20,
+      opacity: 0,
+      duration: 0.48,
+      ease: 'power3.out',
+      scrollTrigger: {
+        trigger: '.gsap-yt-spotlight',
+        start: 'top 88%',
+        once: true,
+      },
+      clearProps: 'transform,opacity',
+    });
+  }
+
   // Gig Tier cards stagger
   gsap.from('.gsap-gig-card', {
-    y: 26,
+    y: 20,
     opacity: 0,
-    duration: 0.6,
-    stagger: 0.1,
+    duration: 0.45,
+    stagger: 0.07,
     ease: 'power3.out',
     scrollTrigger: {
       trigger: '#gig-cards-grid',
@@ -76,10 +79,10 @@ export function initAnimations() {
 
   // Project Brief columns
   gsap.from('.gsap-brief-col', {
-    y: 24,
+    y: 20,
     opacity: 0,
-    duration: 0.65,
-    stagger: 0.12,
+    duration: 0.48,
+    stagger: 0.08,
     ease: 'power3.out',
     scrollTrigger: {
       trigger: '#request',

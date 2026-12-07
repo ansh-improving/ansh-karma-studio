@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#0B152C">
   <title>Refund Policy — Ansh Studio</title>
-  <meta name="description" content="Refund and cancellation policy for custom 3D animation, automotive CGI, and commercial video editing services at Ansh Studio.">
+  <meta name="description" content="Simple refund and cancellation policy for 3D animation, car visuals, and video editing at Ansh Studio.">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -16,6 +16,7 @@
   <link rel="stylesheet" href="./css/base.css">
   <link rel="stylesheet" href="./css/components.css">
 
+  <script src="./js/themeInit.js"></script>
   <style id="page-loader-critical-css">
     html.is-page-loading { overflow: hidden; }
     #page-loader {
@@ -28,6 +29,10 @@
       background-color: #0B152C;
       color: #FFF6E3;
     }
+    html[data-theme="light"] #page-loader {
+      background-color: #F4EFE4;
+      color: #0B152C;
+    }
     #page-loader.is-loaded { opacity: 0; visibility: hidden; pointer-events: none; }
     #page-loader.is-gone { display: none; }
   </style>
@@ -38,7 +43,7 @@
     </style>
   </noscript>
 </head>
-<body>
+<body data-i18n-title="meta.refundTitle">
   <div id="page-loader" class="page-loader" role="status" aria-live="polite" aria-label="Loading Ansh Studio">
     <div class="page-loader-card">
       <div class="page-loader-emblem" aria-hidden="true">
@@ -54,7 +59,7 @@
       </div>
       <div class="page-loader-meta">
         <span class="page-loader-brand">ANSH STUDIO</span>
-        <span id="page-loader-status" class="page-loader-status">LOADING STUDIO POLICY...</span>
+        <span id="page-loader-status" class="page-loader-status" data-i18n="loader.loadingPolicy">LOADING POLICY...</span>
       </div>
       <div class="page-loader-progress-wrap">
         <div class="page-loader-track" aria-hidden="true">
@@ -65,7 +70,7 @@
     </div>
   </div>
 
-  <div class="site-shell">
+  <div id="top" class="site-shell">
 
     <!-- Top Navigation -->
     <header class="site-header">
@@ -78,17 +83,20 @@
         </a>
 
         <nav aria-label="Primary" class="nav-desktop">
-          <a href="./index.html#work" class="nav-link">Selected Work</a>
-          <a href="./index.html#gig" class="nav-link">The Gig</a>
-          <a href="./index.html#request" class="nav-link">Project Brief</a>
+          <span class="nav-pill nav-pill-hover" aria-hidden="true"></span>
+          <span class="nav-pill nav-pill-active" aria-hidden="true"></span>
+          <a href="./index.html#work" class="nav-link" data-i18n="nav.work">Our Work</a>
+          <a href="./index.html#gig" class="nav-link" data-i18n="nav.packages">Packages</a>
+          <a href="./index.html#request" class="nav-link" data-i18n="nav.details">Project Details</a>
         </nav>
 
         <div class="header-actions">
-          <a href="./index.html#request" class="btn btn-primary header-cta">Start a Project</a>
+          <a href="./index.html#request" class="btn btn-primary header-cta" data-i18n="nav.startProject">Start a Project</a>
           <button
             id="mobile-menu-btn"
             type="button"
             class="btn-icon mobile-menu-toggle"
+            data-i18n-aria="nav.toggleMenu"
             aria-label="Toggle navigation menu"
             aria-expanded="false"
             aria-controls="mobile-menu"
@@ -96,49 +104,77 @@
             <span class="material-symbols-outlined" aria-hidden="true">menu</span>
           </button>
         </div>
+
+        <div id="theme-cord" class="theme-cord-mount">
+          <button
+            id="theme-cord-btn"
+            type="button"
+            class="theme-cord-btn"
+            role="switch"
+            aria-checked="false"
+            aria-label="Dark mode active. Pull, hold, or click to switch to light mode"
+            title="Pull, hold, or click to toggle dark and light mode"
+          >
+            <span class="theme-cord-grommet" aria-hidden="true"></span>
+            <svg class="theme-cord-svg" width="64" height="140" viewBox="-32 0 64 140" aria-hidden="true">
+              <path class="theme-cord-wire-shadow" d="M 0 1 Q 0 17 0 32" />
+              <path class="theme-cord-wire" d="M 0 1 Q 0 17 0 32" />
+            </svg>
+            <span class="theme-cord-bob" aria-hidden="true">
+              <svg class="theme-cord-hold-svg" viewBox="0 0 34 34">
+                <circle class="theme-cord-hold-track" cx="17" cy="17" r="14" />
+                <circle class="theme-cord-hold-fill" cx="17" cy="17" r="14" />
+              </svg>
+              <span class="theme-cord-spark"></span>
+              <span class="theme-cord-collar"></span>
+              <span class="theme-cord-core"></span>
+              <span class="theme-cord-tooltip">PULL · LIGHT</span>
+            </span>
+          </button>
+        </div>
       </div>
 
       <div id="mobile-menu" class="mobile-drawer hidden">
         <nav aria-label="Mobile" class="mobile-drawer-nav">
-          <a href="./index.html#work" class="mobile-nav-link">Selected Work</a>
-          <a href="./index.html#gig" class="mobile-nav-link">The Gig</a>
-          <a href="./index.html#request" class="mobile-nav-link">Project Brief</a>
-          <a href="./index.html#request" class="btn btn-primary mobile-nav-link">Start a Project</a>
+          <a href="./index.html#work" class="mobile-nav-link" data-i18n="nav.work">Our Work</a>
+          <a href="./index.html#gig" class="mobile-nav-link" data-i18n="nav.packages">Packages</a>
+          <a href="./index.html#request" class="mobile-nav-link" data-i18n="nav.details">Project Details</a>
+          <a href="./index.html#request" class="btn btn-primary mobile-nav-link" data-i18n="nav.startProject">Start a Project</a>
         </nav>
       </div>
     </header>
 
-    <main id="top" class="site-main">
+    <main class="site-main">
 
       <!-- Legal Document Header -->
       <section class="legal-hero">
         <div class="container legal-hero-inner">
           <a href="./index.html" class="legal-back-link t-label-md">
             <span class="material-symbols-outlined" style="font-size: 16px;" aria-hidden="true">arrow_back</span>
-            <span>Back to Ansh Studio</span>
+            <span data-i18n="legal.backHome">Back to Ansh Studio</span>
           </a>
 
           <div class="eyebrow-pill">
             <span class="material-symbols-outlined" style="font-size: 16px;" aria-hidden="true">currency_exchange</span>
-            <span class="t-label-md">LEGAL &amp; STUDIO POLICIES</span>
+            <span class="t-label-md" data-i18n="legal.eyebrow">LEGAL &amp; STUDIO POLICIES</span>
           </div>
 
-          <h1 class="t-display-md">Refund Policy</h1>
+          <h1 class="t-display-md" data-i18n="refp.heading">Refund Policy</h1>
 
-          <p class="t-body-md legal-lead">
-            Clear cancellation, milestone proration, technical correction, and refund guidelines for custom 3D CGI and video editing commissions with <span data-brand-name>Ansh Studio</span>.
+          <p class="t-body-md legal-lead" data-i18n="refp.lead">
+            Plain-English rules for cancellations, fair partial refunds, and free technical fixes for 3D and video editing projects with Ansh Studio.
           </p>
 
           <div class="legal-meta-row t-label-md">
-            <span>Last Updated: <strong data-legal-updated>December 6, 2026</strong></span>
+            <span><span data-i18n="legal.lastUpdatedLabel">Last Updated:</span> <strong data-legal-updated>December 6, 2026</strong></span>
             <span aria-hidden="true">&middot;</span>
-            <span>Contact: <a href="mailto:studio@ansh.design" data-contact-email class="legal-inline-link">studio@ansh.design</a></span>
+            <span><span data-i18n="legal.contactLabel">Contact:</span> <a href="mailto:ansh.studio@gmail.com" data-contact-email class="legal-inline-link">ansh.studio@gmail.com</a></span>
           </div>
 
           <nav aria-label="Policy documents" class="legal-tabs">
-            <a href="./privacy-policy.html" class="legal-tab t-label-md">Privacy Policy</a>
-            <a href="./terms-and-conditions.html" class="legal-tab t-label-md">Terms &amp; Conditions</a>
-            <a href="./refund-policy.html" class="legal-tab is-active t-label-md" aria-current="page">Refund Policy</a>
+            <a href="./privacy-policy.html" class="legal-tab t-label-md" data-i18n="legal.tabPrivacy">Privacy Policy</a>
+            <a href="./terms-and-conditions.html" class="legal-tab t-label-md" data-i18n="legal.tabTerms">Terms &amp; Conditions</a>
+            <a href="./refund-policy.html" class="legal-tab is-active t-label-md" aria-current="page" data-i18n="legal.tabRefund">Refund Policy</a>
           </nav>
         </div>
       </section>
@@ -149,86 +185,86 @@
 
           <aside class="legal-sidebar" aria-label="Table of contents">
             <div class="legal-toc-card">
-              <span class="t-label-md section-kicker">ON THIS PAGE</span>
+              <span class="t-label-md section-kicker" data-i18n="legal.onThisPage">ON THIS PAGE</span>
               <nav aria-label="Refund Policy sections" class="legal-toc-list">
-                <a href="#refund-overview" class="legal-toc-link t-body-sm">1. Custom Services Overview</a>
-                <a href="#refund-preproduction" class="legal-toc-link t-body-sm">2. Before Production Starts</a>
-                <a href="#refund-inprogress" class="legal-toc-link t-body-sm">3. Active Production Cancellations</a>
-                <a href="#refund-completed" class="legal-toc-link t-body-sm">4. Delivered Masters &amp; Fixes</a>
-                <a href="#refund-rush" class="legal-toc-link t-body-sm">5. Rush Fees &amp; Unused Revisions</a>
-                <a href="#refund-studio" class="legal-toc-link t-body-sm">6. Studio-Initiated Cancellations</a>
-                <a href="#refund-process" class="legal-toc-link t-body-sm">7. Request Process &amp; Timelines</a>
+                <a href="#refund-overview" class="legal-toc-link t-body-sm" data-i18n="refp.toc1">1. How Custom Refunds Work</a>
+                <a href="#refund-preproduction" class="legal-toc-link t-body-sm" data-i18n="refp.toc2">2. Canceling Before Work Starts</a>
+                <a href="#refund-inprogress" class="legal-toc-link t-body-sm" data-i18n="refp.toc3">3. Canceling Mid-Project</a>
+                <a href="#refund-completed" class="legal-toc-link t-body-sm" data-i18n="refp.toc4">4. Finished Videos &amp; Free Fixes</a>
+                <a href="#refund-rush" class="legal-toc-link t-body-sm" data-i18n="refp.toc5">5. Rush Fees &amp; Unused Changes</a>
+                <a href="#refund-studio" class="legal-toc-link t-body-sm" data-i18n="refp.toc6">6. If Ansh Studio Cancels</a>
+                <a href="#refund-process" class="legal-toc-link t-body-sm" data-i18n="refp.toc7">7. How to Request a Refund</a>
               </nav>
             </div>
 
             <div class="legal-cta-card">
-              <h2 class="t-title-md">Need a refund or cancellation review?</h2>
-              <p class="t-body-sm" style="color: var(--on-surface-variant);">
-                Include your project title, invoice reference, and cancellation details by email so we can respond promptly.
+              <h2 class="t-title-md" data-i18n="refp.ctaTitle">Need to cancel or review a payment?</h2>
+              <p class="t-body-sm" style="color: var(--on-surface-variant);" data-i18n="refp.ctaDesc">
+                Send your project name, invoice number, and reason by email so we can reply quickly.
               </p>
-              <a href="mailto:studio@ansh.design" data-contact-email class="btn btn-secondary">studio@ansh.design</a>
+              <a href="mailto:ansh.studio@gmail.com" data-contact-email class="btn btn-secondary">ansh.studio@gmail.com</a>
             </div>
           </aside>
 
           <article class="legal-article-card">
             <section id="refund-overview" class="legal-section">
-              <h2 class="t-headline-md">1. Custom Creative Services Overview</h2>
-              <p class="t-body-md">
-                Submitting a Project Brief on this website is free and incurs no charge. Once a custom quote is approved and paid, every 3D animation, automotive lookdev, and commercial video editing commission at <span data-brand-name>Ansh Studio</span> reserves dedicated artist hours, workstation render capacity, and scheduling windows. Consequently, refunds are determined by production milestone stage rather than standard retail returns.
+              <h2 class="t-headline-md" data-i18n="refp.s1h">1. How Custom Project Refunds Work</h2>
+              <p class="t-body-md" data-i18n="refp.s1p">
+                Asking for a quote on this website is completely free. Once you approve a quote and pay a deposit to start, Ansh Studio blocks out studio time and computer render power specifically for your 3D or video editing project. Because creative work cannot be "returned" like a store item, refunds depend on how much work has already been done.
               </p>
             </section>
 
             <section id="refund-preproduction" class="legal-section">
-              <h2 class="t-headline-md">2. Cancellation Before Production Starts (Full Refund)</h2>
-              <p class="t-body-md">
-                If you cancel your project in writing before the Studio begins production work (prior to asset ingestion, scene setup, modeling, rigging, or timeline assembly), you are eligible for a <strong>100% refund</strong> of any advance or deposit paid, less any non-recoverable payment gateway or bank transfer fees charged by the payment processor.
+              <h2 class="t-headline-md" data-i18n="refp.s2h">2. Canceling Before Work Starts (Full Refund)</h2>
+              <p class="t-body-md" data-i18n="refp.s2p">
+                If you email us to cancel before we start building your 3D scene or editing your footage, you get a 100% refund of any deposit paid, minus only any card or bank transfer fees that the payment provider keeps.
               </p>
             </section>
 
             <section id="refund-inprogress" class="legal-section">
-              <h2 class="t-headline-md">3. Cancellation During Active Production</h2>
-              <p class="t-body-md">
-                Once production begins, refunds are prorated according to the milestone stage reached at the time your written cancellation notice is received:
+              <h2 class="t-headline-md" data-i18n="refp.s3h">3. Canceling While Work Is in Progress</h2>
+              <p class="t-body-md" data-i18n="refp.s3p">
+                If we have already started work when you email to cancel, your refund is based fairly on the stage your project has reached:
               </p>
               <ul class="legal-list t-body-md">
-                <li><strong>Pre-render / Blocking / Rough-Cut stage:</strong> Fees corresponding to completed studio hours and milestone deliverables (such as scene lookdev, wireframe/animatic previews, or rough editorial assembly) are retained. Any remaining unearned advance balance is refunded.</li>
-                <li><strong>Final Render &amp; Finishing stage:</strong> Once you approve the wireframe, animatic, or rough cut and final 4K Cycles rendering, compositing, or ACES color grading commences, milestone payments covering completed or active final rendering stages are non-refundable.</li>
+                <li><strong data-i18n="refp.s3l1b">Early draft stage:</strong> <span data-i18n="refp.s3l1t">We keep payment only for the hours and draft work already finished (like initial 3D setup, wireframe previews, or early video rough cuts) and refund the rest of your deposit.</span></li>
+                <li><strong data-i18n="refp.s3l2b">Final video rendering stage:</strong> <span data-i18n="refp.s3l2t">Once you approve the early wireframe or rough cut and we begin rendering the final high-resolution 4K video, payments for completed or active final rendering steps cannot be refunded.</span></li>
               </ul>
             </section>
 
             <section id="refund-completed" class="legal-section">
-              <h2 class="t-headline-md">4. Delivered Projects &amp; Technical Corrections</h2>
-              <p class="t-body-md">
-                Once final master files (such as ProRes, MP4, EXR sequences, or agreed project source files) have been delivered in accordance with the signed-off brief and milestone approvals, payments are non-refundable.
+              <h2 class="t-headline-md" data-i18n="refp.s4h">4. Finished Videos &amp; Free Technical Fixes</h2>
+              <p class="t-body-md" data-i18n="refp.s4p1">
+                Once your final 4K videos (or any agreed source files) are delivered matching your approved brief and previews, payments are final and non-refundable.
               </p>
-              <p class="t-body-md">
-                However, if a deliverable contains a verifiable technical defect attributable to the Studio—such as corrupted exports, missing audio channels, or incorrect resolution/aspect ratio compared to the agreed specification—we will re-render and correct the affected files at <strong>no additional cost</strong>.
+              <p class="t-body-md" data-i18n="refp.s4p2">
+                However, if a delivered file has a real technical bug caused by us—such as a broken export, missing audio, or the wrong screen size—we will fix and re-export it at zero extra cost.
               </p>
             </section>
 
             <section id="refund-rush" class="legal-section">
-              <h2 class="t-headline-md">5. Rush Turnaround Fees &amp; Unused Revisions</h2>
+              <h2 class="t-headline-md" data-i18n="refp.s5h">5. Rush Fees &amp; Unused Revision Rounds</h2>
               <ul class="legal-list t-body-md">
-                <li><strong>Rush Turnaround:</strong> Priority scheduling fees are non-refundable once accelerated production begins, unless the Studio fails to meet the agreed rush deadline due to internal Studio causes rather than client asset or feedback delays.</li>
-                <li><strong>Revision Rounds:</strong> Included revision rounds are provided as part of the package scope to refine creative details. Opting not to use all available revision rounds does not create a partial refund credit.</li>
+                <li><strong data-i18n="refp.s5l1b">Rush Delivery fees:</strong> <span data-i18n="refp.s5l1t">Priority fees paid for fast turnaround cannot be refunded once expedited work starts, unless we miss the rush deadline because of a delay on our end (rather than missing client files or late feedback).</span></li>
+                <li><strong data-i18n="refp.s5l2b">Unused changes:</strong> <span data-i18n="refp.s5l2t">Every package includes a set number of change rounds. If you are happy early and do not use every round, that does not create a partial refund.</span></li>
               </ul>
             </section>
 
             <section id="refund-studio" class="legal-section">
-              <h2 class="t-headline-md">6. Studio-Initiated Cancellations</h2>
-              <p class="t-body-md">
-                In the rare event that <span data-brand-name>Ansh Studio</span> must cancel an active commission due to unforeseen technical, medical, or force majeure circumstances on our side, you will receive a <strong>full refund</strong> for all undelivered or uncompleted milestones, along with any usable work-in-progress assets already covered by prior milestone payments if requested.
+              <h2 class="t-headline-md" data-i18n="refp.s6h">6. If Ansh Studio Has to Cancel</h2>
+              <p class="t-body-md" data-i18n="refp.s6p">
+                If Ansh Studio ever has to cancel an active project due to unexpected hardware failure, illness, or an event outside our control, you will receive a full refund for all unfinished work, plus any usable work-in-progress files you already paid for if you want them.
               </p>
             </section>
 
             <section id="refund-process" class="legal-section">
-              <h2 class="t-headline-md">7. How to Request a Refund &amp; Processing Timelines</h2>
+              <h2 class="t-headline-md" data-i18n="refp.s7h">7. How to Ask for a Refund &amp; Timing</h2>
               <p class="t-body-md">
-                To request a cancellation or refund review, send a written notice to <a href="mailto:studio@ansh.design" data-contact-email class="legal-inline-link">studio@ansh.design</a> with the subject line <code>[Refund Request] Project Name</code>, including your name, invoice or brief reference, and reason for the request.
+                <span data-i18n="refp.s7pPre">To request a cancellation or refund, email</span> <a href="mailto:ansh.studio@gmail.com" data-contact-email class="legal-inline-link">ansh.studio@gmail.com</a> <code>[Refund Request] Project Name</code>. <span data-i18n="refp.s7pPost">Include your name, invoice or project details, and why you want to cancel.</span>
               </p>
               <ul class="legal-list t-body-md">
-                <li><strong>Review window:</strong> Refund requests are reviewed and confirmed in writing within <strong>3 business days</strong>.</li>
-                <li><strong>Payout window:</strong> Approved refunds are issued within <strong>5–10 business days</strong> to the original payment method (bank/card settlement times may vary by provider).</li>
+                <li><strong data-i18n="refp.s7l1b">Reply time:</strong> <span data-i18n="refp.s7l1t">We review and confirm every request by email within 3 business days.</span></li>
+                <li><strong data-i18n="refp.s7l2b">Payout time:</strong> <span data-i18n="refp.s7l2t">Approved refunds are sent back within 5–10 business days to your original payment method (bank processing times may vary).</span></li>
               </ul>
             </section>
           </article>
@@ -247,8 +283,8 @@
             <span class="t-title-md" id="brand-footer-name">Ansh Studio</span>
           </div>
 
-          <p class="t-body-sm" style="color: var(--on-surface-variant);">
-            3D Animation, Automotive CGI &amp; Commercial Video Editing
+          <p class="t-body-sm" style="color: var(--on-surface-variant);" data-i18n="footer.tagline">
+            3D Animation, Car Visuals &amp; Video Editing
           </p>
 
           <nav aria-label="Social links" id="footer-socials" class="footer-socials"></nav>
@@ -256,12 +292,12 @@
 
         <div class="footer-legal-bar">
           <p class="t-label-sm footer-copyright">
-            &copy; <span id="footer-copyright-year">2026</span> <span data-brand-name>Ansh Studio</span>. All rights reserved.
+            &copy; <span id="footer-copyright-year">2026</span> <span data-brand-name>Ansh Studio</span>. <span data-i18n="footer.rights">All rights reserved.</span>
           </p>
           <nav aria-label="Legal policies" class="footer-legal-links">
-            <a href="./privacy-policy.html" class="footer-legal-link t-label-md">Privacy Policy</a>
-            <a href="./terms-and-conditions.html" class="footer-legal-link t-label-md">Terms &amp; Conditions</a>
-            <a href="./refund-policy.html" class="footer-legal-link is-active t-label-md" aria-current="page">Refund Policy</a>
+            <a href="./privacy-policy.html" class="footer-legal-link t-label-md" data-i18n="footer.privacy">Privacy Policy</a>
+            <a href="./terms-and-conditions.html" class="footer-legal-link t-label-md" data-i18n="footer.terms">Terms &amp; Conditions</a>
+            <a href="./refund-policy.html" class="footer-legal-link is-active t-label-md" aria-current="page" data-i18n="footer.refund">Refund Policy</a>
           </nav>
         </div>
       </div>

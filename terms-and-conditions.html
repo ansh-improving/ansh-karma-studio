@@ -1,23 +1,32 @@
 <!DOCTYPE html>
 <html lang="en" class="is-page-loading">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#0B152C">
   <title>Terms &amp; Conditions — Ansh Studio</title>
-  <meta name="description" content="Terms and Conditions governing 3D animation, automotive CGI, and commercial video editing services provided by Ansh Studio.">
+  <meta name="description"
+    content="Plain-English Terms & Conditions for 3D animation, car visuals, and video editing projects at Ansh Studio.">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Space+Mono:wght@400;500&family=Ubuntu:wght@400;500;700&display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@400..600,0..1&display=block" rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Space+Mono:wght@400;500&family=Ubuntu:wght@400;500;700&display=swap"
+    rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@400..600,0..1&display=block"
+    rel="stylesheet">
 
   <link rel="stylesheet" href="./css/tokens.css">
   <link rel="stylesheet" href="./css/base.css">
   <link rel="stylesheet" href="./css/components.css">
 
+  <script src="./js/themeInit.js"></script>
   <style id="page-loader-critical-css">
-    html.is-page-loading { overflow: hidden; }
+    html.is-page-loading {
+      overflow: hidden;
+    }
+
     #page-loader {
       position: fixed;
       inset: 0;
@@ -28,17 +37,36 @@
       background-color: #0B152C;
       color: #FFF6E3;
     }
-    #page-loader.is-loaded { opacity: 0; visibility: hidden; pointer-events: none; }
-    #page-loader.is-gone { display: none; }
+
+    html[data-theme="light"] #page-loader {
+      background-color: #F4EFE4;
+      color: #0B152C;
+    }
+
+    #page-loader.is-loaded {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    #page-loader.is-gone {
+      display: none;
+    }
   </style>
   <noscript>
     <style>
-      html.is-page-loading { overflow: auto !important; }
-      #page-loader { display: none !important; }
+      html.is-page-loading {
+        overflow: auto !important;
+      }
+
+      #page-loader {
+        display: none !important;
+      }
     </style>
   </noscript>
 </head>
-<body>
+
+<body data-i18n-title="meta.termsTitle">
   <div id="page-loader" class="page-loader" role="status" aria-live="polite" aria-label="Loading Ansh Studio">
     <div class="page-loader-card">
       <div class="page-loader-emblem" aria-hidden="true">
@@ -54,7 +82,8 @@
       </div>
       <div class="page-loader-meta">
         <span class="page-loader-brand">ANSH STUDIO</span>
-        <span id="page-loader-status" class="page-loader-status">LOADING STUDIO POLICY...</span>
+        <span id="page-loader-status" class="page-loader-status" data-i18n="loader.loadingPolicy">LOADING
+          POLICY...</span>
       </div>
       <div class="page-loader-progress-wrap">
         <div class="page-loader-track" aria-hidden="true">
@@ -65,7 +94,7 @@
     </div>
   </div>
 
-  <div class="site-shell">
+  <div id="top" class="site-shell">
 
     <!-- Top Navigation -->
     <header class="site-header">
@@ -78,67 +107,91 @@
         </a>
 
         <nav aria-label="Primary" class="nav-desktop">
-          <a href="./index.html#work" class="nav-link">Selected Work</a>
-          <a href="./index.html#gig" class="nav-link">The Gig</a>
-          <a href="./index.html#request" class="nav-link">Project Brief</a>
+          <span class="nav-pill nav-pill-hover" aria-hidden="true"></span>
+          <span class="nav-pill nav-pill-active" aria-hidden="true"></span>
+          <a href="./index.html#work" class="nav-link" data-i18n="nav.work">Our Work</a>
+          <a href="./index.html#gig" class="nav-link" data-i18n="nav.packages">Packages</a>
+          <a href="./index.html#request" class="nav-link" data-i18n="nav.details">Project Details</a>
         </nav>
 
         <div class="header-actions">
-          <a href="./index.html#request" class="btn btn-primary header-cta">Start a Project</a>
-          <button
-            id="mobile-menu-btn"
-            type="button"
-            class="btn-icon mobile-menu-toggle"
-            aria-label="Toggle navigation menu"
-            aria-expanded="false"
-            aria-controls="mobile-menu"
-          >
+          <a href="./index.html#request" class="btn btn-primary header-cta" data-i18n="nav.startProject">Start a
+            Project</a>
+          <button id="mobile-menu-btn" type="button" class="btn-icon mobile-menu-toggle" data-i18n-aria="nav.toggleMenu"
+            aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-menu">
             <span class="material-symbols-outlined" aria-hidden="true">menu</span>
+          </button>
+        </div>
+
+        <div id="theme-cord" class="theme-cord-mount">
+          <button id="theme-cord-btn" type="button" class="theme-cord-btn" role="switch" aria-checked="false"
+            aria-label="Dark mode active. Pull, hold, or click to switch to light mode"
+            title="Pull, hold, or click to toggle dark and light mode">
+            <span class="theme-cord-grommet" aria-hidden="true"></span>
+            <svg class="theme-cord-svg" width="64" height="140" viewBox="-32 0 64 140" aria-hidden="true">
+              <path class="theme-cord-wire-shadow" d="M 0 1 Q 0 17 0 32" />
+              <path class="theme-cord-wire" d="M 0 1 Q 0 17 0 32" />
+            </svg>
+            <span class="theme-cord-bob" aria-hidden="true">
+              <svg class="theme-cord-hold-svg" viewBox="0 0 34 34">
+                <circle class="theme-cord-hold-track" cx="17" cy="17" r="14" />
+                <circle class="theme-cord-hold-fill" cx="17" cy="17" r="14" />
+              </svg>
+              <span class="theme-cord-spark"></span>
+              <span class="theme-cord-collar"></span>
+              <span class="theme-cord-core"></span>
+              <span class="theme-cord-tooltip">PULL · LIGHT</span>
+            </span>
           </button>
         </div>
       </div>
 
       <div id="mobile-menu" class="mobile-drawer hidden">
         <nav aria-label="Mobile" class="mobile-drawer-nav">
-          <a href="./index.html#work" class="mobile-nav-link">Selected Work</a>
-          <a href="./index.html#gig" class="mobile-nav-link">The Gig</a>
-          <a href="./index.html#request" class="mobile-nav-link">Project Brief</a>
-          <a href="./index.html#request" class="btn btn-primary mobile-nav-link">Start a Project</a>
+          <a href="./index.html#work" class="mobile-nav-link" data-i18n="nav.work">Our Work</a>
+          <a href="./index.html#gig" class="mobile-nav-link" data-i18n="nav.packages">Packages</a>
+          <a href="./index.html#request" class="mobile-nav-link" data-i18n="nav.details">Project Details</a>
+          <a href="./index.html#request" class="btn btn-primary mobile-nav-link" data-i18n="nav.startProject">Start a
+            Project</a>
         </nav>
       </div>
     </header>
 
-    <main id="top" class="site-main">
+    <main class="site-main">
 
       <!-- Legal Document Header -->
       <section class="legal-hero">
         <div class="container legal-hero-inner">
           <a href="./index.html" class="legal-back-link t-label-md">
             <span class="material-symbols-outlined" style="font-size: 16px;" aria-hidden="true">arrow_back</span>
-            <span>Back to Ansh Studio</span>
+            <span data-i18n="legal.backHome">Back to Ansh Studio</span>
           </a>
 
           <div class="eyebrow-pill">
             <span class="material-symbols-outlined" style="font-size: 16px;" aria-hidden="true">gavel</span>
-            <span class="t-label-md">LEGAL &amp; STUDIO POLICIES</span>
+            <span class="t-label-md" data-i18n="legal.eyebrow">LEGAL &amp; STUDIO POLICIES</span>
           </div>
 
-          <h1 class="t-display-md">Terms &amp; Conditions</h1>
+          <h1 class="t-display-md" data-i18n="terms.heading">Terms &amp; Conditions</h1>
 
-          <p class="t-body-md legal-lead">
-            The production terms governing project briefs, custom quotes, milestone approvals, intellectual property rights, and cancellations with <span data-brand-name>Ansh Studio</span>.
+          <p class="t-body-md legal-lead" data-i18n="terms.lead">
+            Plain-English terms for project quotes, deposits, preview approvals, ownership of final videos, and
+            cancellations with Ansh Studio.
           </p>
 
           <div class="legal-meta-row t-label-md">
-            <span>Last Updated: <strong data-legal-updated>December 6, 2026</strong></span>
+            <span><span data-i18n="legal.lastUpdatedLabel">Last Updated:</span> <strong data-legal-updated>December 6,
+                2026</strong></span>
             <span aria-hidden="true">&middot;</span>
-            <span>Contact: <a href="mailto:studio@ansh.design" data-contact-email class="legal-inline-link">studio@ansh.design</a></span>
+            <span><span data-i18n="legal.contactLabel">Contact:</span> <a href="mailto:ansh.studio@gmail.com"
+                data-contact-email class="legal-inline-link">ansh.studio@gmail.com</a></span>
           </div>
 
           <nav aria-label="Policy documents" class="legal-tabs">
-            <a href="./privacy-policy.html" class="legal-tab t-label-md">Privacy Policy</a>
-            <a href="./terms-and-conditions.html" class="legal-tab is-active t-label-md" aria-current="page">Terms &amp; Conditions</a>
-            <a href="./refund-policy.html" class="legal-tab t-label-md">Refund Policy</a>
+            <a href="./privacy-policy.html" class="legal-tab t-label-md" data-i18n="legal.tabPrivacy">Privacy Policy</a>
+            <a href="./terms-and-conditions.html" class="legal-tab is-active t-label-md" aria-current="page"
+              data-i18n="legal.tabTerms">Terms &amp; Conditions</a>
+            <a href="./refund-policy.html" class="legal-tab t-label-md" data-i18n="legal.tabRefund">Refund Policy</a>
           </nav>
         </div>
       </section>
@@ -149,102 +202,146 @@
 
           <aside class="legal-sidebar" aria-label="Table of contents">
             <div class="legal-toc-card">
-              <span class="t-label-md section-kicker">ON THIS PAGE</span>
+              <span class="t-label-md section-kicker" data-i18n="legal.onThisPage">ON THIS PAGE</span>
               <nav aria-label="Terms and Conditions sections" class="legal-toc-list">
-                <a href="#terms-acceptance" class="legal-toc-link t-body-sm">1. Acceptance of Terms</a>
-                <a href="#terms-quotes" class="legal-toc-link t-body-sm">2. Scope &amp; Custom Quotes</a>
-                <a href="#terms-payment" class="legal-toc-link t-body-sm">3. Booking &amp; Milestones</a>
-                <a href="#terms-client-assets" class="legal-toc-link t-body-sm">4. Client Assets &amp; Warranties</a>
-                <a href="#terms-revisions" class="legal-toc-link t-body-sm">5. Previews &amp; Revisions</a>
-                <a href="#terms-ip" class="legal-toc-link t-body-sm">6. Intellectual Property</a>
-                <a href="#terms-timelines" class="legal-toc-link t-body-sm">7. Turnaround &amp; Delays</a>
-                <a href="#terms-refunds" class="legal-toc-link t-body-sm">8. Refunds &amp; Cancellations</a>
-                <a href="#terms-liability" class="legal-toc-link t-body-sm">9. Liability &amp; Contact</a>
+                <a href="#terms-acceptance" class="legal-toc-link t-body-sm" data-i18n="terms.toc1">1. Agreeing to These
+                  Terms</a>
+                <a href="#terms-quotes" class="legal-toc-link t-body-sm" data-i18n="terms.toc2">2. Packages &amp; Custom
+                  Quotes</a>
+                <a href="#terms-payment" class="legal-toc-link t-body-sm" data-i18n="terms.toc3">3. Booking &amp;
+                  Payments</a>
+                <a href="#terms-client-assets" class="legal-toc-link t-body-sm" data-i18n="terms.toc4">4. Your Files
+                  &amp; Permissions</a>
+                <a href="#terms-revisions" class="legal-toc-link t-body-sm" data-i18n="terms.toc5">5. Previews &amp;
+                  Changes</a>
+                <a href="#terms-ip" class="legal-toc-link t-body-sm" data-i18n="terms.toc6">6. Video Ownership &amp;
+                  Showcase</a>
+                <a href="#terms-timelines" class="legal-toc-link t-body-sm" data-i18n="terms.toc7">7. Delivery Times
+                  &amp; Delays</a>
+                <a href="#terms-refunds" class="legal-toc-link t-body-sm" data-i18n="terms.toc8">8. Refunds &amp;
+                  Cancellations</a>
+                <a href="#terms-liability" class="legal-toc-link t-body-sm" data-i18n="terms.toc9">9. Liability Limits
+                  &amp; Contact</a>
               </nav>
             </div>
 
             <div class="legal-cta-card">
-              <h2 class="t-title-md">Ready to scope a project?</h2>
-              <p class="t-body-sm" style="color: var(--on-surface-variant);">
-                Review the gig packages or send your project requirements to receive a tailored schedule and written quote.
+              <h2 class="t-title-md" data-i18n="terms.ctaTitle">Ready to start a project?</h2>
+              <p class="t-body-sm" style="color: var(--on-surface-variant);" data-i18n="terms.ctaDesc">
+                Pick a package or share what you need to receive a clear schedule and written price quote.
               </p>
-              <a href="./index.html#request" class="btn btn-primary">Submit Project Brief</a>
+              <a href="./index.html#request" class="btn btn-primary" data-i18n="terms.ctaBtn">Send Project Details</a>
             </div>
           </aside>
 
           <article class="legal-article-card">
             <section id="terms-acceptance" class="legal-section">
-              <h2 class="t-headline-md">1. Acceptance of Terms</h2>
-              <p class="t-body-md">
-                By browsing this website, submitting a Project Brief, or commissioning 3D animation, automotive CGI, or video editing services from <span data-brand-name>Ansh Studio</span> ("Studio", "we", "us"), you ("Client", "you") agree to these Terms &amp; Conditions, together with our <a href="./privacy-policy.html" class="legal-inline-link">Privacy Policy</a> and <a href="./refund-policy.html" class="legal-inline-link">Refund Policy</a>. If you are commissioning work on behalf of an organization, you confirm that you have authority to bind that organization.
+              <h2 class="t-headline-md" data-i18n="terms.s1h">1. Agreeing to These Terms</h2>
+              <p class="t-body-md" data-i18n="terms.s1p">
+                By browsing this site, sending a project request, or booking 3D animation, car visuals, or video editing
+                from Ansh Studio ("we", "us"), you ("Client", "you") agree to these Terms &amp; Conditions along with
+                our Privacy Policy and Refund Policy. If you are booking on behalf of a company, you confirm you have
+                permission to agree for them.
               </p>
             </section>
 
             <section id="terms-quotes" class="legal-section">
-              <h2 class="t-headline-md">2. Scope of Services &amp; Custom Quotes</h2>
-              <p class="t-body-md">
-                The gig tiers displayed on the website (such as Starter, Production, and Studio tiers across 3D + Video, 3D Only, and Video Edit tracks) represent starting production scopes and estimated turnarounds. Submitting a Project Brief does not create a binding production order. Following brief review, the Studio provides a written custom quote specifying final pricing, deliverable formats (such as ProRes, MP4, EXR, or source files), aspect ratios, revision allowance, and milestone dates.
+              <h2 class="t-headline-md" data-i18n="terms.s2h">2. Packages &amp; Custom Quotes</h2>
+              <p class="t-body-md" data-i18n="terms.s2p">
+                The packages shown on the website give example timelines and starting features across 3D + Video, 3D
+                Only, and Video Edit Only. Sending a form is only a free inquiry, not a paid order. After checking your
+                details, we send you a written custom quote showing exact pricing, video formats (such as 4K MP4 or
+                source files), screen sizes, included change rounds, and delivery dates.
               </p>
             </section>
 
             <section id="terms-payment" class="legal-section">
-              <h2 class="t-headline-md">3. Project Kickoff, Deposits &amp; Milestone Payments</h2>
+              <h2 class="t-headline-md" data-i18n="terms.s3h">3. Booking, Deposits &amp; Payment Steps</h2>
               <ul class="legal-list t-body-md">
-                <li><strong>Booking confirmation:</strong> Studio production slots are reserved only after written quote approval and receipt of the agreed advance or kickoff deposit.</li>
-                <li><strong>Milestone billing:</strong> Multi-stage projects may be billed across kickoff, preview approval (wireframe/animatic or rough cut), and final master delivery milestones.</li>
-                <li><strong>Final release:</strong> High-resolution final renders, unwatermarked master edits, and any agreed source project files (<code>.blend</code> or DaVinci Resolve timelines) are released upon settlement of the final invoice.</li>
+                <li><strong data-i18n="terms.s3l1b">Holding your spot:</strong> <span data-i18n="terms.s3l1t">A project
+                    slot is booked once you approve our written quote and pay the agreed starting deposit.</span></li>
+                <li><strong data-i18n="terms.s3l2b">Step-by-step payments:</strong> <span data-i18n="terms.s3l2t">Larger
+                    projects may split payment across start, draft preview approval, and final delivery steps.</span>
+                </li>
+                <li><strong data-i18n="terms.s3l3b">Final file release:</strong> <span
+                    data-i18n="terms.s3l3t">High-resolution unwatermarked final videos and any agreed working files are
+                    sent once the final invoice is paid.</span></li>
               </ul>
             </section>
 
             <section id="terms-client-assets" class="legal-section">
-              <h2 class="t-headline-md">4. Client Materials &amp; Licensing Warranties</h2>
-              <p class="t-body-md">
-                You are responsible for supplying clean, usable source materials (such as CAD/3D models, brand guidelines, footage, voiceovers, music stems, and fonts) required for production. You warrant that you own or hold valid commercial licenses for all assets supplied to the Studio and that your project does not infringe third-party intellectual property, privacy, or publicity rights.
+              <h2 class="t-headline-md" data-i18n="terms.s4h">4. Your Materials &amp; Permission to Use Them</h2>
+              <p class="t-body-md" data-i18n="terms.s4p">
+                You are responsible for sending clean source materials needed for your project (like 3D models, logos,
+                camera clips, voiceovers, music, or fonts). You confirm that you own these materials or have legal
+                permission to use them, and that they do not violate anyone else's copyright or privacy.
               </p>
             </section>
 
             <section id="terms-revisions" class="legal-section">
-              <h2 class="t-headline-md">5. Preview Passes, Approvals &amp; Revisions</h2>
-              <p class="t-body-md">
-                To keep production predictable, projects progress through milestone gates:
+              <h2 class="t-headline-md" data-i18n="terms.s5h">5. Draft Previews, Approvals &amp; Changes</h2>
+              <p class="t-body-md" data-i18n="terms.s5p">
+                We work in clear steps so there are no surprises:
               </p>
               <ul class="legal-list t-body-md">
-                <li><strong>Pre-render sign-off:</strong> For 3D projects, camera choreography, blocking, and timing are reviewed via wireframe or low-sample animatic previews before final high-sample Cycles rendering begins.</li>
-                <li><strong>Included revisions:</strong> Each tier includes a stated number of revision rounds (typically 2 to 3 rounds) covering reasonable refinements within the approved creative brief.</li>
-                <li><strong>Out-of-scope changes:</strong> Requests that alter core direction after milestone sign-off—such as re-animating approved camera paths, adding new scenes, changing scripts/voiceovers, or requesting full re-renders—are quoted as an add-on scope with an adjusted deadline.</li>
+                <li><strong data-i18n="terms.s5l1b">Early draft sign-off:</strong> <span data-i18n="terms.s5l1t">For 3D
+                    projects, camera movement and timing are checked using a simple wireframe or rough preview before
+                    final HD rendering starts.</span></li>
+                <li><strong data-i18n="terms.s5l2b">Included changes:</strong> <span data-i18n="terms.s5l2t">Each
+                    package includes a set number of change rounds (usually 2 to 4 rounds) for reasonable tweaks that
+                    fit your original request.</span></li>
+                <li><strong data-i18n="terms.s5l3b">Extra requests:</strong> <span data-i18n="terms.s5l3t">Major changes
+                    requested after approving a stage—such as re-making camera paths, adding brand new scenes, swapping
+                    voiceovers, or re-rendering finished shots—are quoted separately with an updated timeline.</span>
+                </li>
               </ul>
             </section>
 
             <section id="terms-ip" class="legal-section">
-              <h2 class="t-headline-md">6. Intellectual Property &amp; Portfolio Rights</h2>
+              <h2 class="t-headline-md" data-i18n="terms.s6h">6. Video Ownership &amp; Portfolio Rights</h2>
               <ul class="legal-list t-body-md">
-                <li><strong>Client deliverables:</strong> Upon receipt of full payment, the Client receives the agreed commercial usage rights to the final rendered animations and video masters specified in the project quote.</li>
-                <li><strong>Source files &amp; Studio tools:</strong> Native project files (such as <code>.blend</code> scenes, shaders, HDRI setups, or Resolve projects) are transferred only when explicitly included in the chosen tier or add-on agreement. The Studio retains ownership of reusable studio rigs, node setups, scripts, and pre-existing tools.</li>
-                <li><strong>Portfolio showcase:</strong> Unless an NDA, launch embargo, or confidentiality agreement states otherwise, the Studio may display completed work and wireframe breakdowns in its portfolio, showreel, and social channels after public release.</li>
+                <li><strong data-i18n="terms.s6l1b">Your finished videos:</strong> <span data-i18n="terms.s6l1t">Once
+                    paid in full, you receive the agreed rights to publish and use the final rendered 3D animations and
+                    edited videos in your quote.</span></li>
+                <li><strong data-i18n="terms.s6l2b">Working files &amp; studio tools:</strong> <span
+                    data-i18n="terms.s6l2t">Original working project files (like 3D scenes, textures, or edit timelines)
+                    are included only if listed in your chosen package or quote. We keep ownership of our reusable
+                    studio tools, rigs, and scripts.</span></li>
+                <li><strong data-i18n="terms.s6l3b">Showing completed work:</strong> <span
+                    data-i18n="terms.s6l3t">Unless we sign an NDA or embargo agreement, we may show finished clips and
+                    wireframe breakdowns in our portfolio and social pages after public launch.</span></li>
               </ul>
             </section>
 
             <section id="terms-timelines" class="legal-section">
-              <h2 class="t-headline-md">7. Turnaround Estimates, Rush Orders &amp; Delays</h2>
-              <p class="t-body-md">
-                Estimated turnarounds (including Rush Turnaround slots) begin only once the deposit clears and all required client assets are delivered. Client delays in supplying assets or consolidated feedback extend the delivery schedule proportionally. If a project becomes inactive due to missing client responses for more than 21 calendar days, the Studio may pause production and reschedule remaining milestones based on studio availability.
+              <h2 class="t-headline-md" data-i18n="terms.s7h">7. Delivery Estimates, Rush Work &amp; Delays</h2>
+              <p class="t-body-md" data-i18n="terms.s7p">
+                Delivery countdowns (including Rush Delivery) start once your deposit clears and all needed files
+                arrive. Late client files or feedback push back the final date accordingly. If a project sits silent
+                without replies for over 21 days, we may pause work and fit remaining steps into our next open calendar
+                slot.
               </p>
             </section>
 
             <section id="terms-refunds" class="legal-section">
-              <h2 class="t-headline-md">8. Refunds &amp; Cancellations</h2>
-              <p class="t-body-md">
-                All project cancellations, milestone prorations, and refund eligibility rules are governed strictly by our <a href="./refund-policy.html" class="legal-inline-link">Refund Policy</a>, which forms an integral part of these Terms &amp; Conditions.
+              <h2 class="t-headline-md" data-i18n="terms.s8h">8. Refunds &amp; Cancellations</h2>
+              <p class="t-body-md" data-i18n="terms.s8p">
+                All cancellations, partial milestone refunds, and refund timelines follow our Refund Policy, which is
+                part of these Terms &amp; Conditions.
               </p>
             </section>
 
             <section id="terms-liability" class="legal-section">
-              <h2 class="t-headline-md">9. Limitation of Liability &amp; Contact</h2>
-              <p class="t-body-md">
-                To the maximum extent permitted by applicable law, <span data-brand-name>Ansh Studio</span> is not liable for indirect, incidental, lost-profit, or consequential damages arising from website use or production delays beyond its reasonable control. Total aggregate liability for any claim related to a project is limited to the fees actually paid by the Client to the Studio for that specific project.
+              <h2 class="t-headline-md" data-i18n="terms.s9h">9. Liability Limits &amp; Contact</h2>
+              <p class="t-body-md" data-i18n="terms.s9p1">
+                As far as the law allows, Ansh Studio is not responsible for indirect losses, missed profits, or delays
+                caused by events outside our reasonable control. Total liability for any project claim is limited
+                strictly to the amount you paid us for that project.
               </p>
               <p class="t-body-md">
-                Questions regarding these Terms &amp; Conditions may be sent to <a href="mailto:studio@ansh.design" data-contact-email class="legal-inline-link">studio@ansh.design</a>.
+                <span data-i18n="terms.s9p2Pre">Questions about these terms? Email</span> <a
+                  href="mailto:ansh.studio@gmail.com" data-contact-email
+                  class="legal-inline-link">ansh.studio@gmail.com</a>.
               </p>
             </section>
           </article>
@@ -259,12 +356,13 @@
       <div class="container footer-stack">
         <div class="footer-inner">
           <div class="brand-link">
-            <span class="material-symbols-outlined" style="color: var(--primary); font-size: 20px;" aria-hidden="true">deployed_code</span>
+            <span class="material-symbols-outlined" style="color: var(--primary); font-size: 20px;"
+              aria-hidden="true">deployed_code</span>
             <span class="t-title-md" id="brand-footer-name">Ansh Studio</span>
           </div>
 
-          <p class="t-body-sm" style="color: var(--on-surface-variant);">
-            3D Animation, Automotive CGI &amp; Commercial Video Editing
+          <p class="t-body-sm" style="color: var(--on-surface-variant);" data-i18n="footer.tagline">
+            3D Animation, Car Visuals &amp; Video Editing
           </p>
 
           <nav aria-label="Social links" id="footer-socials" class="footer-socials"></nav>
@@ -272,12 +370,16 @@
 
         <div class="footer-legal-bar">
           <p class="t-label-sm footer-copyright">
-            &copy; <span id="footer-copyright-year">2026</span> <span data-brand-name>Ansh Studio</span>. All rights reserved.
+            &copy; <span id="footer-copyright-year">2026</span> <span data-brand-name>Ansh Studio</span>. <span
+              data-i18n="footer.rights">All rights reserved.</span>
           </p>
           <nav aria-label="Legal policies" class="footer-legal-links">
-            <a href="./privacy-policy.html" class="footer-legal-link t-label-md">Privacy Policy</a>
-            <a href="./terms-and-conditions.html" class="footer-legal-link is-active t-label-md" aria-current="page">Terms &amp; Conditions</a>
-            <a href="./refund-policy.html" class="footer-legal-link t-label-md">Refund Policy</a>
+            <a href="./privacy-policy.html" class="footer-legal-link t-label-md" data-i18n="footer.privacy">Privacy
+              Policy</a>
+            <a href="./terms-and-conditions.html" class="footer-legal-link is-active t-label-md" aria-current="page"
+              data-i18n="footer.terms">Terms &amp; Conditions</a>
+            <a href="./refund-policy.html" class="footer-legal-link t-label-md" data-i18n="footer.refund">Refund
+              Policy</a>
           </nav>
         </div>
       </div>
@@ -287,4 +389,5 @@
 
   <script type="module" src="./js/legal.js"></script>
 </body>
+
 </html>

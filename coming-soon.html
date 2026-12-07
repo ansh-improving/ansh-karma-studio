@@ -5,9 +5,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#0B152C">
-  <title>Coming Soon — Pre-Order via WhatsApp | Ansh Studio</title>
+  <title>Launching Soon — Book Early on WhatsApp | Ansh Studio</title>
   <meta name="description"
-    content="Ansh Studio is launching soon. Share your pre-order details and continue directly on WhatsApp.">
+    content="Ansh Studio is launching soon. Book your early spot in seconds and continue directly on WhatsApp.">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -22,8 +22,12 @@
   <link rel="stylesheet" href="./css/components.css">
   <link rel="stylesheet" href="./css/coming-soon.css">
 
+  <script src="./js/themeInit.js"></script>
   <style id="page-loader-critical-css">
-    html.is-page-loading { overflow: hidden; }
+    html.is-page-loading {
+      overflow: hidden;
+    }
+
     #page-loader {
       position: fixed;
       inset: 0;
@@ -34,13 +38,31 @@
       background-color: #0B152C;
       color: #FFF6E3;
     }
-    #page-loader.is-loaded { opacity: 0; visibility: hidden; pointer-events: none; }
-    #page-loader.is-gone { display: none; }
+
+    html[data-theme="light"] #page-loader {
+      background-color: #F4EFE4;
+      color: #0B152C;
+    }
+
+    #page-loader.is-loaded {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    #page-loader.is-gone {
+      display: none;
+    }
   </style>
   <noscript>
     <style>
-      html.is-page-loading { overflow: auto !important; }
-      #page-loader { display: none !important; }
+      html.is-page-loading {
+        overflow: auto !important;
+      }
+
+      #page-loader {
+        display: none !important;
+      }
     </style>
   </noscript>
 
@@ -48,12 +70,15 @@
     {
       "imports": {
         "gsap": "https://cdn.jsdelivr.net/npm/gsap@3.12.7/index.js"
+      },
+      "integrity": {
+        "https://cdn.jsdelivr.net/npm/gsap@3.12.7/index.js": "sha384-CXonANN5Q5Pae0kOCXGnbY2891Skh1oEA3KdyFrgl5A+9HbgTfL39dJzkIbDN/y8"
       }
     }
   </script>
 </head>
 
-<body>
+<body data-i18n-title="meta.csTitle">
   <div id="page-loader" class="page-loader" role="status" aria-live="polite" aria-label="Loading Ansh Studio">
     <div class="page-loader-card">
       <div class="page-loader-emblem" aria-hidden="true">
@@ -69,7 +94,8 @@
       </div>
       <div class="page-loader-meta">
         <span class="page-loader-brand">ANSH STUDIO</span>
-        <span id="page-loader-status" class="page-loader-status">PREPARING LAUNCH VIEW...</span>
+        <span id="page-loader-status" class="page-loader-status" data-i18n="loader.openingLaunch">OPENING LAUNCH
+          PAGE...</span>
       </div>
       <div class="page-loader-progress-wrap">
         <div class="page-loader-track" aria-hidden="true">
@@ -80,7 +106,7 @@
     </div>
   </div>
 
-  <div class="site-shell">
+  <div id="top" class="site-shell">
 
     <!-- Minimal Top Bar -->
     <header class="site-header">
@@ -95,31 +121,52 @@
         <div class="header-actions">
           <span class="cs-header-badge t-label-sm">
             <span class="cs-eyebrow-dot" aria-hidden="true"></span>
-            <span>LAUNCHING SOON</span>
+            <span data-i18n="cs.headerBadge">LAUNCHING SOON</span>
           </span>
-          <a href="./index.html" class="btn btn-secondary header-cta">Main Studio</a>
+          <a href="./index.html" class="btn btn-secondary header-cta" data-i18n="cs.headerMainBtn">Main Studio</a>
+        </div>
+
+        <div id="theme-cord" class="theme-cord-mount">
+          <button id="theme-cord-btn" type="button" class="theme-cord-btn" role="switch" aria-checked="false"
+            aria-label="Dark mode active. Pull, hold, or click to switch to light mode"
+            title="Pull, hold, or click to toggle dark and light mode">
+            <span class="theme-cord-grommet" aria-hidden="true"></span>
+            <svg class="theme-cord-svg" width="64" height="140" viewBox="-32 0 64 140" aria-hidden="true">
+              <path class="theme-cord-wire-shadow" d="M 0 1 Q 0 17 0 32" />
+              <path class="theme-cord-wire" d="M 0 1 Q 0 17 0 32" />
+            </svg>
+            <span class="theme-cord-bob" aria-hidden="true">
+              <svg class="theme-cord-hold-svg" viewBox="0 0 34 34">
+                <circle class="theme-cord-hold-track" cx="17" cy="17" r="14" />
+                <circle class="theme-cord-hold-fill" cx="17" cy="17" r="14" />
+              </svg>
+              <span class="theme-cord-spark"></span>
+              <span class="theme-cord-collar"></span>
+              <span class="theme-cord-core"></span>
+              <span class="theme-cord-tooltip">PULL · LIGHT</span>
+            </span>
+          </button>
         </div>
       </div>
     </header>
 
     <!-- Single-Focus Coming Soon & WhatsApp Lead Capture -->
-    <main id="top" class="site-main cs-main">
+    <main class="site-main cs-main">
       <div class="container cs-grid">
 
         <!-- Left Column: Minimal Coming Soon Pitch & Countdown -->
         <section class="cs-copy-col" aria-labelledby="cs-headline">
           <div class="eyebrow-pill gsap-hero">
             <span class="cs-eyebrow-dot" aria-hidden="true"></span>
-            <span id="cs-eyebrow" class="t-label-md">COMING SOON · PRE-ORDER OPEN</span>
+            <span id="cs-eyebrow" class="t-label-md">LAUNCHING SOON · EARLY BOOKING OPEN</span>
           </div>
 
           <h1 id="cs-headline" class="t-display-lg gsap-hero">
-            3D motion &amp; commercial edits. Launching soon.
+            3D motion &amp; video edits. Launching soon.
           </h1>
 
           <p id="cs-desc" class="t-body-lg cs-desc gsap-hero">
-            Reserve an early-access slot in seconds. Share your basic details below and continue the rest directly on
-            WhatsApp.
+            Book an early spot in seconds. Share a few quick details below and we will handle the rest on WhatsApp.
           </p>
 
           <!-- Compact Countdown -->
@@ -127,7 +174,7 @@
             <div class="cs-countdown-head">
               <span id="cs-countdown-status" class="t-label-md cs-countdown-kicker">
                 <span class="material-symbols-outlined" style="font-size: 16px;" aria-hidden="true">schedule</span>
-                <span>LAUNCH COUNTDOWN</span>
+                <span id="cs-countdown-status-label" data-i18n="cs.countdownStatus">LAUNCH COUNTDOWN</span>
               </span>
               <span id="cs-launch-date-label" class="t-label-sm cs-countdown-target">Launch: Dec 11, 2026</span>
             </div>
@@ -135,26 +182,26 @@
             <div class="cs-countdown-grid" aria-live="off">
               <div class="cs-time-box">
                 <span id="cs-days" class="t-headline-md tabular-nums cs-time-val">04</span>
-                <span class="t-label-sm cs-time-unit">DAYS</span>
+                <span class="t-label-sm cs-time-unit" data-i18n="cs.days">DAYS</span>
               </div>
               <div class="cs-time-box">
                 <span id="cs-hours" class="t-headline-md tabular-nums cs-time-val">00</span>
-                <span class="t-label-sm cs-time-unit">HRS</span>
+                <span class="t-label-sm cs-time-unit" data-i18n="cs.hrs">HRS</span>
               </div>
               <div class="cs-time-box">
                 <span id="cs-mins" class="t-headline-md tabular-nums cs-time-val">00</span>
-                <span class="t-label-sm cs-time-unit">MIN</span>
+                <span class="t-label-sm cs-time-unit" data-i18n="cs.min">MIN</span>
               </div>
               <div class="cs-time-box">
                 <span id="cs-secs" class="t-headline-md tabular-nums cs-time-val">00</span>
-                <span class="t-label-sm cs-time-unit">SEC</span>
+                <span class="t-label-sm cs-time-unit" data-i18n="cs.sec">SEC</span>
               </div>
             </div>
           </div>
 
           <!-- Instant 1-Click Direct WhatsApp Option -->
           <p class="t-body-sm cs-direct-link-row gsap-hero">
-            <span>Prefer to jump straight into chat?</span>
+            <span data-i18n="cs.directPrompt">Prefer to jump straight into chat?</span>
             <a data-wa-preorder="direct"
               href="https://wa.me/917838618799?text=Hi%20Ansh%20Kumar%2C%20I%20want%20to%20claim%20an%20Early-Access%20Pre-Order%20slot!"
               target="_blank" rel="noopener noreferrer" class="cs-direct-wa-link t-label-lg">
@@ -162,44 +209,72 @@
                 <path
                   d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.49 0 .14 5.35.14 11.92c0 2.1.55 4.15 1.59 5.96L0 24l6.3-1.65a11.86 11.86 0 0 0 5.76 1.47h.01c6.57 0 11.92-5.35 11.92-11.92 0-3.18-1.24-6.17-3.47-8.42Zm-8.46 18.33h-.01a9.87 9.87 0 0 1-5.04-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.85 9.85 0 0 1-1.52-5.26c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 0 1 2.9 7c0 5.45-4.44 9.88-9.88 9.88Zm5.42-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.25-.46-2.38-1.47-.88-.78-1.47-1.75-1.64-2.05-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.22 3.08.15.2 2.1 3.21 5.09 4.5.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.08 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35Z" />
               </svg>
-              <span>Message directly on WhatsApp</span>
+              <span data-i18n="cs.directWa">Message directly on WhatsApp</span>
             </a>
           </p>
+
+          <!-- Original YouTube Channel Pill -->
+          <a data-yt-channel-link href="https://www.youtube.com/@Brutal_Town_Stories" target="_blank"
+            rel="noopener noreferrer" class="cs-yt-pill gsap-hero"
+            aria-label="Watch Brutal Town Stories on YouTube (@Brutal_Town_Stories)">
+            <div class="cs-yt-pill-left">
+              <span class="cs-yt-pill-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                  <path
+                    d="M23.5 6.19a3.02 3.02 0 0 0-2.12-2.14C19.5 3.55 12 3.55 12 3.55s-7.5 0-9.38.5A3.02 3.02 0 0 0 .5 6.19C0 8.08 0 12 0 12s0 3.92.5 5.81a3.02 3.02 0 0 0 2.12 2.14c1.88.5 9.38.5 9.38.5s7.5 0 9.38-.5a3.02 3.02 0 0 0 2.12-2.14C24 15.92 24 12 24 12s0-3.92-.5-5.81ZM9.55 15.57V8.43L15.82 12l-6.27 3.57Z" />
+                </svg>
+              </span>
+              <div class="cs-yt-pill-meta">
+                <span class="t-label-sm cs-yt-pill-kicker" data-i18n="cs.ytKicker">YOUTUBE CHANNEL</span>
+                <span id="cs-yt-name" class="t-title-md cs-yt-pill-title">Brutal Town Stories ·
+                  @Brutal_Town_Stories</span>
+              </div>
+            </div>
+            <span class="cs-yt-pill-cta t-label-sm">
+              <span data-i18n="cs.ytWatch">Watch</span>
+              <span class="material-symbols-outlined" style="font-size: 14px;" aria-hidden="true">open_in_new</span>
+            </span>
+          </a>
         </section>
 
         <!-- Right Column: Quick Pre-Order Lead Form -->
         <section class="cs-form-col gsap-cs-panel" aria-label="Pre-order WhatsApp form">
           <div class="cs-form-panel">
             <div class="cs-form-head">
-              <span class="t-label-md section-kicker">EARLY-ACCESS PRE-ORDER</span>
-              <h2 class="t-headline-md">Request your slot on WhatsApp</h2>
-              <p class="t-body-sm cs-form-sub">
-                All further discussion &amp; quotes happen directly in WhatsApp chat.
+              <span class="t-label-md section-kicker" data-i18n="cs.formKicker">EARLY BOOKING</span>
+              <h2 class="t-headline-md" data-i18n="cs.formHeading">Book your spot on WhatsApp</h2>
+              <p class="t-body-sm cs-form-sub" data-i18n="cs.formSub">
+                We will chat and share your custom price quote right on WhatsApp.
               </p>
             </div>
 
             <form id="cs-preorder-form" class="cs-form" novalidate>
               <div class="form-row-2">
                 <label class="field-group">
-                  <span class="t-label-lg">Your name *</span>
-                  <input id="cs-name" name="name" type="text" required placeholder="Alex Mercer"
-                    class="field-control t-body-md">
+                  <span class="t-label-lg" data-i18n="cs.nameLabel">Your name *</span>
+                  <input id="cs-name" name="name" type="text" required maxlength="100" aria-describedby="cs-name-hint"
+                    data-i18n-placeholder="form.namePh" placeholder="Alex Mercer" class="field-control t-body-md">
+                  <span id="cs-name-hint" class="t-label-sm field-hint" aria-live="polite">Letters only — no numbers or
+                    special symbols.</span>
                 </label>
 
                 <label class="field-group">
-                  <span class="t-label-lg">Brand or email (optional)</span>
-                  <input id="cs-contact" name="contact" type="text" placeholder="Brand / alex@brand.com"
+                  <span class="t-label-lg" data-i18n="cs.contactLabel">Brand or email (optional)</span>
+                  <input id="cs-contact" name="contact" type="text" maxlength="120" aria-describedby="cs-contact-hint"
+                    data-i18n-placeholder="cs.contactPh" placeholder="Brand / alex@brand.com"
                     class="field-control t-body-md">
+                  <span id="cs-contact-hint" class="t-label-sm field-hint" aria-live="polite">Optional — enter a brand
+                    name or valid email.</span>
                 </label>
               </div>
 
               <div class="field-group">
-                <span class="t-label-lg">What are you pre-ordering?</span>
-                <div id="cs-service-chips" class="chips-row" role="group" aria-label="Service interest">
+                <span class="t-label-lg" data-i18n="cs.chipsLabel">What do you need?</span>
+                <div id="cs-service-chips" class="chips-row" role="group" aria-label="Service needed">
                   <button type="button" class="service-chip is-active t-label-md" aria-pressed="true"
                     data-service-chip="3D Animation">3D Animation</button>
                   <button type="button" class="service-chip t-label-md" aria-pressed="false"
-                    data-service-chip="Automotive CGI">Automotive CGI</button>
+                    data-service-chip="Car 3D Video">Car 3D Video</button>
                   <button type="button" class="service-chip t-label-md" aria-pressed="false"
                     data-service-chip="Video Editing">Video Editing</button>
                   <button type="button" class="service-chip t-label-md" aria-pressed="false"
@@ -208,9 +283,9 @@
               </div>
 
               <label class="field-group">
-                <span class="t-label-lg">Quick note (optional)</span>
-                <textarea id="cs-note" name="note" rows="2"
-                  placeholder="Optional: product, target date, or reference link..."
+                <span class="t-label-lg" data-i18n="cs.noteLabel">Quick note (optional)</span>
+                <textarea id="cs-note" name="note" rows="2" maxlength="800" data-i18n-placeholder="cs.notePh"
+                  placeholder="Optional: what you are making, deadline, or example link..."
                   class="field-control cs-textarea t-body-md"></textarea>
               </label>
 
@@ -218,19 +293,20 @@
                 <div class="consent-row">
                   <input id="cs-consent" name="policyConsent" type="checkbox" required class="consent-checkbox">
                   <label for="cs-consent" class="consent-label t-body-sm">
-                    I accept the
-                    <a href="./privacy-policy.html" target="_blank" rel="noopener noreferrer"
-                      class="consent-link">Privacy Policy</a>,
-                    <a href="./terms-and-conditions.html" target="_blank" rel="noopener noreferrer"
-                      class="consent-link">Terms</a>, &amp;
-                    <a href="./refund-policy.html" target="_blank" rel="noopener noreferrer" class="consent-link">Refund
-                      Policy</a>.
+                    <span data-i18n="cs.consentPre">I accept the</span>
+                    <a href="./privacy-policy.html" target="_blank" rel="noopener noreferrer" class="consent-link"
+                      data-i18n="form.privacyLink">Privacy Policy</a>,
+                    <a href="./terms-and-conditions.html" target="_blank" rel="noopener noreferrer" class="consent-link"
+                      data-i18n="footer.csTerms">Terms</a><span data-i18n="form.consentAnd">, &amp;</span>
+                    <a href="./refund-policy.html" target="_blank" rel="noopener noreferrer" class="consent-link"
+                      data-i18n="form.refundLink">Refund Policy</a>.
                     <span class="consent-required" aria-hidden="true">*</span>
                   </label>
                 </div>
               </div>
 
-              <div id="cs-form-error" role="alert" class="form-error-banner t-body-sm hidden">
+              <div id="cs-form-error" role="alert" class="form-error-banner t-body-sm hidden"
+                data-i18n="cs.errorDefault">
                 Please enter your name and accept our policies before continuing.
               </div>
 
@@ -239,7 +315,7 @@
                   <path
                     d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.49 0 .14 5.35.14 11.92c0 2.1.55 4.15 1.59 5.96L0 24l6.3-1.65a11.86 11.86 0 0 0 5.76 1.47h.01c6.57 0 11.92-5.35 11.92-11.92 0-3.18-1.24-6.17-3.47-8.42Zm-8.46 18.33h-.01a9.87 9.87 0 0 1-5.04-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.85 9.85 0 0 1-1.52-5.26c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 0 1 2.9 7c0 5.45-4.44 9.88-9.88 9.88Zm5.42-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.25-.46-2.38-1.47-.88-.78-1.47-1.75-1.64-2.05-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.22 3.08.15.2 2.1 3.21 5.09 4.5.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.08 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35Z" />
                 </svg>
-                <span>Pre-Order on WhatsApp</span>
+                <span data-i18n="cs.submitBtn">Book Spot on WhatsApp</span>
                 <span class="material-symbols-outlined" style="font-size: 18px;" aria-hidden="true">arrow_forward</span>
               </button>
             </form>
@@ -249,18 +325,20 @@
               <div class="success-badge-icon">
                 <span class="material-symbols-outlined" aria-hidden="true">check_circle</span>
               </div>
-              <h3 class="t-headline-md">Ready for WhatsApp</h3>
-              <p id="cs-success-summary" class="t-body-md" style="color: var(--on-surface-variant);">
-                Your pre-order message is formatted below.
+              <h3 class="t-headline-md" data-i18n="cs.successTitle">Ready to send on WhatsApp</h3>
+              <p id="cs-success-summary" class="t-body-md" style="color: var(--on-surface-variant);"
+                data-i18n="cs.successSummaryFallback">
+                Your booking message is ready below.
               </p>
               <pre id="cs-success-preview" class="success-preview-box t-label-sm"></pre>
               <div class="handoff-btn-group">
                 <a id="cs-handoff-wa-link" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
-                  <span>Open WhatsApp Chat</span>
+                  <span data-i18n="form.openWa">Open WhatsApp Chat</span>
                   <span class="material-symbols-outlined" style="font-size: 18px;" aria-hidden="true">open_in_new</span>
                 </a>
-                <button id="cs-copy-btn" type="button" class="btn btn-secondary">Copy Message</button>
-                <button id="cs-reset-btn" type="button" class="btn btn-secondary">Edit</button>
+                <button id="cs-copy-btn" type="button" class="btn btn-secondary" data-i18n="form.copyBtn">Copy
+                  Message</button>
+                <button id="cs-reset-btn" type="button" class="btn btn-secondary" data-i18n="cs.editBtn">Edit</button>
               </div>
             </div>
           </div>
@@ -278,10 +356,12 @@
           </p>
           <nav aria-label="Social links" id="footer-socials" class="footer-socials"></nav>
           <nav aria-label="Legal policies" class="footer-legal-links">
-            <a href="./index.html" class="footer-legal-link t-label-md">Main Studio</a>
-            <a href="./privacy-policy.html" class="footer-legal-link t-label-md">Privacy</a>
-            <a href="./terms-and-conditions.html" class="footer-legal-link t-label-md">Terms</a>
-            <a href="./refund-policy.html" class="footer-legal-link t-label-md">Refund</a>
+            <a href="./index.html" class="footer-legal-link t-label-md" data-i18n="footer.csMain">Main Studio</a>
+            <a href="./privacy-policy.html" class="footer-legal-link t-label-md"
+              data-i18n="footer.csPrivacy">Privacy</a>
+            <a href="./terms-and-conditions.html" class="footer-legal-link t-label-md"
+              data-i18n="footer.csTerms">Terms</a>
+            <a href="./refund-policy.html" class="footer-legal-link t-label-md" data-i18n="footer.csRefund">Refund</a>
           </nav>
         </div>
       </div>

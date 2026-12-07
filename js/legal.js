@@ -3,7 +3,15 @@
  * Hydrates shared header/footer branding, social links, legal metadata, and mobile navigation.
  */
 
-import { hydrateBrandAndSocials, hydrateLegalMetadata, initMobileNav } from './ui.js';
+import { initLanguageToggle, t } from './i18n.js';
+import {
+  hydrateBrandAndSocials,
+  hydrateLegalMetadata,
+  initHeaderNav,
+  initMobileNav,
+  initTopAnchorLinks,
+} from './ui.js';
+import { initThemeCord } from './themeCord.js';
 import {
   hidePageLoader,
   setLoaderProgress,
@@ -13,13 +21,17 @@ import {
 
 async function bootstrapLegalPage() {
   await waitForDomReady();
-  setLoaderProgress(55, 'HYDRATING POLICY...');
+  initLanguageToggle();
+  setLoaderProgress(55, t('loader.hydratingPolicy'));
   hydrateBrandAndSocials();
   hydrateLegalMetadata();
+  initHeaderNav();
+  initTopAnchorLinks();
   initMobileNav();
+  initThemeCord();
 
-  setLoaderProgress(78, 'LOADING FONTS...');
-  await waitForPageReady({ minDurationMs: 180, maxWaitMs: 2500 });
+  setLoaderProgress(78, t('loader.loadingFonts'));
+  await waitForPageReady({ minDurationMs: 100, maxWaitMs: 2200 });
   hidePageLoader();
 }
 

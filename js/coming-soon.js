@@ -5,11 +5,18 @@
  */
 
 import { STUDIO_CONFIG } from './config.js';
+import { getActiveLang, initLanguageToggle, t } from './i18n.js';
+import { initThemeCord } from './themeCord.js';
 import {
+  attachClipboardCopy,
+  bindFieldValidation,
   buildWhatsAppUrl,
   hydrateBrandAndSocials,
   hydrateLegalMetadata,
+  hydrateYouTubeChannel,
   initServiceChips,
+  validateNameField,
+  validateOptionalContactField,
 } from './ui.js';
 import {
   hidePageLoader,
@@ -22,20 +29,26 @@ function hydrateComingSoonCopy() {
   const cfg = STUDIO_CONFIG.comingSoon;
   if (!cfg) return;
 
-  const eyebrowEl = document.getElementById('cs-eyebrow');
-  const headlineEl = document.getElementById('cs-headline');
-  const descEl = document.getElementById('cs-desc');
+  const renderCopy = () => {
+    const isHinglish = getActiveLang() === 'hinglish';
+    const eyebrowEl = document.getElementById('cs-eyebrow');
+    const headlineEl = document.getElementById('cs-headline');
+    const descEl = document.getElementById('cs-desc');
 
-  if (eyebrowEl) eyebrowEl.textContent = cfg.eyebrow;
-  if (headlineEl) headlineEl.textContent = cfg.headline;
-  if (descEl) descEl.textContent = cfg.description;
+    if (eyebrowEl) eyebrowEl.textContent = isHinglish ? t('cs.eyebrow') : cfg.eyebrow;
+    if (headlineEl) headlineEl.textContent = isHinglish ? t('cs.headline') : cfg.headline;
+    if (descEl) descEl.textContent = isHinglish ? t('cs.desc') : cfg.description;
 
-  const directHref = buildWhatsAppUrl(
-    cfg.directWhatsAppMessage || `Hi ${STUDIO_CONFIG.brand.name}, I'd like to pre-order a slot.`,
-  );
-  document.querySelectorAll('[data-wa-preorder="direct"]').forEach((link) => {
-    link.setAttribute('href', directHref);
-  });
+    const directHref = buildWhatsAppUrl(
+      cfg.directWhatsAppMessage || `Hi ${STUDIO_CONFIG.brand.name}, I'd like to book an early project spot!`,
+    );
+    document.querySelectorAll('[data-wa-preorder="direct"]').forEach((link) => {
+      link.setAttribute('href', directHref);
+    });
+  };
+
+  renderCopy();
+  window.addEventListener('ansh:lang-change', renderCopy);
 
   const chipsContainer = document.getElementById('cs-service-chips');
   if (chipsContainer && Array.isArray(cfg.serviceOptions) && cfg.serviceOptions.length) {
@@ -60,21 +73,24 @@ function initCountdown() {
   const minsEl = document.getElementById('cs-mins');
   const secsEl = document.getElementById('cs-secs');
   const targetLabel = document.getElementById('cs-launch-date-label');
-  const statusEl = document.getElementById('cs-countdown-status');
+  const statusEl = document.getElementById('cs-countdown-status-label') || document.getElementById('cs-countdown-status');
 
   if (!cfg?.launchDate || !daysEl || !hoursEl || !minsEl || !secsEl) return;
 
   const targetMs = Date.parse(cfg.launchDate);
   if (Number.isNaN(targetMs)) return;
 
-  if (targetLabel) {
+  const renderTargetLabel = () => {
+    if (!targetLabel) return;
     const formatted = new Intl.DateTimeFormat('en-US', {
       month: 'short',
       day: 'numeric',
       year: 'numeric',
     }).format(new Date(targetMs));
-    targetLabel.textContent = `Launch: ${formatted}`;
-  }
+    targetLabel.textContent = t('cs.launchPrefix', { date: formatted });
+  };
+
+  renderTargetLabel();
 
   let timerId = null;
 
@@ -90,7 +106,7 @@ function initCountdown() {
       hoursEl.textContent = '00';
       minsEl.textContent = '00';
       secsEl.textContent = '00';
-      if (statusEl) statusEl.textContent = 'LAUNCH WINDOW OPEN · PRE-ORDER LIVE';
+      if (statusEl) statusEl.textContent = t('cs.countdownOpen');
       if (timerId) {
         clearInterval(timerId);
         timerId = null;
@@ -107,6 +123,10 @@ function initCountdown() {
 
   tick();
   timerId = setInterval(tick, 1000);
+  window.addEventListener('ansh:lang-change', () => {
+    renderTargetLabel();
+    tick();
+  });
 }
 
 function initPreorderForm() {
@@ -120,7 +140,9 @@ function initPreorderForm() {
   const resetBtn = document.getElementById('cs-reset-btn');
 
   const nameInput = document.getElementById('cs-name');
+  const nameHintEl = document.getElementById('cs-name-hint');
   const contactInput = document.getElementById('cs-contact');
+  const contactHintEl = document.getElementById('cs-contact-hint');
   const noteInput = document.getElementById('cs-note');
   const consentCheckbox = document.getElementById('cs-consent');
   const consentField = document.getElementById('cs-consent-field');
@@ -137,50 +159,50 @@ function initPreorderForm() {
   function syncValidation() {
     if (consentCheckbox?.checked) clearConsentError();
     if (!formError.classList.contains('hidden')) {
-      const hasName = Boolean(nameInput?.value.trim());
+      const nameResult = validateNameField(nameInput?.value);
+      const contactResult = validateOptionalContactField(contactInput?.value);
       const hasConsent = consentCheckbox ? consentCheckbox.checked : true;
-      if (hasName && hasConsent) {
+      if (nameResult.valid && contactResult.valid && hasConsent) {
         formError.classList.add('hidden');
+      } else if (!nameResult.valid) {
+        formError.textContent = nameResult.message;
+      } else if (!contactResult.valid) {
+        formError.textContent = contactResult.message;
+      } else {
+        formError.textContent = t('form.consentError');
       }
     }
   }
 
-  nameInput?.addEventListener('input', syncValidation);
+  const nameValidator = bindFieldValidation({
+    input: nameInput,
+    hint: nameHintEl,
+    validate: validateNameField,
+    neutralMessage: () => t('val.nameNeutral'),
+    warnImmediately: (r) => r.hasBadChars,
+    onStatusChange: syncValidation,
+  });
+
+  const contactValidator = bindFieldValidation({
+    input: contactInput,
+    hint: contactHintEl,
+    validate: validateOptionalContactField,
+    neutralMessage: () => t('val.contactOptional'),
+    warnImmediately: (r) => Boolean(r.hasEarlyError),
+    onStatusChange: syncValidation,
+  });
+
   consentCheckbox?.addEventListener('change', syncValidation);
 
-  form.addEventListener('submit', (e) => {
-    e.preventDefault();
-
-    const name = nameInput?.value.trim() || '';
-    const contact = contactInput?.value.trim() || '';
-    const note = noteInput?.value.trim() || '';
+  function buildPreorderPayload() {
+    const nameResult = validateNameField(nameInput?.value);
+    const contactResult = validateOptionalContactField(contactInput?.value);
     const consentAccepted = consentCheckbox ? consentCheckbox.checked : true;
+    if (!nameResult.valid || !contactResult.valid || !consentAccepted) return null;
 
-    clearConsentError();
-
-    if (!name || !consentAccepted) {
-      if (!name && !consentAccepted) {
-        formError.textContent =
-          'Please enter your name and accept our policies before sending on WhatsApp.';
-      } else if (!name) {
-        formError.textContent = 'Please enter your name before continuing to WhatsApp.';
-      } else {
-        formError.textContent =
-          'Please accept the Privacy Policy, Terms & Conditions, and Refund Policy.';
-      }
-      formError.classList.remove('hidden');
-
-      if (!name) {
-        nameInput?.focus();
-      } else {
-        consentField?.classList.add('is-invalid');
-        consentCheckbox?.setAttribute('aria-invalid', 'true');
-        consentCheckbox?.focus();
-      }
-      return;
-    }
-
-    formError.classList.add('hidden');
+    const name = nameResult.value || (nameInput?.value || '').replace(/\s+/g, ' ').trim();
+    const contact = contactResult.value || '';
+    const note = (noteInput?.value || '').replace(/[ \t]+/g, ' ').replace(/\n{3,}/g, '\n\n').trim();
 
     const selectedServices = Array.from(
       document.querySelectorAll('.service-chip[aria-pressed="true"]'),
@@ -188,44 +210,79 @@ function initPreorderForm() {
 
     const recipient = STUDIO_CONFIG.comingSoon?.recipientName || STUDIO_CONFIG.brand.name;
     const lines = [
-      `Hi ${recipient}, I'd like to pre-order a slot!`,
+      t('cs.waGreeting', { recipient }),
       '',
-      `Name: ${name}`,
-      `Interest: ${selectedServices.length ? selectedServices.join(', ') : 'General Pre-Order'}`,
+      `${t('form.waName')}: ${name}`,
+      `${t('cs.waService')}: ${selectedServices.length ? selectedServices.join(', ') : t('cs.waServiceFallback')}`,
     ];
-    if (contact) lines.push(`Brand / Contact: ${contact}`);
-    if (note) lines.push(`Note: ${note}`);
-    lines.push('', 'Policy Consent: Accepted Privacy Policy, Terms & Conditions, and Refund Policy');
+    if (contact) lines.push(`${t('cs.waContact')}: ${contact}`);
+    if (note) lines.push(`${t('cs.waNote')}: ${note}`);
+    lines.push('', t('form.waPolicies'));
 
     const message = lines.join('\n');
-    const waUrl = buildWhatsAppUrl(message);
-    lastMessage = message;
+    return { name, message, waUrl: buildWhatsAppUrl(message) };
+  }
 
+  function updatePreorderPreview(payload) {
+    lastMessage = payload.message;
     if (successSummary) {
-      successSummary.textContent = `Thanks, ${name}. Your pre-order message is ready—continue the discussion directly on WhatsApp.`;
+      successSummary.textContent = t('cs.successSummary', { name: payload.name });
     }
-    if (previewEl) previewEl.textContent = message;
-    if (waHandoffLink) waHandoffLink.href = waUrl;
+    if (previewEl) previewEl.textContent = payload.message;
+    if (waHandoffLink) waHandoffLink.href = payload.waUrl;
+  }
 
+  window.addEventListener('ansh:lang-change', () => {
+    syncValidation();
+    if (!formSuccess.classList.contains('hidden')) {
+      const updated = buildPreorderPayload();
+      if (updated) updatePreorderPreview(updated);
+    }
+  });
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+
+    const nameResult = nameValidator.render(true);
+    const contactResult = contactValidator.render(true);
+    const consentAccepted = consentCheckbox ? consentCheckbox.checked : true;
+
+    clearConsentError();
+
+    if (!nameResult.valid || !contactResult.valid || !consentAccepted) {
+      if (!nameResult.valid) {
+        formError.textContent = nameResult.message;
+        nameInput?.focus();
+      } else if (!contactResult.valid) {
+        formError.textContent = contactResult.message;
+        contactInput?.focus();
+      } else {
+        formError.textContent = t('form.consentError');
+        consentField?.classList.add('is-invalid');
+        consentCheckbox?.setAttribute('aria-invalid', 'true');
+        consentCheckbox?.focus();
+      }
+      formError.classList.remove('hidden');
+      return;
+    }
+
+    formError.classList.add('hidden');
+    const payload = buildPreorderPayload();
+    if (!payload) return;
+
+    updatePreorderPreview(payload);
     form.classList.add('hidden');
     formSuccess.classList.remove('hidden');
 
-    window.open(waUrl, '_blank', 'noopener,noreferrer');
+    window.open(payload.waUrl, '_blank', 'noopener,noreferrer');
   });
 
-  copyBtn?.addEventListener('click', async () => {
-    if (!lastMessage) return;
-    try {
-      await navigator.clipboard.writeText(lastMessage);
-      const prev = copyBtn.textContent;
-      copyBtn.textContent = 'Copied!';
-      setTimeout(() => {
-        copyBtn.textContent = prev;
-      }, 1800);
-    } catch {
-      copyBtn.textContent = 'Select Text Above';
-    }
-  });
+  attachClipboardCopy(
+    copyBtn,
+    () => lastMessage,
+    () => t('form.copiedBtn'),
+    () => t('form.copyBtn'),
+  );
 
   resetBtn?.addEventListener('click', () => {
     formSuccess.classList.add('hidden');
@@ -238,10 +295,10 @@ function initEntranceAnimations(gsapInstance) {
 
   if (document.querySelector('.gsap-hero')) {
     gsapInstance.from('.gsap-hero', {
-      y: 18,
+      y: 16,
       opacity: 0,
-      duration: 0.55,
-      stagger: 0.08,
+      duration: 0.42,
+      stagger: 0.06,
       ease: 'power3.out',
       clearProps: 'transform,opacity',
     });
@@ -249,10 +306,10 @@ function initEntranceAnimations(gsapInstance) {
 
   if (document.querySelector('.gsap-cs-panel')) {
     gsapInstance.from('.gsap-cs-panel', {
-      y: 22,
+      y: 18,
       opacity: 0,
-      duration: 0.6,
-      delay: 0.12,
+      duration: 0.48,
+      delay: 0.08,
       ease: 'power3.out',
       clearProps: 'transform,opacity',
     });
@@ -268,16 +325,19 @@ async function bootstrapComingSoon() {
         .catch(() => null);
 
   await waitForDomReady();
-  setLoaderProgress(45, 'INITIALIZING LAUNCH PAGE...');
+  initLanguageToggle();
+  setLoaderProgress(45, t('loader.openingLaunch'));
 
   hydrateBrandAndSocials();
+  hydrateYouTubeChannel();
   hydrateLegalMetadata();
   hydrateComingSoonCopy();
   initCountdown();
   initServiceChips();
   initPreorderForm();
+  initThemeCord();
 
-  setLoaderProgress(72, 'LOADING FONTS & COUNTDOWN...');
+  setLoaderProgress(72, t('loader.loadingFonts'));
 
   const boundedGsapPromise = Promise.race([
     gsapPromise,
@@ -285,7 +345,7 @@ async function bootstrapComingSoon() {
   ]);
 
   const [, gsapInstance] = await Promise.all([
-    waitForPageReady({ minDurationMs: 260, maxWaitMs: 3200 }),
+    waitForPageReady({ minDurationMs: 140, maxWaitMs: 2800 }),
     boundedGsapPromise,
   ]);
 
