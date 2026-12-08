@@ -6,7 +6,7 @@
 
 import { STUDIO_CONFIG } from './config.js';
 import { getActiveLang, initLanguageToggle, t } from './i18n.js';
-import { initThemeCord } from './themeCord.js';
+import { applyTheme, getActiveTheme, initThemeCord } from './themeCord.js';
 
 function loc(key, fallbackEn) {
   return getActiveLang() === 'hinglish' ? t(key) : fallbackEn;
@@ -698,25 +698,50 @@ export function initTopAnchorLinks() {
 export function initMobileNav() {
   const mobileBtn = document.getElementById('mobile-menu-btn');
   const mobileMenu = document.getElementById('mobile-menu');
+  const headerEl = mobileBtn?.closest('.site-header');
   if (!mobileBtn || !mobileMenu) return;
+
+  function isDrawerOpen() {
+    return !mobileMenu.classList.contains('hidden');
+  }
 
   function setDrawerOpen(open) {
     mobileMenu.classList.toggle('hidden', !open);
     mobileBtn.setAttribute('aria-expanded', String(open));
-    mobileMenu.closest('.site-header')?.classList.toggle('has-mobile-drawer-open', open);
+    headerEl?.classList.toggle('has-mobile-drawer-open', open);
   }
 
   mobileBtn.addEventListener('click', () => {
-    const isHidden = mobileMenu.classList.contains('hidden');
-    setDrawerOpen(isHidden);
+    setDrawerOpen(!isDrawerOpen());
   });
 
   mobileMenu.querySelectorAll('.mobile-nav-link').forEach((link) => {
     link.addEventListener('click', () => setDrawerOpen(false));
   });
 
+  headerEl?.querySelector('.brand-link')?.addEventListener('click', () => {
+    if (isDrawerOpen()) setDrawerOpen(false);
+  });
+
+  document.addEventListener('click', (e) => {
+    if (!isDrawerOpen()) return;
+    if (e.target instanceof Element && e.target.closest('#lang-toggle')) {
+      setDrawerOpen(false);
+      return;
+    }
+    if (headerEl && e.target instanceof Node && !headerEl.contains(e.target)) {
+      setDrawerOpen(false);
+    }
+  });
+
+  const mobileThemeBtn = document.getElementById('mobile-theme-btn');
+  mobileThemeBtn?.addEventListener('click', () => {
+    const next = getActiveTheme() === 'light' ? 'dark' : 'light';
+    applyTheme(next);
+  });
+
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && !mobileMenu.classList.contains('hidden')) {
+    if (e.key === 'Escape' && isDrawerOpen()) {
       setDrawerOpen(false);
       mobileBtn.focus();
     }
@@ -1017,6 +1042,7 @@ function initWorkModal(gigApi) {
     modal.classList.remove('hidden');
     if (!prefersReducedMotion) void modal.offsetWidth;
     modal.classList.add('is-open');
+    document.documentElement.style.overflow = 'hidden';
     document.body.style.overflow = 'hidden';
     closeBtn?.focus();
   }
@@ -1030,6 +1056,7 @@ function initWorkModal(gigApi) {
   function closeModal({ restoreFocus = true } = {}) {
     if (modal.classList.contains('hidden')) return;
     modal.classList.remove('is-open');
+    document.documentElement.style.overflow = '';
     document.body.style.overflow = '';
 
     const finishClose = () => {
@@ -1118,8 +1145,6 @@ function initBriefForm() {
   const resetBtn = document.getElementById('reset-form-btn');
   const nameInput = document.getElementById('client-name');
   const emailInput = document.getElementById('client-email');
-  const refInput = document.getElementById('reference-url');
-  const refHintEl = document.getElementById('reference-url-hint');
   const briefInput = document.getElementById('project-brief');
   const nameHintEl = document.getElementById('client-name-hint');
   const emailHintEl = document.getElementById('client-email-hint');
@@ -1166,52 +1191,6 @@ function initBriefForm() {
     };
   }
 
-  function normalizeReferenceUrl(raw) {
-    const trimmed = (raw || '').trim();
-    if (!trimmed) {
-      return {
-        value: '',
-        addedProtocol: false,
-        valid: true,
-        optionalEmpty: true,
-        message: '',
-      };
-    }
-
-    let candidate = trimmed;
-    let addedProtocol = false;
-    const hasScheme = /^[a-zA-Z][a-zA-Z\d+\-.]*:/.test(trimmed);
-
-    if (!hasScheme && !trimmed.startsWith('//') && /^[^\s]+\.[^\s]{2,}/.test(trimmed)) {
-      candidate = `https://${trimmed}`;
-      addedProtocol = true;
-    }
-
-    try {
-      const parsed = new URL(candidate);
-      const isHttp = parsed.protocol === 'http:' || parsed.protocol === 'https:';
-      const hasHost = Boolean(parsed.hostname && parsed.hostname.includes('.'));
-      if (isHttp && hasHost) {
-        return {
-          value: candidate,
-          addedProtocol,
-          valid: true,
-          state: addedProtocol ? 'normalized' : 'valid',
-          message: addedProtocol ? t('val.refAddedHttps') : t('val.refOk'),
-        };
-      }
-    } catch {
-      /* Fall through to invalid result below */
-    }
-
-    return {
-      value: trimmed,
-      addedProtocol: false,
-      valid: false,
-      message: t('val.refInvalid'),
-    };
-  }
-
   function clearConsentInvalid() {
     consentField?.classList.remove('is-invalid');
     consentCheckbox?.removeAttribute('aria-invalid');
@@ -1221,15 +1200,13 @@ function initBriefForm() {
     const nameResult = validateNameField(nameInput?.value);
     const emailResult = validateEmailField(emailInput?.value);
     const briefResult = validateBriefField(briefInput?.value);
-    const refResult = normalizeReferenceUrl(refInput?.value);
     const consentAccepted = consentCheckbox ? consentCheckbox.checked : true;
     return {
-      fieldsValid: Boolean(nameResult.valid && emailResult.valid && briefResult.valid && refResult.valid),
+      fieldsValid: Boolean(nameResult.valid && emailResult.valid && briefResult.valid),
       requiredValid: Boolean(nameResult.valid && emailResult.valid && briefResult.valid),
       nameResult,
       emailResult,
       briefResult,
-      refResult,
       consentAccepted,
       name: nameResult.value || cleanSingleLine(nameInput?.value),
       email: emailResult.value || (emailInput?.value || '').trim().toLowerCase(),
@@ -1240,7 +1217,6 @@ function initBriefForm() {
   function getFirstIssueMessage(state) {
     if (!state.nameResult.valid) return state.nameResult.message;
     if (!state.emailResult.valid) return state.emailResult.message;
-    if (!state.refResult.valid) return state.refResult.message;
     if (!state.briefResult.valid) return state.briefResult.message;
     if (!state.consentAccepted) return t('form.consentError');
     return t('form.reviewError');
@@ -1278,18 +1254,6 @@ function initBriefForm() {
     onStatusChange: syncLiveValidation,
   });
 
-  const refValidator = bindFieldValidation({
-    input: refInput,
-    hint: refHintEl,
-    validate: normalizeReferenceUrl,
-    onNormalize: (result) => {
-      if (refInput && result?.valid && result.value !== refInput.value) {
-        refInput.value = result.value;
-      }
-    },
-    onStatusChange: syncLiveValidation,
-  });
-
   const briefValidator = bindFieldValidation({
     input: briefInput,
     hint: briefHintEl,
@@ -1307,9 +1271,6 @@ function initBriefForm() {
     if (normalizeInputs) {
       if (nameInput && state.name) nameInput.value = state.name;
       if (emailInput && state.email) emailInput.value = state.email;
-      if (refInput && state.refResult.valid && state.refResult.value !== refInput.value) {
-        refInput.value = state.refResult.value;
-      }
     }
 
     const pkgSelectEl = document.getElementById('gig-package');
@@ -1322,7 +1283,6 @@ function initBriefForm() {
       timelineSelectEl?.options[timelineSelectEl.selectedIndex]?.textContent ||
       timelineSelectEl?.value ||
       t('form.timeline4');
-    const refUrl = state.refResult.valid ? state.refResult.value : '';
 
     const activeServices = Array.from(
       document.querySelectorAll('.service-chip[aria-pressed="true"]'),
@@ -1337,7 +1297,6 @@ function initBriefForm() {
       `${t('form.waPackage')}: ${pkg}`,
       `${t('form.waTimeline')}: ${timeline}`,
     ];
-    if (refUrl) lines.push(`${t('form.waRef')}: ${refUrl}`);
     lines.push('', `${t('form.waDetails')}:`, state.brief);
     lines.push('', t('form.waPolicies'));
 
@@ -1352,7 +1311,6 @@ function initBriefForm() {
   function collectValidBrief() {
     nameValidator.render(true);
     emailValidator.render(true);
-    refValidator.render(true);
     briefValidator.render(true);
 
     const state = isFormStateValid();
@@ -1366,8 +1324,6 @@ function initBriefForm() {
         nameInput?.focus();
       } else if (!state.emailResult.valid) {
         emailInput?.focus();
-      } else if (!state.refResult.valid) {
-        refInput?.focus();
       } else if (!state.briefResult.valid) {
         briefInput?.focus();
       } else if (!state.consentAccepted) {

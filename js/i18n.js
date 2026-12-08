@@ -32,6 +32,14 @@ const DICT = {
     'cord.title': 'Pull, hold, or click to toggle dark and light mode',
     'cord.ariaLight': 'Light mode active. Pull, hold, or click to switch to dark mode',
     'cord.ariaDark': 'Dark mode active. Pull, hold, or click to switch to light mode',
+    'cord.drawerLabel': 'Theme',
+    'cord.drawerDark': 'Dark Mode',
+    'cord.drawerLight': 'Light Mode',
+    'hero.modeWire': 'Wireframe',
+    'hero.modeFinal': 'Final Look',
+    'hero.switchToRender': 'Switch 3D preview to Final Look',
+    'hero.switchToWire': 'Switch 3D preview to Wireframe',
+    'cs.headerStudioShort': 'Studio',
 
     'gig.daySingle': 'Day',
     'gig.dayPlural': 'Days',
@@ -76,10 +84,6 @@ const DICT = {
     'val.contactShort': 'Enter at least 2 characters for a brand name, or an email.',
     'val.contactOk': 'Valid brand / contact recorded.',
 
-    'val.refAddedHttps': 'Added https:// automatically — valid reference link.',
-    'val.refOk': 'Valid http/https reference link.',
-    'val.refInvalid': 'Please enter a valid http:// or https:// reference URL.',
-
     'val.briefEmpty': 'Please describe your project deliverables, duration, or timeline.',
     'val.briefShort': 'Add a bit more detail ({len}/{min} min characters) so we can scope accurately.',
     'val.briefOk': 'Brief ready ({len}/1200 characters).',
@@ -96,7 +100,6 @@ const DICT = {
     'form.waServiceFallback': 'Not sure yet',
     'form.waPackage': 'Chosen Package',
     'form.waTimeline': 'Deadline',
-    'form.waRef': 'Example Link',
     'form.waDetails': 'Project Details',
     'form.waPolicies': 'Policies Accepted: Privacy Policy, Terms & Conditions, and Refund Policy',
     'form.successSummary':
@@ -214,6 +217,9 @@ const DICT = {
     'cord.title': 'Dark ya Light mode badalne ke liye rassi khinchein, dabayein ya click karein',
     'cord.ariaLight': 'Light mode on hai. Dark mode par jaane ke liye rassi khinchein ya click karein',
     'cord.ariaDark': 'Dark mode on hai. Light mode par jaane ke liye rassi khinchein ya click karein',
+    'cord.drawerLabel': 'Theme',
+    'cord.drawerDark': 'Dark Mode',
+    'cord.drawerLight': 'Light Mode',
 
     'nav.work': 'Hamara Kaam',
     'nav.packages': 'Packages',
@@ -234,6 +240,10 @@ const DICT = {
     'hero.metric3': 'Bilkul Scratch Se',
     'hero.loadingCar': '3D CAR LOAD HO RAHI HAI...',
     'hero.viewportHint': 'DRAG SE GHUMAYEIN · DOUBLE-CLICK WIREFRAME',
+    'hero.modeWire': 'Wireframe',
+    'hero.modeFinal': 'Final Look',
+    'hero.switchToRender': '3D preview Final Look mein dekhein',
+    'hero.switchToWire': '3D preview Wireframe mein dekhein',
     'hero.presetMain': 'Main',
     'hero.presetFront': 'Aage',
     'hero.presetSide': 'Side',
@@ -378,8 +388,6 @@ const DICT = {
     'form.timeline2': '7 din se kam (Rush)',
     'form.timeline3': '2–4 hafte',
     'form.timeline4': 'Flexible / Koi jaldi nahi',
-    'form.refLabel': 'Example video ya files link (optional)',
-    'form.refPh': 'https://drive.google.com/... ya YouTube / example link',
     'form.briefLabel': 'Project ki details *',
     'form.briefPh':
       'Batayein aap kya banana chahte hain, kitni lambai chahiye, size (wide 16:9 ya vertical 9:16), aur aapke paas kaunsi files hain.',
@@ -411,7 +419,6 @@ const DICT = {
     'form.waServiceFallback': 'Abhi decide nahi kiya',
     'form.waPackage': 'Chuna Hua Package',
     'form.waTimeline': 'Timeline',
-    'form.waRef': 'Example Link',
     'form.waDetails': 'Project Details',
     'form.waPolicies': 'Policies Accepted: Privacy Policy, Terms & Conditions, aur Refund Policy',
     'form.successSummary':
@@ -444,10 +451,6 @@ const DICT = {
     'val.contactShort': 'Brand naam ke liye kam se kam 2 letters likhein, ya email daalein.',
     'val.contactOk': 'Sahi brand / contact details likhi gayi hain.',
 
-    'val.refAddedHttps': 'Saaf link ke liye https:// apne aap jod diya gaya hai.',
-    'val.refOk': 'Sahi http/https example link hai.',
-    'val.refInvalid': 'Sahi http:// ya https:// link daalein, ya khaali chhod dein.',
-
     'val.briefEmpty': 'Batayein aapko kya banana hai, kitni lambai chahiye ya deadline kya hai.',
     'val.briefShort': 'Thoda aur detail likhein ({len}/{min} min letters) taaki sahi quote de sakein.',
     'val.briefOk': 'Details ready hain ({len}/1200 letters).',
@@ -470,6 +473,7 @@ const DICT = {
 
     'cs.headerBadge': 'JALDI LAUNCH',
     'cs.headerMainBtn': 'Main Studio',
+    'cs.headerStudioShort': 'Studio',
     'cs.eyebrow': 'JALDI LAUNCH HO RAHA HAI · EARLY BOOKING SHURU',
     'cs.headline': '3D motion & video edits. Jaldi aa raha hai.',
     'cs.desc':

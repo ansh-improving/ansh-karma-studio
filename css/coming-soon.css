@@ -5,10 +5,17 @@
 .cs-main {
   display: flex;
   align-items: center;
-  padding-block: var(--gutter-xl);
+  padding-top: 56px;
+  padding-bottom: var(--gutter-xl);
   background:
     radial-gradient(circle at 18% 20%, rgba(255, 132, 116, 0.1) 0%, transparent 45%),
     radial-gradient(circle at 82% 75%, rgba(43, 70, 128, 0.28) 0%, transparent 50%);
+}
+
+@media (min-width: 768px) {
+  .cs-main {
+    padding-top: var(--gutter-xl);
+  }
 }
 
 @media (min-width: 1024px) {
@@ -19,7 +26,7 @@
 
 .cs-grid {
   display: grid;
-  grid-template-columns: 1fr;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--gutter-xl);
   align-items: center;
 }
@@ -39,10 +46,20 @@
   }
 }
 
+.cs-copy-col,
+.cs-form-col {
+  min-width: 0;
+}
+
 .cs-copy-col {
   display: flex;
   flex-direction: column;
   gap: var(--gutter-lg);
+}
+
+.cs-copy-col .eyebrow-pill {
+  max-width: 100%;
+  border-radius: var(--radius-lg);
 }
 
 .cs-eyebrow-dot {
@@ -76,6 +93,7 @@
 
 /* Compact Countdown */
 .cs-countdown-panel {
+  width: 100%;
   border-radius: var(--radius-lg);
   background-color: var(--surface-container-low);
   border: 1px solid var(--outline-variant);
@@ -84,6 +102,16 @@
   flex-direction: column;
   gap: var(--gutter-sm);
   max-width: 480px;
+}
+
+@media (max-width: 399px) {
+  .cs-countdown-grid {
+    gap: 6px;
+  }
+
+  .cs-time-box {
+    padding: 8px 4px;
+  }
 }
 
 .cs-countdown-head {
@@ -145,6 +173,8 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
+  min-height: 44px;
+  padding-block: 6px;
   color: var(--primary);
   text-decoration: underline;
   text-underline-offset: 3px;
@@ -166,8 +196,14 @@
   border-radius: var(--radius-xl);
   background-color: var(--surface-container);
   border: 1px solid var(--outline-variant);
-  padding: var(--gutter-lg);
+  padding: 20px;
   box-shadow: inset 0 1px 0 rgba(255, 246, 227, 0.06);
+}
+
+@media (min-width: 480px) {
+  .cs-form-panel {
+    padding: var(--gutter-lg);
+  }
 }
 
 @media (min-width: 768px) {
@@ -217,9 +253,43 @@
   color: var(--on-surface-variant);
 }
 
+.cs-header-cta {
+  display: inline-flex;
+  min-height: 44px;
+  padding: 8px 12px;
+  font-size: 13px;
+  line-height: 18px;
+  white-space: nowrap;
+}
+
+.cs-header-cta .cs-cta-full {
+  display: none;
+}
+
 @media (min-width: 540px) {
   .cs-header-badge {
     display: inline-flex;
+  }
+
+  .cs-header-cta {
+    padding: 12px var(--gutter-lg);
+    font-size: 14px;
+    line-height: 20px;
+  }
+
+  .cs-header-cta .cs-cta-short {
+    display: none;
+  }
+
+  .cs-header-cta .cs-cta-full {
+    display: inline;
+  }
+}
+
+@media (max-width: 419px) {
+  .cs-yt-pill {
+    padding: 10px 12px;
+    gap: 10px;
   }
 }
 

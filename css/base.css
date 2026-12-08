@@ -11,6 +11,8 @@
 html {
   scroll-behavior: smooth;
   color-scheme: dark;
+  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 body {
@@ -24,6 +26,7 @@ body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overflow-x: hidden;
+  overflow-x: clip;
 }
 
 ::selection {
@@ -192,6 +195,24 @@ ul, ol {
   font-variant-numeric: tabular-nums;
 }
 
+@media (max-width: 379px) {
+  .t-display-lg {
+    font-size: 30px;
+    line-height: 36px;
+    letter-spacing: -0.6px;
+  }
+
+  .t-display-md {
+    font-size: 25px;
+    line-height: 31px;
+  }
+
+  .t-headline-md {
+    font-size: 21px;
+    line-height: 27px;
+  }
+}
+
 @media (min-width: 768px) {
   .t-display-lg {
     font-size: 56px;
@@ -224,6 +245,24 @@ ul, ol {
   padding-inline: var(--gutter-md);
 }
 
+@media (max-width: 379px) {
+  .t-display-lg {
+    font-size: 30px;
+    line-height: 36px;
+    letter-spacing: -0.6px;
+  }
+
+  .t-display-md {
+    font-size: 25px;
+    line-height: 31px;
+  }
+
+  .t-headline-md {
+    font-size: 21px;
+    line-height: 27px;
+  }
+}
+
 @media (min-width: 768px) {
   .container {
     padding-inline: var(--gutter-xl);
@@ -236,7 +275,13 @@ ul, ol {
 }
 
 .section-pad {
-  padding-block: var(--section);
+  padding-block: 48px;
+}
+
+@media (min-width: 640px) {
+  .section-pad {
+    padding-block: var(--section);
+  }
 }
 
 @media (min-width: 1024px) {

@@ -580,7 +580,8 @@ export function initHeroTitle3D() {
     });
   }
 
-  wrap.addEventListener('pointerenter', () => {
+  wrap.addEventListener('pointerenter', (e) => {
+    if (e.pointerType === 'touch') return;
     isDirectHover = true;
   });
 
@@ -588,9 +589,14 @@ export function initHeroTitle3D() {
     isDirectHover = false;
   });
 
+  let touchGestureDecided = false;
+  let activePointerType = 'mouse';
+
   wrap.addEventListener('pointerdown', (e) => {
     if (e.button !== 0 && e.pointerType === 'mouse') return;
-    isDragging = true;
+    activePointerType = e.pointerType || 'mouse';
+    isDragging = activePointerType !== 'touch';
+    touchGestureDecided = activePointerType !== 'touch';
     dragMoved = false;
     dragStartX = e.clientX;
     dragStartY = e.clientY;
@@ -598,11 +604,37 @@ export function initHeroTitle3D() {
     dragBaseRotY = pivotGroup.rotation.y;
     dragTargetRotX = dragBaseRotX;
     dragTargetRotY = dragBaseRotY;
-    wrap.setPointerCapture?.(e.pointerId);
-    wrap.classList.add('is-dragging');
+    if (activePointerType !== 'touch') {
+      wrap.setPointerCapture?.(e.pointerId);
+      wrap.classList.add('is-dragging');
+    }
   });
 
   wrap.addEventListener('pointermove', (e) => {
+    if (activePointerType === 'touch') {
+      const dx = e.clientX - dragStartX;
+      const dy = e.clientY - dragStartY;
+      if (!touchGestureDecided) {
+        if (Math.hypot(dx, dy) < 6) return;
+        touchGestureDecided = true;
+        if (Math.abs(dx) >= Math.abs(dy) * 0.9) {
+          isDragging = true;
+          dragMoved = true;
+          wrap.classList.add('is-dragging');
+        } else {
+          return;
+        }
+      }
+      if (!isDragging) return;
+      dragTargetRotY = dragBaseRotY + dx * 0.015;
+      dragTargetRotX = 0;
+      if (prefersReducedMotion) {
+        pivotGroup.rotation.set(dragTargetRotX, dragTargetRotY, 0);
+        renderer.render(scene, camera);
+      }
+      return;
+    }
+
     if (!isDragging) return;
     const dx = e.clientX - dragStartX;
     const dy = e.clientY - dragStartY;
@@ -616,9 +648,26 @@ export function initHeroTitle3D() {
     }
   });
 
-  const endDrag = (e) => {
-    if (!isDragging) return;
+  const cancelDrag = (e) => {
     isDragging = false;
+    touchGestureDecided = false;
+    wrap.classList.remove('is-dragging');
+    try {
+      wrap.releasePointerCapture?.(e.pointerId);
+    } catch {
+      // Ignore if pointer capture was already released.
+    }
+  };
+
+  const endDrag = (e) => {
+    const wasTap = !dragMoved && (!isDragging || activePointerType === 'touch' || isDragging);
+    if (!isDragging && activePointerType !== 'touch') return;
+    if (activePointerType === 'touch' && touchGestureDecided && !isDragging) {
+      cancelDrag(e);
+      return;
+    }
+    isDragging = false;
+    touchGestureDecided = false;
     wrap.classList.remove('is-dragging');
 
     // Normalize Y angle to shortest arc [-PI, PI] before easing back to headline rest
@@ -627,7 +676,7 @@ export function initHeroTitle3D() {
       Math.cos(pivotGroup.rotation.y),
     );
 
-    if (!dragMoved && !prefersReducedMotion) {
+    if (wasTap && !dragMoved && !prefersReducedMotion) {
       rimPulse = 1;
       spinImpulse = 0.24;
     } else if (prefersReducedMotion) {
@@ -643,7 +692,7 @@ export function initHeroTitle3D() {
   };
 
   wrap.addEventListener('pointerup', endDrag);
-  wrap.addEventListener('pointercancel', endDrag);
+  wrap.addEventListener('pointercancel', cancelDrag);
 
   renderer.render(scene, camera);
   wrap.classList.add('is-webgl-ready');
@@ -653,22 +702,20 @@ export function initHeroTitle3D() {
   }
 
   let isVisible = true;
-  if (typeof IntersectionObserver !== 'undefined') {
-    const io = new IntersectionObserver(
-      (entries) => {
-        isVisible = Boolean(entries[0]?.isIntersecting);
-      },
-      { threshold: 0.01 },
-    );
-    io.observe(wrap);
-  }
-
   const clock = new THREE.Clock();
   let rafId = null;
 
+  function startLoop() {
+    if (rafId === null && isVisible && !document.hidden) {
+      clock.getDelta();
+      rafId = window.requestAnimationFrame(animate);
+    }
+  }
+
   function animate() {
-    rafId = window.requestAnimationFrame(animate);
+    rafId = null;
     if (document.hidden || !isVisible) return;
+    rafId = window.requestAnimationFrame(animate);
 
     const dt = Math.min(clock.getDelta(), 0.05);
     const t = clock.elapsedTime;
@@ -694,7 +741,34 @@ export function initHeroTitle3D() {
     renderer.render(scene, camera);
   }
 
-  animate();
+  if (typeof IntersectionObserver !== 'undefined') {
+    const io = new IntersectionObserver(
+      (entries) => {
+        isVisible = Boolean(entries[0]?.isIntersecting);
+        if (isVisible) {
+          startLoop();
+        } else if (rafId !== null) {
+          window.cancelAnimationFrame(rafId);
+          rafId = null;
+        }
+      },
+      { threshold: 0.01 },
+    );
+    io.observe(wrap);
+  }
+
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) {
+      if (rafId !== null) {
+        window.cancelAnimationFrame(rafId);
+        rafId = null;
+      }
+    } else {
+      startLoop();
+    }
+  });
+
+  startLoop();
 
   canvas.addEventListener('webglcontextlost', (e) => {
     e.preventDefault();

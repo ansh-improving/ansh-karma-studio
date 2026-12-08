@@ -10,6 +10,7 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import gsap from 'gsap';
+import { t } from './i18n.js';
 
 const CAMERA_PRESETS = {
   hero: { pos: [-3.35, 1.38, -3.75], target: [0, 0.50, 0] },
@@ -41,6 +42,8 @@ export function initHeroViewport() {
   const loaderBar = document.getElementById('viewport-loader-bar');
   const fallbackEl = document.getElementById('viewport-fallback');
   const fallbackWireImg = document.getElementById('fallback-wire-img');
+  const modeBtn = document.getElementById('viewport-mode-btn');
+  const modeLabelEl = modeBtn?.querySelector('.viewport-mode-label');
   const presetBtns = document.querySelectorAll('[data-cam-preset]');
 
   if (!stage || !canvas) return;
@@ -103,12 +106,22 @@ export function initHeroViewport() {
 
   function syncSpotlightUI() {
     const isWireBase = currentMode === 'wireframe';
+    if (modeBtn) {
+      modeBtn.classList.toggle('is-render', !isWireBase);
+      modeBtn.setAttribute('aria-pressed', String(!isWireBase));
+      modeBtn.setAttribute('aria-label', isWireBase ? t('hero.switchToRender') : t('hero.switchToWire'));
+      if (modeLabelEl) {
+        modeLabelEl.textContent = isWireBase ? t('hero.modeWire') : t('hero.modeFinal');
+      }
+    }
     if (!webglAvailable && fallbackEl && fallbackWireImg) {
       fallbackEl.classList.toggle('is-wire-base', isWireBase);
       fallbackEl.classList.toggle('has-spotlight', spotState.hovering);
       fallbackWireImg.classList.toggle('is-visible', isWireBase);
     }
   }
+
+  window.addEventListener('ansh:lang-change', syncSpotlightUI);
 
   function bindSpotlightEvents(onModeToggle) {
     const updatePointer = (e) => {
@@ -130,10 +143,12 @@ export function initHeroViewport() {
     };
 
     stage.addEventListener('pointerenter', (e) => {
+      if (e.pointerType === 'touch') return;
       cancelIntroSweep();
       updatePointer(e);
     });
     stage.addEventListener('pointermove', (e) => {
+      if (e.pointerType === 'touch') return;
       cancelIntroSweep();
       updatePointer(e);
     });
@@ -148,6 +163,16 @@ export function initHeroViewport() {
       const next = currentMode === 'render' ? 'wireframe' : 'render';
       onModeToggle(next);
     });
+
+    if (modeBtn && modeBtn.dataset.bound !== '1') {
+      modeBtn.dataset.bound = '1';
+      modeBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        cancelIntroSweep();
+        const next = currentMode === 'render' ? 'wireframe' : 'render';
+        onModeToggle(next);
+      });
+    }
   }
 
   function activateFallback() {
@@ -235,7 +260,90 @@ export function initHeroViewport() {
   controls.autoRotate = !prefersReducedMotion;
   controls.autoRotateSpeed = 0.55;
 
+  // Keep touch scrolling smooth (pan-y): horizontal swipes orbit, vertical swipes scroll page
+  canvas.style.touchAction = 'pan-y';
   let activeCamTween = null;
+  let activeTouchId = null;
+  let touchMode = 'idle';
+  let touchStartX = 0;
+  let touchStartY = 0;
+  let touchLastX = 0;
+  const touchOffsetVec = new THREE.Vector3();
+  const touchSph = new THREE.Spherical();
+
+  canvas.addEventListener(
+    'pointerdown',
+    (e) => {
+      if (e.pointerType !== 'touch') {
+        controls.enableZoom = true;
+        return;
+      }
+      controls.enableZoom = false;
+      e.stopImmediatePropagation();
+      if (activeTouchId === null) {
+        activeTouchId = e.pointerId;
+        touchMode = 'pending';
+        touchStartX = e.clientX;
+        touchStartY = e.clientY;
+        touchLastX = e.clientX;
+      }
+    },
+    { capture: true },
+  );
+
+  canvas.addEventListener(
+    'pointermove',
+    (e) => {
+      if (e.pointerType !== 'touch') return;
+      e.stopImmediatePropagation();
+      if (e.pointerId !== activeTouchId) return;
+      const dx = e.clientX - touchStartX;
+      const dy = e.clientY - touchStartY;
+      if (touchMode === 'pending') {
+        if (Math.hypot(dx, dy) < 6) return;
+        touchMode = Math.abs(dx) >= Math.abs(dy) * 0.9 ? 'orbit' : 'scroll';
+        if (touchMode === 'orbit') {
+          cancelIntroSweep();
+          if (activeCamTween) {
+            activeCamTween.kill();
+            activeCamTween = null;
+          }
+          controls.autoRotate = false;
+          if (idleTimer) clearTimeout(idleTimer);
+        }
+      }
+      if (touchMode === 'orbit') {
+        const deltaX = e.clientX - touchLastX;
+        touchLastX = e.clientX;
+        const stageW = Math.max(stage.clientWidth, 1);
+        touchOffsetVec.copy(camera.position).sub(controls.target);
+        touchSph.setFromVector3(touchOffsetVec);
+        touchSph.theta -= (deltaX / stageW) * Math.PI * 1.45;
+        touchOffsetVec.setFromSpherical(touchSph);
+        camera.position.copy(controls.target).add(touchOffsetVec);
+        camera.lookAt(controls.target);
+      }
+    },
+    { capture: true },
+  );
+
+  const endTouchGesture = (e) => {
+    if (e.pointerType !== 'touch') return;
+    e.stopImmediatePropagation();
+    if (e.pointerId !== activeTouchId) return;
+    const wasOrbit = touchMode === 'orbit';
+    activeTouchId = null;
+    touchMode = 'idle';
+    if (wasOrbit && !prefersReducedMotion) {
+      if (idleTimer) clearTimeout(idleTimer);
+      idleTimer = setTimeout(() => {
+        controls.autoRotate = true;
+      }, 3500);
+    }
+  };
+  canvas.addEventListener('pointerup', endTouchGesture, { capture: true });
+  canvas.addEventListener('pointercancel', endTouchGesture, { capture: true });
+
   controls.addEventListener('start', () => {
     if (activeCamTween) {
       activeCamTween.kill();
@@ -625,7 +733,16 @@ export function initHeroViewport() {
       renderer.setPixelRatio(targetDpr);
     }
     const dpr = renderer.getPixelRatio();
-    camera.aspect = width / height;
+    const aspect = width / height;
+    const baseFov = 36;
+    const targetFov =
+      aspect < 1.55
+        ? Math.min(48, THREE.MathUtils.radToDeg(2 * Math.atan(Math.tan(THREE.MathUtils.degToRad(baseFov / 2)) * (1.58 / aspect))))
+        : baseFov;
+    if (Math.abs(camera.fov - targetFov) > 0.05) {
+      camera.fov = targetFov;
+    }
+    camera.aspect = aspect;
     camera.updateProjectionMatrix();
     renderer.setSize(width, height, false);
     rtBase.setSize(Math.round(width * dpr), Math.round(height * dpr));

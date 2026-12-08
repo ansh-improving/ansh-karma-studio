@@ -4,6 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#0B152C">
+  <link rel="icon" href="./favicon.ico" sizes="any">
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
   <title>Privacy Policy — Ansh Studio</title>
   <meta name="description" content="Privacy Policy for Ansh Studio explaining in plain English how we handle your project details, files, and privacy.">
 
@@ -140,6 +142,10 @@
           <a href="./index.html#gig" class="mobile-nav-link" data-i18n="nav.packages">Packages</a>
           <a href="./index.html#request" class="mobile-nav-link" data-i18n="nav.details">Project Details</a>
           <a href="./index.html#request" class="btn btn-primary mobile-nav-link" data-i18n="nav.startProject">Start a Project</a>
+          <button id="mobile-theme-btn" type="button" class="mobile-theme-btn" role="switch" aria-checked="false">
+            <span data-i18n="cord.drawerLabel">Theme</span>
+            <span class="mobile-theme-state t-label-md">Dark Mode</span>
+          </button>
         </nav>
       </div>
     </header>
@@ -184,8 +190,11 @@
         <div class="container legal-layout">
 
           <aside class="legal-sidebar" aria-label="Table of contents">
-            <div class="legal-toc-card">
-              <span class="t-label-md section-kicker" data-i18n="legal.onThisPage">ON THIS PAGE</span>
+            <details class="legal-toc-card" open>
+              <summary class="legal-toc-summary">
+                <span class="t-label-md section-kicker" data-i18n="legal.onThisPage">ON THIS PAGE</span>
+                <span class="material-symbols-outlined legal-toc-chevron" aria-hidden="true">expand_more</span>
+              </summary>
               <nav aria-label="Privacy Policy sections" class="legal-toc-list">
                 <a href="#privacy-overview" class="legal-toc-link t-body-sm" data-i18n="priv.toc1">1. What This Covers</a>
                 <a href="#privacy-data" class="legal-toc-link t-body-sm" data-i18n="priv.toc2">2. Information You Share</a>
@@ -196,7 +205,7 @@
                 <a href="#privacy-rights" class="legal-toc-link t-body-sm" data-i18n="priv.toc7">7. Your Choices &amp; Rights</a>
                 <a href="#privacy-contact" class="legal-toc-link t-body-sm" data-i18n="priv.toc8">8. Updates &amp; Contact</a>
               </nav>
-            </div>
+            </details>
 
             <div class="legal-cta-card">
               <h2 class="t-title-md" data-i18n="priv.ctaTitle">Questions about your privacy?</h2>

@@ -4,6 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#0B152C">
+  <link rel="icon" href="./favicon.ico" sizes="any">
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
   <title>Refund Policy — Ansh Studio</title>
   <meta name="description" content="Simple refund and cancellation policy for 3D animation, car visuals, and video editing at Ansh Studio.">
 
@@ -140,6 +142,10 @@
           <a href="./index.html#gig" class="mobile-nav-link" data-i18n="nav.packages">Packages</a>
           <a href="./index.html#request" class="mobile-nav-link" data-i18n="nav.details">Project Details</a>
           <a href="./index.html#request" class="btn btn-primary mobile-nav-link" data-i18n="nav.startProject">Start a Project</a>
+          <button id="mobile-theme-btn" type="button" class="mobile-theme-btn" role="switch" aria-checked="false">
+            <span data-i18n="cord.drawerLabel">Theme</span>
+            <span class="mobile-theme-state t-label-md">Dark Mode</span>
+          </button>
         </nav>
       </div>
     </header>
@@ -184,8 +190,11 @@
         <div class="container legal-layout">
 
           <aside class="legal-sidebar" aria-label="Table of contents">
-            <div class="legal-toc-card">
-              <span class="t-label-md section-kicker" data-i18n="legal.onThisPage">ON THIS PAGE</span>
+            <details class="legal-toc-card" open>
+              <summary class="legal-toc-summary">
+                <span class="t-label-md section-kicker" data-i18n="legal.onThisPage">ON THIS PAGE</span>
+                <span class="material-symbols-outlined legal-toc-chevron" aria-hidden="true">expand_more</span>
+              </summary>
               <nav aria-label="Refund Policy sections" class="legal-toc-list">
                 <a href="#refund-overview" class="legal-toc-link t-body-sm" data-i18n="refp.toc1">1. How Custom Refunds Work</a>
                 <a href="#refund-preproduction" class="legal-toc-link t-body-sm" data-i18n="refp.toc2">2. Canceling Before Work Starts</a>
@@ -195,7 +204,7 @@
                 <a href="#refund-studio" class="legal-toc-link t-body-sm" data-i18n="refp.toc6">6. If Ansh Studio Cancels</a>
                 <a href="#refund-process" class="legal-toc-link t-body-sm" data-i18n="refp.toc7">7. How to Request a Refund</a>
               </nav>
-            </div>
+            </details>
 
             <div class="legal-cta-card">
               <h2 class="t-title-md" data-i18n="refp.ctaTitle">Need to cancel or review a payment?</h2>

@@ -19,6 +19,8 @@ function activateStaticViewportFallback() {
   const loaderEl = document.getElementById('viewport-loader');
   const fallbackEl = document.getElementById('viewport-fallback');
   const fallbackWireImg = document.getElementById('fallback-wire-img');
+  const modeBtn = document.getElementById('viewport-mode-btn');
+  const modeLabelEl = modeBtn?.querySelector('.viewport-mode-label');
 
   loaderEl?.classList.add('is-done');
   canvas?.classList.add('hidden');
@@ -33,9 +35,18 @@ function activateStaticViewportFallback() {
     fallbackEl?.classList.toggle('is-wire-base', isWireBase);
     fallbackEl?.classList.toggle('has-spotlight', hovering);
     fallbackWireImg?.classList.toggle('is-visible', isWireBase);
+    if (modeBtn) {
+      modeBtn.classList.toggle('is-render', !isWireBase);
+      modeBtn.setAttribute('aria-pressed', String(!isWireBase));
+      modeBtn.setAttribute('aria-label', isWireBase ? t('hero.switchToRender') : t('hero.switchToWire'));
+      if (modeLabelEl) {
+        modeLabelEl.textContent = isWireBase ? t('hero.modeWire') : t('hero.modeFinal');
+      }
+    }
   };
 
   sync();
+  window.addEventListener('ansh:lang-change', sync);
 
   stage?.addEventListener('pointermove', (e) => {
     if (e.pointerType === 'touch') return;
@@ -57,6 +68,15 @@ function activateStaticViewportFallback() {
     isWireBase = !isWireBase;
     sync();
   });
+
+  if (modeBtn && modeBtn.dataset.bound !== '1') {
+    modeBtn.dataset.bound = '1';
+    modeBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      isWireBase = !isWireBase;
+      sync();
+    });
+  }
 }
 
 async function bootstrapMainSite() {

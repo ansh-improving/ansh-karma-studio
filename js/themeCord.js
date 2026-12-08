@@ -26,6 +26,17 @@ function syncButtonA11y(btn, tooltip, theme) {
   }
 }
 
+function syncMobileThemeButton(theme) {
+  const mobileBtn = document.getElementById('mobile-theme-btn');
+  if (!mobileBtn) return;
+  const isLight = theme === 'light';
+  mobileBtn.setAttribute('aria-checked', String(isLight));
+  const stateEl = mobileBtn.querySelector('.mobile-theme-state');
+  if (stateEl) {
+    stateEl.textContent = isLight ? t('cord.drawerLight') : t('cord.drawerDark');
+  }
+}
+
 export function applyTheme(theme, { persist = true, notify = true } = {}) {
   const next = theme === 'light' ? 'light' : 'dark';
 
@@ -51,6 +62,7 @@ export function applyTheme(theme, { persist = true, notify = true } = {}) {
   const btn = document.getElementById('theme-cord-btn');
   const tooltip = btn?.querySelector('.theme-cord-tooltip');
   if (btn) syncButtonA11y(btn, tooltip, next);
+  syncMobileThemeButton(next);
 
   if (notify) {
     window.dispatchEvent(new CustomEvent('ansh:theme-change', { detail: { theme: next } }));
@@ -143,7 +155,9 @@ export function initThemeCord() {
   }
   applyTheme(savedTheme, { persist: false, notify: true });
   window.addEventListener('ansh:lang-change', () => {
-    syncButtonA11y(btn, tooltip, getActiveTheme());
+    const active = getActiveTheme();
+    syncButtonA11y(btn, tooltip, active);
+    syncMobileThemeButton(active);
   });
 
   const prefersReducedMotion =
@@ -171,9 +185,13 @@ export function initThemeCord() {
   let rafId = null;
   let lastTime = 0;
 
+  function getRestCordLen() {
+    return typeof window !== 'undefined' && window.innerWidth < 768 ? 16 : REST_CORD_LEN;
+  }
+
   function renderCord() {
     const tipX = x;
-    const tipY = REST_CORD_LEN + y;
+    const tipY = getRestCordLen() + y;
     const ctrlX = tipX * 0.42 - vx * 0.012;
     const ctrlY = Math.max(4, tipY * 0.52);
     const d = `M 0 1 Q ${ctrlX.toFixed(2)} ${ctrlY.toFixed(2)} ${tipX.toFixed(2)} ${tipY.toFixed(2)}`;
@@ -250,6 +268,7 @@ export function initThemeCord() {
     }
 
     renderCord();
+  window.addEventListener('resize', renderCord, { passive: true });
 
     const settled =
       !isDragging &&
@@ -267,6 +286,7 @@ export function initThemeCord() {
       vy = 0;
       btn.classList.remove('is-armed');
       renderCord();
+  window.addEventListener('resize', renderCord, { passive: true });
       return;
     }
 
@@ -280,6 +300,7 @@ export function initThemeCord() {
   }
 
   renderCord();
+  window.addEventListener('resize', renderCord, { passive: true });
 
   // Gentle welcome pendulum sway once on initial reveal
   if (!prefersReducedMotion) {
@@ -351,6 +372,7 @@ export function initThemeCord() {
       x = targetX;
       y = targetY;
       renderCord();
+  window.addEventListener('resize', renderCord, { passive: true });
     }
   });
 
@@ -378,6 +400,33 @@ export function initThemeCord() {
       x = 0;
       y = 0;
       renderCord();
+  window.addEventListener('resize', renderCord, { passive: true });
+    } else {
+      ensureLoop();
+    }
+
+    try {
+      btn.releasePointerCapture?.(e.pointerId);
+    } catch {
+      // Ignore if pointer capture already released.
+    }
+  };
+
+  const cancelPointer = (e) => {
+    if (!isDragging) return;
+    isDragging = false;
+    isHolding = false;
+    lastPointerUpAt = performance.now();
+
+    btn.classList.remove('is-dragging', 'is-holding', 'is-armed');
+    targetX = 0;
+    targetY = 0;
+    holdRatio = 0;
+
+    if (prefersReducedMotion) {
+      x = 0;
+      y = 0;
+      renderCord();
     } else {
       ensureLoop();
     }
@@ -390,7 +439,7 @@ export function initThemeCord() {
   };
 
   btn.addEventListener('pointerup', endPointer);
-  btn.addEventListener('pointercancel', endPointer);
+  btn.addEventListener('pointercancel', cancelPointer);
 
   // Keyboard activation (Enter / Space) & synthetic click fallback
   btn.addEventListener('click', () => {

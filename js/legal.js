@@ -19,6 +19,29 @@ import {
   waitForPageReady,
 } from './loader.js';
 
+function initResponsiveLegalToc() {
+  const tocDetails = document.querySelector('.legal-toc-card');
+  if (!(tocDetails instanceof HTMLDetailsElement)) return;
+
+  const desktopMq = window.matchMedia('(min-width: 1024px)');
+  const syncTocState = () => {
+    tocDetails.open = desktopMq.matches;
+  };
+
+  syncTocState();
+  if (typeof desktopMq.addEventListener === 'function') {
+    desktopMq.addEventListener('change', syncTocState);
+  }
+
+  tocDetails.querySelectorAll('.legal-toc-link').forEach((link) => {
+    link.addEventListener('click', () => {
+      if (!desktopMq.matches) {
+        tocDetails.open = false;
+      }
+    });
+  });
+}
+
 async function bootstrapLegalPage() {
   await waitForDomReady();
   initLanguageToggle();
@@ -28,6 +51,7 @@ async function bootstrapLegalPage() {
   initHeaderNav();
   initTopAnchorLinks();
   initMobileNav();
+  initResponsiveLegalToc();
   initThemeCord();
 
   setLoaderProgress(78, t('loader.loadingFonts'));

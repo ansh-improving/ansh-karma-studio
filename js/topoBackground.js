@@ -505,6 +505,7 @@ export function initTopoBackground(
     start();
   };
   const onDown = (event) => {
+    if (event.pointerType === 'touch') return;
     if (event.target.closest('a, button, input, textarea, #hero-viewport-stage, #hero-3d-word')) {
       return;
     }

@@ -5,6 +5,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#0B152C">
+  <link rel="icon" href="./favicon.ico" sizes="any">
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
   <title>Ansh Studio — 3D Animation, Car Visuals &amp; Video Editing</title>
   <meta name="description"
     content="Realistic 3D animation, car visuals, and crisp video editing by Ansh Studio. Explore interactive 3D work and tell us about your project.">
@@ -172,6 +174,10 @@
           <a href="#gig" class="mobile-nav-link" data-i18n="nav.packages">Packages</a>
           <a href="#request" class="mobile-nav-link" data-i18n="nav.details">Project Details</a>
           <a href="#request" class="btn btn-primary mobile-nav-link" data-i18n="nav.startProject">Start a Project</a>
+          <button id="mobile-theme-btn" type="button" class="mobile-theme-btn" role="switch" aria-checked="false">
+            <span data-i18n="cord.drawerLabel">Theme</span>
+            <span class="mobile-theme-state t-label-md">Dark Mode</span>
+          </button>
         </nav>
       </div>
     </header>
@@ -241,13 +247,20 @@
                 </div>
 
                 <div id="viewport-fallback" class="viewport-fallback hidden">
-                  <img id="fallback-render-img" src="./assets/images/mclaren-render.png"
+                  <img id="fallback-render-img" src="./assets/images/mclaren-render.png" width="1280" height="1600"
+                    loading="lazy" decoding="async"
                     alt="3D studio render of a McLaren P1 GTR car on a glossy floor" class="viewport-fallback-img">
-                  <img id="fallback-wire-img" src="./assets/images/mclaren-wireframe.png"
+                  <img id="fallback-wire-img" src="./assets/images/mclaren-wireframe.png" width="1159" height="624"
+                    loading="lazy" decoding="async"
                     alt="3D wireframe view of the McLaren P1 GTR car" class="viewport-fallback-wire is-visible">
                 </div>
 
                 <div class="viewport-hud">
+                  <button id="viewport-mode-btn" type="button" class="hud-badge viewport-mode-btn t-label-md"
+                    aria-pressed="false" aria-label="Switch 3D preview to Final Look">
+                    <span class="material-symbols-outlined" style="font-size: 16px;" aria-hidden="true">layers</span>
+                    <span class="viewport-mode-label">Wireframe</span>
+                  </button>
                   <span class="hud-badge hud-badge-hint t-label-md">
                     <span class="material-symbols-outlined" style="font-size: 14px;" aria-hidden="true">drag_pan</span>
                     <span data-i18n="hero.viewportHint">DRAG TO ROTATE · DOUBLE-CLICK FOR WIREFRAME</span>
@@ -291,9 +304,9 @@
             <!-- Populated cleanly via js/ui.js from STUDIO_CONFIG.projects (with semantic static fallback below) -->
             <button type="button" class="work-card gsap-work-card" data-project-id="mclaren">
               <div class="work-thumb-wrap">
-                <img src="./assets/images/mclaren-render.png"
+                <img src="./assets/images/mclaren-render.png" width="1280" height="1600"
                   alt="McLaren P1 GTR 3D studio render on a glossy dark floor" class="work-thumb work-thumb-car"
-                  loading="lazy">
+                  loading="lazy" decoding="async">
                 <span class="work-inspect-chip t-label-sm">
                   <span class="material-symbols-outlined" style="font-size: 14px;" aria-hidden="true">layers</span>
                   <span data-i18n="work.badge">See Wireframe</span>
@@ -315,9 +328,9 @@
 
             <button type="button" class="work-card gsap-work-card" data-project-id="headphones">
               <div class="work-thumb-wrap">
-                <img src="./assets/images/headphones-render.png"
+                <img src="./assets/images/headphones-render.png" width="1280" height="800"
                   alt="3D render of matte carbon headphones with warm orange and blue lighting" class="work-thumb"
-                  loading="lazy">
+                  loading="lazy" decoding="async">
                 <span class="work-inspect-chip t-label-sm">
                   <span class="material-symbols-outlined" style="font-size: 14px;" aria-hidden="true">layers</span>
                   <span data-i18n="work.badge">See Wireframe</span>
@@ -340,8 +353,9 @@
 
             <button type="button" class="work-card gsap-work-card" data-project-id="chrono">
               <div class="work-thumb-wrap">
-                <img src="./assets/images/chrono-render.png" alt="3D render of mechanical watch parts and gears"
-                  class="work-thumb" loading="lazy">
+                <img src="./assets/images/chrono-render.png" width="1280" height="800"
+                  alt="3D render of mechanical watch parts and gears" class="work-thumb" loading="lazy"
+                  decoding="async">
                 <span class="work-inspect-chip t-label-sm">
                   <span class="material-symbols-outlined" style="font-size: 14px;" aria-hidden="true">layers</span>
                   <span data-i18n="work.badge">See Wireframe</span>
@@ -670,15 +684,6 @@
                   </div>
 
                   <label class="field-group">
-                    <span class="t-label-lg" data-i18n="form.refLabel">Example video or files link (optional)</span>
-                    <input id="reference-url" name="reference" type="url" inputmode="url" maxlength="500"
-                      aria-describedby="reference-url-hint" data-i18n-placeholder="form.refPh"
-                      placeholder="https://drive.google.com/... or YouTube / example link"
-                      class="field-control t-body-md">
-                    <span id="reference-url-hint" class="t-label-sm field-hint" aria-live="polite"></span>
-                  </label>
-
-                  <label class="field-group">
                     <span class="t-label-lg" data-i18n="form.briefLabel">Project details *</span>
                     <textarea id="project-brief" name="brief" rows="4" required maxlength="1200"
                       aria-describedby="project-brief-hint" data-i18n-placeholder="form.briefPh"
@@ -826,7 +831,7 @@
       </div>
 
       <div class="modal-media-stage">
-        <img id="modal-project-img" src="" alt="" class="modal-media-img">
+        <img id="modal-project-img" alt="" decoding="async" class="modal-media-img">
       </div>
 
       <div class="modal-footer">
